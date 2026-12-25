@@ -2,6 +2,10 @@
 
 [课题三毕业设计要求清单](docs/requirements.md)
 
+**运行诊断与候选排序**　[研究报告](diagnostics/report.md)　[轨迹诊断台](diagnostics/console.html)　[复现与表格索引](diagnostics/README.md)
+
+用 182 条运行的 13,139 个动作检查重复请求与代码回返，在 535 个可重建编辑步上核对完整文本。另在 359 题上评估问题描述能否改善补丁选择，并在历史双系统中加入测试反馈。本轮为独立探索，保留反例和未获支持的假设。
+
 **代码结构、修改过程和候选选择**　[研究总览](deepening/report.md)　[过程回放研究](deepening/trajectory.md)　[候选选择研究](deepening/selection.md)　[离线交互图](deepening/view.html)　[复现与工具](deepening/README.md)
 
 在 450 道任务上分析 3,504 份补丁，重建两套历史系统的 182 条动作序列。另核对上轮参考补丁坐标，245 题中有 7 题需要重定位。实验区分事后比较、轨迹演化和无参考答案的候选选择，仍独立于正式论文。
