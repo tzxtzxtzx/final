@@ -1,4 +1,5 @@
 """Render print-size Chinese figures from the study tables."""
+from settings import SEED
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -45,7 +46,7 @@ def distribution(d,metrics,name,title):
     fig.subplots_adjust(top=1-.73/fig.get_figheight(),bottom=.42/fig.get_figheight(),wspace=.24,hspace=.43)
     fig.text(.06,.99,title,va='top',weight='bold',size=12)
     legend(fig,NAMES,['o','^'])
-    rng=np.random.default_rng(2026)
+    rng=np.random.default_rng(SEED)
     for i,(ax,m) in enumerate(zip(axes.flat,metrics)):
         ax.set_title(f'（{chr(97+i)}）{METRICS[m]}',loc='left',weight='bold',fontsize=10,pad=8)
         ax.grid(axis='y',color=GRID,lw=.6)

@@ -1,6 +1,6 @@
 """Fetch references for offline evaluation only."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlencode
 from collect import sample
 from download import DATA, get
@@ -24,4 +24,11 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--n',type=int,default=4)
     with ThreadPoolExecutor(4) as pool:
-        list(pool.map(gold,sample()[:parser.parse_args().n]))
+        jobs = {pool.submit(gold,t):t for t in sample()[:parser.parse_args().n]}
+        failures = []
+        for job in as_completed(jobs):
+            if job.exception():
+                failures.append(jobs[job])
+                print(jobs[job],type(job.exception()).__name__,str(job.exception()),flush=True)
+        if failures:
+            raise SystemExit(f"Reference downloads failed: {failures}")

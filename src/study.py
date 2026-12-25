@@ -1,4 +1,5 @@
 """Reproduce the six prespecified comparisons from public, paired CSVs."""
+from settings import SEED, CONFIG
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -9,8 +10,7 @@ OUT = Path('results/statistics')
 AGENTS = {'sweagent':'SWE-agent', 'openhands':'OpenHands'}
 METRICS = dict(n_steps='轨迹长度', first_edit='首次编辑位置', test_rate='测试调用频率',
                repeat_rate='重复编辑率', file_jaccard='文件对齐度', hunk_overlap='代码块重叠率')
-SEED = 2026
-B = 10000
+B = CONFIG["bootstrap"]
 
 
 def load():

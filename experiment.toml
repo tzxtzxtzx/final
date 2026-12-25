@@ -1,0 +1,11 @@
+# Fixed design for the paired_60 release. Submission order defines the strata.
+seed = 2026
+bootstrap = 10000
+tasks = 60
+review_per_agent = 5
+model = "Claude Sonnet 4"
+excluded = ["scikit-learn__scikit-learn-26323", "matplotlib__matplotlib-24149"]
+
+[submissions]
+sweagent = "20250522_sweagent_claude-4-sonnet-20250514"
+openhands = "20250524_openhands_claude_4_sonnet"

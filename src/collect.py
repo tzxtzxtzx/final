@@ -1,3 +1,4 @@
+from settings import SEED, CONFIG
 import random
 import json
 import xml.etree.ElementTree as ET
@@ -6,7 +7,7 @@ from download import DATA, SUB, S3, RAW, get, fetch
 import argparse
 
 # Conflicts checked against report.json before feature extraction.
-EXCLUDED = {'scikit-learn__scikit-learn-26323','matplotlib__matplotlib-24149'}
+EXCLUDED = set(CONFIG["excluded"])
 
 def sample():
     url = S3.split('/verified/')[0]+'/?list-type=2&prefix=verified/'+SUB['openhands']+'/trajs/'
@@ -20,7 +21,7 @@ def sample():
         result = json.loads(p.read_bytes())
         tasks.difference_update(result['no_logs'],result['no_generation'])
         labels.append(set(result['resolved']))
-    rng = random.Random(2026)
+    rng = random.Random(SEED)
     groups = []
     for pair in [(1,1),(0,0),(1,0),(0,1)]:
         group = sorted(i for i in tasks if tuple(i in g for g in labels)==pair)

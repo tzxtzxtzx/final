@@ -4,15 +4,38 @@
 
 [毕业论文初稿（Word）](thesis/draft.docx) · [在线阅读（Markdown）](thesis/draft.md)
 
-初稿含中英文摘要、七章正文、参考文献和两个附录。实验与复核材料对应提交 0878e64。封面未写入个人信息，版式待与学校模板核对。第六章按 AI 辅助复核报告，真人独立审计尚未完成。
+初稿含中英文摘要、七章正文、参考文献和两个附录。主分析与首轮复核对应提交 0878e64，现已增加查询敏感性分析、输入清单和缓存复现日志。封面未写入个人信息，版式待与学校模板核对。第六章按 AI 辅助复核报告，真人独立审计尚未完成。
 
 本项目分析 SWE-agent 与 OpenHands 在 SWE-bench Verified 上的公开执行轨迹。研究重点是统一事件格式、比较成功与失败轨迹的行为特征、核对修复位置，并检查两种 Agent 的表现是否一致。
+
+## 当前进度和复现入口
+
+[人工复核指南](docs/human-review.md) · [实验环境](ENV.md) · [集中配置](experiment.toml) · [清洗与重试记录](docs/cleaning.md) · [完整复现日志](results/reproduction/run.log)
+
+主分析保留原口径。新增[窄口径检验](results/statistics/narrow_tests.csv)剔除 151 次明确查询，OpenHands 测试频率中位数降至成功组 29.3%、失败组 30.8%，Holm 校正后 p = 1.0000。当前尚需本人完成 10 条随机复核与案例确认。原[审查报告](docs/progress-review.md)留作修订前基线。
+
+按 [ENV](ENV.md) 安装后，在仓库根目录使用 PowerShell。选择其中一条执行。结果、日志和校验信息写入独立的 runs 子目录，正式结果表保持不变。
+
+~~~powershell
+# 已有本地原始材料
+.\.venv-local\Scripts\python.exe src/reproduce.py
+# 新电脑首次运行或补齐缺失的下载
+.\.venv-local\Scripts\python.exe src/reproduce.py --download
+~~~
 
 ## 轨迹审计与典型案例
 
 [审计报告和 10 对案例](docs/audit.md) · [随机抽查结果](audit/summary.csv) · [逐步复核](audit/steps.csv) · [原始反馈摘录](audit/evidence.csv) · [官方评测计数](audit/outcomes.csv) · [来源和哈希](audit/sources.csv)
 
-本轮为 AI 辅助复核，未代填真人意见。完成下方数据采集和解析后运行 `python src/audit.py`，即可核对并重建审计证据。本地 data/audit/ 中另有 10 份待填的人工复核表和 20 份案例反馈文件。公开仓库不保存完整原始日志。
+本轮为 AI 辅助复核，未代填真人意见。完成下方数据采集和解析后运行 `python src/audit.py`，即可核对并重建审计证据。已在本机生成的入口为 `data/audit/开始复核.html`。页面支持逐步判断、暂存、导出和恢复，使用前请阅读[复核指南](docs/human-review.md)。公开仓库不保存原始日志和进度。
+
+在新电脑上完成上述缓存验证后，依次执行以下命令生成本机事件与复核页面。保留已有人工表，页面使用浏览器存储，换机前请导出 JSON。
+
+~~~powershell
+.\.venv-local\Scripts\python.exe src/analyze.py --n 60
+.\.venv-local\Scripts\python.exe src/audit.py
+.\.venv-local\Scripts\python.exe src/review.py
+~~~
 
 ## 论文统计结果
 
@@ -22,6 +45,7 @@
 
 ```powershell
 .\.venv-local\Scripts\python.exe src/study.py
+.\.venv-local\Scripts\python.exe src/sensitivity.py --tables-only
 .\.venv-local\Scripts\python.exe src/figures.py
 ```
 
@@ -37,7 +61,7 @@
 | [清洗状态](results/paired_60/cleaning.csv) | 一个 Agent 在一个任务上的解析状态 |
 | [排除记录](results/paired_60/exclusions.csv) | 一道因官方标签冲突被剔除的题 |
 
-## 复现完整样本
+## 分阶段重建样本（会重写对应结果文件）
 
 在项目根目录使用 Python 3.11 和 curl。以下命令适用于 Windows PowerShell。首次运行需联网，下载文件保留在本机。
 
@@ -52,13 +76,19 @@ $env:PYTHONPATH = "src"
 .\.venv-local\Scripts\python.exe src/analyze.py --n 60
 .\.venv-local\Scripts\python.exe src/align.py --n 60
 .\.venv-local\Scripts\python.exe src/verify.py
+.\.venv-local\Scripts\python.exe src/inventory.py
+.\.venv-local\Scripts\python.exe src/audit.py
+.\.venv-local\Scripts\python.exe src/study.py
+.\.venv-local\Scripts\python.exe src/sensitivity.py
+.\.venv-local\Scripts\python.exe src/figures.py
+.\.venv-local\Scripts\python.exe src/review.py
 ```
 
 参数 n 是共同任务数，每个任务有两条轨迹。batch.py 专门下载 60 题的 SWE-agent 轨迹，可续传。网络中断或数据服务限流时，等进程退出并稍后重跑对应下载步骤。下载器跳过已完成的文件。仅查阅 CSV 时无需下载原始数据。
 
 查看[字段盘点与研究计划](docs/pilot.md)、[清洗记录](results/paired_4/cleaning.csv)和[行为特征](results/paired_4/features.csv)。这是流程验证，尚未用于正式统计推断。
 
-另见[首轮补丁对齐表](results/paired_4/alignment.csv)。复现前四题可将 collect、gold、analyze、align 的 n 改为 4，collect 去掉 --separate-swe，跳过 batch 和 verify。
+另见[首轮补丁对齐表](results/paired_4/alignment.csv)。复现前四题可将 collect、gold、analyze、align 的 n 改为 4，collect 去掉 --separate-swe，仅运行这四个脚本。
 
 ## 两台电脑如何接续工作
 

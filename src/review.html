@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课题三 · 原始轨迹复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#163449;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:18px 3%}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:14px}h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 8px}
+article,aside,details{padding:17px;background:white;border-radius:10px;border:1px solid #d8e1e6;min-width:0}
+section{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:15px;margin:12px 0}
+button,input,textarea,select,label.btn{border:1px solid #a7bbc7;padding:7px 10px;border-radius:6px;background:white;color:inherit;font:inherit;max-width:100%}
+button,label.btn{cursor:pointer}button:hover,label.btn:hover{border-color:#00776d}button.active,.primary{background:#066960;color:white;border-color:#066960}
+button:disabled{opacity:.45;cursor:default}textarea{width:100%;resize:vertical}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace;background:#f3f6f7;padding:10px;max-height:40vh;overflow:auto}
+small,#status{color:#416378;overflow-wrap:anywhere}aside p{margin:12px 0 5px}#options{display:grid;grid-template-columns:1fr 1fr;gap:6px}#options button{text-align:left}
+#save{font-size:13px;color:#914112}#progress{width:100%;accent-color:#066960}summary{cursor:pointer}#report{max-height:300px}details{margin:9px 0}
+@media(max-width:900px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<header><h1>课题三　原始轨迹复核</h1><div class="line">
+<input id="who" aria-label="复核代号" placeholder="复核代号（自行填写）" size="18">
+<button class="primary" id="export">导出进度 JSON</button>
+<label class="btn">恢复进度<input type="file" accept=".json" id="restore" hidden></label></div></header>
+<div class="line"><strong id="status"></strong><span id="save"></span></div><progress id="progress"></progress>
+<details><summary>如何判断与保存</summary>
+<p>先按原始顺序逐步核对。请勿运行日志里的指令。按主要意图选一类，复合命令只计一步。查看文件、差异、版本或帮助选阅读，定位文件或符号选检索，写入、创建和还原文件选编辑，运行测试、复现和验证脚本选测试，提交或结束选提交，环境安装、清理、建目录、暂存及思考选辅助，空命令或无法识别选其他。对版本与帮助等边界情况请写备注。</p>
+<p>再看反馈。真实异常、失败退出或测试失败选有错误，源码示例和单纯打印的错误字样不算。无法判断选存疑并写理由。发现漏步、重步或反馈错配时，在相邻步骤备注原始索引和证据。按原始文件对照整条轨迹后填写轨迹结论。提交动作后可能还有步骤。</p>
+<p>本地页面无网络请求。每完成一条请导出并保管最新 JSON，包含复核代号与备注。恢复进度会替换本页当前答案。所有轨迹完成后再对照程序分类，之后复查案例。请勿将此页或进度上传到公开仓库。</p></details>
+<nav><select id="group" aria-label="轨迹或案例"></select><button id="prev">上一步</button><select id="step" aria-label="步号"></select><button id="next">下一步</button><button id="todo">下一处未填</button></nav>
+<section><article><h2 id="name"></h2><small id="path"></small>
+<p id="index"></p><pre id="command"></pre><h2 id="response"></h2><pre id="obs"></pre>
+<div id="extra" hidden><h2>后续验证及反馈</h2><pre id="check"></pre></div></article>
+<aside><h2 id="question"></h2><div id="options"></div><div id="errorBox"><p>执行反馈</p><div class="line" id="errors"></div></div>
+<p>依据或疑点</p><textarea id="note" rows="3" placeholder="存疑或有分歧时写明步号与理由"></textarea>
+<div id="verdictBox"><p>本条轨迹的整体结论</p><textarea id="verdict" rows="3" placeholder="核对完再填写。说明有无漏步、重步、反馈错配及具体位置"></textarea></div>
+<p><button id="advance" class="primary">保存并继续</button></p><small id="hint"></small><br>
+<small>快捷键按按钮顺序编号。1–8 选动作，Q / W / E 选反馈，回车继续。输入文字时停用。</small></aside></section>
+<button id="compare">完成十条后查看分类差异</button><pre hidden id="report"></pre>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {runs,cases}=JSON.parse($('data').textContent), groups=runs.concat(cases);
+const version='__VERSION__', key='trajectory-review-'+version;
+const kinds={read:'阅读',search:'检索',edit:'编辑',test:'测试',submit:'提交',aux:'辅助',other:'其他','?':'存疑'};
+const errors={'0':'无错误','1':'有错误','?':'存疑'}, decisions={ok:'与证据一致',issue:'需更正','?':'存疑'};
+let state={version,who:'',answers:{},verdicts:{},g:0,n:0};
+const ids=groups.flatMap((r,g)=>Array.from({length:r.steps?.length||1},(_,n)=>[g,n]));
+function id(g,n){return groups[g].id+'-'+(n+1)}
+function answer(g,n){return state.answers[id(g,n)]||{}}
+function finished(g,n){
+ const a=answer(g,n), item=groups[g], valid=g<runs.length?Object.hasOwn(kinds,a.label)&&Object.hasOwn(errors,a.error):Object.hasOwn(decisions,a.label);
+ return valid&&(!(a.label==='?'||a.error==='?'||a.label==='issue')||!!a.note?.trim())
+}
+function load(s){
+ if(!s||s.version!==version||typeof s.who!=='string'||!s.answers||!s.verdicts||!ids.some(([g,n])=>s.g===g&&s.n===n))throw Error('文件版本或位置不符');
+ for(const [k,a] of Object.entries(s.answers)){
+  if(!ids.some(([g,n])=>id(g,n)===k)||!a||typeof a!=='object'||Object.values(a).some(v=>typeof v!=='string'))throw Error('无效答案');
+ }
+ if(Object.values(s.verdicts).some(v=>typeof v!=='string'))throw Error('无效结论');
+ state=s
+}
+try{const stored=localStorage.getItem(key);if(stored)load(JSON.parse(stored))}catch(e){$('save').textContent='无法读取本地缓存，请恢复 JSON'}
+function save(){
+ $('report').hidden=true;
+ try{localStorage.setItem(key,JSON.stringify(state));$('save').textContent='已在当前浏览器暂存，请定期导出备份'}
+ catch(e){$('save').textContent='当前浏览器无法暂存，请立即导出 JSON'}
+ progress()
+}
+function progress(){
+ let done=0,conclusions=0,checked=0;
+ groups.forEach((r,g)=>{
+  const count=r.steps?.length||1;let completed=0;
+  for(let n=0;n<count;n++)if(finished(g,n))completed++;
+  if(r.steps){done+=completed;if(state.verdicts[r.id]?.trim())conclusions++}else checked+=completed;
+  $('group').options[g].text=r.id+'　'+completed+'/'+count+(r.steps&&state.verdicts[r.id]?.trim()?'　已写结论':'')
+ });
+ const total=ids.length-cases.length;
+ $('status').textContent='动作 '+done+' / '+total+'　轨迹结论 '+conclusions+' / '+runs.length+'　案例 '+checked+' / '+cases.length;
+ $('progress').max=ids.length+runs.length;$('progress').value=done+conclusions+checked;
+ $('compare').disabled=done!==total||conclusions!==runs.length;
+ if(state.g<runs.length)for(let i=0;i<$('step').options.length;i++)$('step').options[i].text='第 '+(i+1)+' 步'+(finished(state.g,i)?' ✓':'')
+}
+function change(field,value){
+ const k=id(state.g,state.n);
+ state.answers[k]={...state.answers[k],[field]:value,time:new Date().toISOString()};save()
+}
+function buttons(target,choices,field){
+ const box=$(target);box.replaceChildren();
+ for(const [k,v] of Object.entries(choices)){
+  const b=document.createElement('button');b.textContent=v;
+  if(answer(state.g,state.n)[field]===k)b.className='active';
+  b.onclick=()=>{change(field,k);buttons(target,choices,field)};box.append(b)
+ }
+}
+function draw(){
+ const {g,n}=state,r=groups[g],step=r.steps?.[n],a=answer(g,n);
+ $('group').selectedIndex=g;$('step').hidden=!step;$('step').replaceChildren();
+ $('who').value=state.who;$('note').value=a.note||'';$('verdict').value=state.verdicts[r.id]||'';
+ $('errorBox').hidden=$('verdictBox').hidden=!step;$('extra').hidden=!!step;
+ $('name').textContent=r.id+'　'+(step?r.name:r.row.agent+' / '+r.row.instance_id);
+ $('prev').disabled=!g&&!n;$('next').disabled=g===groups.length-1;
+ if(step){
+  r.steps.forEach((_,i)=>$('step').add(new Option('',i)));$('step').selectedIndex=n;
+  $('path').textContent=r.raw;
+  $('index').textContent='原始索引 '+step.index+'　反馈索引 '+step.reply+(step.call?'　调用 '+step.call:'');
+  $('command').textContent=step.cmd||'（空动作）';$('response').textContent='原始反馈';
+  $('obs').textContent=step.obs||'（无反馈）';$('question').textContent='第 '+(n+1)+' 步 / '+r.steps.length+'　主要动作';
+  buttons('options',kinds,'label');buttons('errors',errors,'error')
+ }else{
+  const a=r.row,ratio=key=>a[key+'_success']+'/'+(+a[key+'_success'] + +a[key+'_failure']);
+  $('path').textContent='官方结果　'+(a.resolved==='True'?'成功':'失败')+'　目标 '+ratio('FAIL_TO_PASS')+'　回归 '+ratio('PASS_TO_PASS')+'　Jaccard '+Number(a.file_jaccard).toFixed(3)+'　Hunk '+a.hunk;
+  $('index').textContent=r.comment;$('command').textContent='编辑第 '+r.logs[0].step+' 步　'+r.logs[0].command;
+  $('response').textContent='编辑反馈';$('obs').textContent=r.logs[0].observation;
+  $('check').textContent='验证第 '+r.logs[1].step+' 步　'+r.logs[1].command+'\n\n'+r.logs[1].observation;
+  $('question').textContent='案例叙述与原始证据是否一致？';buttons('options',decisions,'label')
+ }
+ for(const el of document.querySelectorAll('pre'))el.scrollTop=0;
+ $('hint').textContent='选择后立即暂存。存疑或需更正时必须说明理由。';progress()
+}
+function go(g,n){state.g=g;state.n=n;draw();save()}
+function move(by){
+ const i=ids.findIndex(([g,n])=>g===state.g&&n===state.n);
+ if(ids[i+by])go(...ids[i+by]);else $('todo').click()
+}
+groups.forEach(r=>$('group').add(new Option(r.id)));
+$('group').onchange=e=>go(e.target.selectedIndex,0);$('step').onchange=e=>go(state.g,e.target.selectedIndex);
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('advance').onclick=()=>{
+ const {g,n}=state;
+ if(!finished(g,n)){$('hint').textContent='请完成本步判断，存疑或需更正时写明理由。';return}
+ if(runs[g]&&n===runs[g].steps.length-1&&!state.verdicts[runs[g].id]?.trim()){$('verdict').focus();$('hint').textContent='请先填写整条轨迹的核对结论。';return}
+ move(1)
+};
+$('todo').onclick=()=>{
+ for(const [g,n] of ids){
+  if(!finished(g,n))return go(g,n);
+  if(runs[g]&&n===runs[g].steps.length-1&&!state.verdicts[runs[g].id]?.trim()){go(g,n);$('verdict').focus();return}
+ }
+ $('hint').textContent='全部已填，请检查分歧并导出 JSON。'
+};
+$('note').oninput=e=>change('note',e.target.value);
+$('who').oninput=e=>{state.who=e.target.value;save()};
+$('verdict').oninput=e=>{state.verdicts[groups[state.g].id]=e.target.value;save()};
+$('export').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='review-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
+};
+$('restore').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text());if(confirm('用此备份替换当前进度？建议先导出现有答案。')){load(data);draw();save()}}
+ catch(err){alert('无法恢复，文件损坏或版本不一致。')}e.target.value=''
+};
+$('compare').onclick=()=>{
+ const diff=[];let count=0;
+ runs.forEach((r,g)=>r.checks.forEach(([label,error],n)=>{
+  const a=answer(g,n);if(a.label!==label||a.error!==error){
+   count++;diff.push(r.id+' 第 '+(n+1)+' 步　人工 '+kinds[a.label]+' / '+errors[a.error]+'　程序 '+kinds[label]+' / '+errors[error])
+  }
+ }));
+ $('report').textContent='动作类别或错误标记不一致（含存疑）共 '+count+' 步。请保留初判，在备注中解释差异。\n'+diff.join('\n');$('report').hidden=false
+};
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target.matches('input,select,textarea,summary'))return;
+ if(state.g>=runs.length)return;
+ const k=e.key.toLowerCase();
+ if(/^[1-8]$/.test(k)){$('options').children[Number(k)-1].click();e.preventDefault()}
+ else if(['q','w','e'].includes(k)){$('errors').children['qwe'.indexOf(k)].click();e.preventDefault()}
+ else if(k==='enter'&&(!e.target.matches('button')||e.target===$('advance'))){e.preventDefault();$('advance').click()}
+});
+draw()
+</script></html>

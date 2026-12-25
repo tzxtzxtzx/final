@@ -21,4 +21,5 @@ Thumbs.db
 
 /data/
 /runs/
+review-*.json
 /.mpl/

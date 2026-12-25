@@ -21,6 +21,8 @@ validator = Draft202012Validator({'type':'object','required':list(properties),
 
 def process(agent, task):
     body=(DATA/'raw'/agent/(task+'.json')).read_bytes()
+    if not body.strip():
+        raise ValueError('empty trajectory file')
     raw=json.loads(body)
     rows=list(parse(agent,task,raw))
     for row in rows:

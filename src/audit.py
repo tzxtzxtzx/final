@@ -1,8 +1,10 @@
 """Read-only evidence checks. Never execute logged commands or publish raw payloads."""
+from settings import SEED, CONFIG
 import csv
 import hashlib
 import json
 import random
+import re
 from pathlib import Path
 from collections import defaultdict, Counter
 
@@ -32,6 +34,13 @@ def require(ok, info):
 
 def digest(b):
     return hashlib.sha256(b).hexdigest()
+
+
+def feedback_contains(obs, excerpt):
+    # Ignore quoted script echoes and numeric suffixes such as '0 passed' in '10 passed'.
+    if excerpt == 'Drawing successful':
+        return excerpt in obs.splitlines()
+    return re.search(r'(?<!\d)' + re.escape(excerpt) + r'(?!\d)', obs) is not None
 
 
 def original(agent, obj):
@@ -71,8 +80,8 @@ def main():
     actions=defaultdict(list)
     for r in read(TABLE/'actions.csv'):
         actions[r['agent'],r['instance_id']].append(r)
-    rng=random.Random(2026)
-    sample=[k for a in SUB for k in rng.sample(sorted(k for k in features if k[0]==a),5)]
+    rng=random.Random(SEED)
+    sample=[k for a in SUB for k in rng.sample(sorted(k for k in features if k[0]==a),CONFIG["review_per_agent"])]
     reviews={(r['agent'],r['instance_id']):r for r in read(OUT/'review_labels.csv')}
     require(sample==list(reviews),'sampling frame changed')
     cases={}
@@ -151,7 +160,7 @@ def main():
             extracts=[]
             for n,kind,excerpt in [(edit,'edit','has been edited.'),(check,'test',quote)]:
                 i,j,key,cmd,obs=raw[n-1]
-                require(parsed[n-1]['event']==kind and excerpt in obs,(cid,n))
+                require(parsed[n-1]['event']==kind and feedback_contains(obs,excerpt),(cid,n))
                 if kind=='edit':
                     excerpt=obs.split('has been edited.')[0]+'has been edited.'
                     require(excerpt.startswith('The file /') and len(excerpt)<180,cid)
