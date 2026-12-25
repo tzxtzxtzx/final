@@ -1,10 +1,43 @@
 import unittest
-from events import classify, features, parse
+from events import classify, features, parse, feedback_status
 from analyze import truncation, validator
 from jsonschema import ValidationError
 
 
 class TestEvents(unittest.TestCase):
+    def test_interpreter_startup(self):
+        for text in ('/env/bin/python: No module named pytest',
+                     "python3.11: Error while finding module specification for 'pkg.runner'"):
+            with self.subTest(text=text):
+                self.assertEqual(feedback_status('test', text), (None, True))
+                self.assertEqual(feedback_status('read', text), (None, False))
+
+    def test_argument_error_is_terminal(self):
+        text = 'usage: suite.py [-h]\r\nsuite.py: error: unrecognized arguments: -k foo\r\n'
+        self.assertEqual(feedback_status('test', text), (None, True))
+        self.assertEqual(feedback_status('test', text + 'XFAIL\n1 passed, 1 xfailed'), (None, False))
+
+    def test_collection_error(self):
+        for total in ('1 error', '2 errors'):
+            obs = f'!!! Interrupted: {total} during collection !!!\r\n=== stopped ==='
+            self.assertEqual(feedback_status('test', obs), (None, True))
+        self.assertEqual(feedback_status('test', 'collected 0 items'), (None, False))
+
+    def test_numbered_example_and_live_traceback(self):
+        trace = 'Traceback (most recent call last):'
+        sample = f'  274\t>>> example()\r\n  275\t    {trace}\r\n  276\t...'
+        self.assertEqual(feedback_status('read', sample), (None, False))
+        self.assertEqual(feedback_status('read', sample + '\nexit code: 2'), (2, True))
+        self.assertEqual(feedback_status('read', sample + '\n' + trace), (None, True))
+
+    def test_pipeline_preserves_status_and_counts_one_error(self):
+        obs = ('python: No module named pytest\n[The command completed with exit code 0.]\n'
+               '[Command finished with exit code 0]')
+        raw = {'trajectory':[{'action':'python -m pytest --help | head', 'observation':obs}]}
+        rows = list(parse('sweagent','sample',raw))
+        self.assertEqual([(r['event'],r['exit_code']) for r in rows], [('test',0),('error',0)])
+        self.assertEqual(features(rows)['errors'],1)
+
     def test_mapping(self):
         cases = [
             ('cd /testbed && PYTHONDONTWRITEBYTECODE=1 python check.py','test'),

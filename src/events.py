@@ -112,14 +112,33 @@ def classify(cmd):
     return 'other',line.split(' ',1)[0][:40],[]
 
 
+# A numbered line in an editor response can contain a doctest traceback.
+ERROR_LINE = re.compile(
+    r'^(?:[ \t]*Traceback \(most recent call last\)|ERROR:|SyntaxError:)', re.M)
+# argparse may also be exercised inside a passing suite. Only accept a
+# terminal usage error, optionally followed by OpenHands tool metadata.
+TEST_DIAGNOSTIC = re.compile(
+    r"^(?:(?:\S*/)?python(?:\d+(?:\.\d+)*)?: "
+    r"(?:No module named |Error while finding module specification for )"
+    r"|\S+: error: unrecognized arguments:[^\r\n]*"
+    r"(?=\s*(?:\Z|\[(?:The command completed|Command finished) with exit code ))"
+    r"|!+[ \t]+Interrupted: [1-9]\d* errors? during collection\b)", re.M)
+
+
+def feedback_status(kind, obs):
+    status = re.search(r'exit code\s*[:=]?\s*(-?\d+)', obs, re.I)
+    code = int(status[1]) if status else None
+    failed = bool(code or ERROR_LINE.search(obs)
+                  or (kind == 'test' and TEST_DIAGNOSTIC.search(obs)))
+    return code, failed
+
+
 def parse(agent, task, raw):
     adapter = {'sweagent':sweagent,'openhands':openhands}[agent]
     for step,(index,cmd,obs,call_id) in enumerate(adapter(raw),1):
         kind,sub,paths = classify(cmd)
         paths = [re.sub(r'^/(?:testbed|workspace/[^/]+)/','',p) for p in paths]
-        status = re.search(r'exit code\s*[:=]?\s*(-?\d+)',obs,re.I)
-        code = int(status[1]) if status else None
-        failed = bool(code or re.search(r'Traceback \(most recent call last\)|^ERROR:|^SyntaxError:',obs,re.M))
+        code, failed = feedback_status(kind, obs)
         row = dict(traj_id=agent+'__'+task,agent=agent,instance_id=task,step=step,
                    source_index=index,call_id=call_id,event=kind,subtype=sub,files=paths,
                    command=cmd[:500],exit_code=code,has_error=failed)

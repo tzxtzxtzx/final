@@ -4,7 +4,7 @@
 
 [毕业论文初稿（Word）](thesis/draft.docx) · [在线阅读（Markdown）](thesis/draft.md)
 
-初稿含中英文摘要、七章正文、参考文献和两个附录。主分析与首轮复核对应提交 0878e64，现已增加查询敏感性分析、输入清单和缓存复现日志。封面未写入个人信息，版式待与学校模板核对。第六章按 AI 辅助复核报告，真人独立审计尚未完成。
+初稿含中英文摘要、七章正文、参考文献和两个附录。首轮分析对应提交 0878e64。现已根据[模拟复核](docs/simulated-review.md)修正 6 处漏报和 1 处误报，重跑全部 120 条轨迹。封面未写入个人信息，版式待与学校模板核对。第六章按 AI 辅助复核报告，真人独立审计尚未完成。
 
 本项目分析 SWE-agent 与 OpenHands 在 SWE-bench Verified 上的公开执行轨迹。研究重点是统一事件格式、比较成功与失败轨迹的行为特征、核对修复位置，并检查两种 Agent 的表现是否一致。
 
@@ -12,7 +12,7 @@
 
 [人工复核指南](docs/human-review.md) · [实验环境](ENV.md) · [集中配置](experiment.toml) · [清洗与重试记录](docs/cleaning.md) · [完整复现日志](results/reproduction/run.log)
 
-主分析保留原口径。新增[窄口径检验](results/statistics/narrow_tests.csv)剔除 151 次明确查询，OpenHands 测试频率中位数降至成功组 29.3%、失败组 30.8%，Holm 校正后 p = 1.0000。当前尚需本人完成 10 条随机复核与案例确认。原[审查报告](docs/progress-review.md)留作修订前基线。
+[错误标记变化](results/reproduction/error_changes.csv)涉及 48 步，标记总数从 607 增至 645。六项主指标及统计结论保持不变。[窄口径检验](results/statistics/narrow_tests.csv)剔除 151 次明确查询，OpenHands 测试频率中位数降至成功组 29.3%、失败组 30.8%，Holm 校正后 p = 1.0000。当前尚需本人完成 10 条随机复核与案例确认。原[审查报告](docs/progress-review.md)留作修订前基线。
 
 按 [ENV](ENV.md) 安装后，在仓库根目录使用 PowerShell。选择其中一条执行。结果、日志和校验信息写入独立的 runs 子目录，正式结果表保持不变。
 

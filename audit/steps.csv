@@ -43,10 +43,10 @@ A01,41,40,40,search,search,True,False,False
 A01,42,41,41,edit,edit,True,False,False
 A01,43,42,42,edit,edit,True,False,False
 A01,44,43,43,test,test,True,False,False
-A01,45,44,44,test,test,True,False,False
+A01,45,44,44,test,test,True,False,True
 A01,46,45,45,test,test,True,False,True
 A01,47,46,46,test,test,True,False,False
-A01,48,47,47,test,test,True,False,False
+A01,48,47,47,test,test,True,False,True
 A01,49,48,48,test,test,True,False,False
 A01,50,49,49,search,search,True,False,False
 A01,51,50,50,test,test,True,False,False
@@ -89,7 +89,7 @@ A02,16,15,15,edit,edit,True,False,False
 A02,17,16,16,test,test,True,False,False
 A02,18,17,17,edit,edit,True,False,False
 A02,19,18,18,test,test,True,False,False
-A02,20,19,19,test,test,True,False,False
+A02,20,19,19,test,test,True,False,True
 A02,21,20,20,test,test,True,False,False
 A02,22,21,21,test,test,True,False,False
 A02,23,22,22,test,test,True,False,False
@@ -176,7 +176,7 @@ A03,51,50,50,test,test,True,False,False
 A03,52,51,51,edit,edit,True,False,False
 A03,53,52,52,test,test,True,False,False
 A03,54,53,53,test,test,True,False,False
-A03,55,54,54,test,test,True,False,False
+A03,55,54,54,test,test,True,False,True
 A03,56,55,55,test,test,True,False,False
 A03,57,56,56,edit,edit,True,False,False
 A03,58,57,57,test,test,True,False,True
@@ -209,7 +209,7 @@ A04,10,9,9,read,read,True,False,False
 A04,11,10,10,read,read,True,False,False
 A04,12,11,11,search,search,True,False,False
 A04,13,12,12,search,search,True,False,False
-A04,14,13,13,read,read,True,False,True
+A04,14,13,13,read,read,True,False,False
 A04,15,14,14,edit,edit,True,False,False
 A04,16,15,15,edit,edit,True,False,False
 A04,17,16,16,edit,edit,True,False,False
@@ -308,8 +308,8 @@ A05,46,45,45,test,test,True,False,False
 A05,47,46,46,test,test,True,False,False
 A05,48,47,47,edit,edit,True,False,False
 A05,49,48,48,test,test,True,False,False
-A05,50,49,49,test,test,True,False,False
-A05,51,50,50,test,test,True,False,False
+A05,50,49,49,test,test,True,False,True
+A05,51,50,50,test,test,True,False,True
 A05,52,51,51,test,test,True,False,False
 A05,53,52,52,test,test,True,False,False
 A05,54,53,53,edit,edit,True,False,False

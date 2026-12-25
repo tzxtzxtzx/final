@@ -49,8 +49,10 @@ def summary(state, data, version):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('export',type=Path)
+    parser.add_argument('--page',type=Path,default=DATA/'audit'/'开始复核.html',
+                        help='original offline page for an older review export')
     args = parser.parse_args()
-    page = (DATA/'audit'/'开始复核.html').read_text(encoding='utf8')
+    page = args.page.read_text(encoding='utf8')
     content = page.split('<script id="data" type="application/json">',1)[1].split('</script>',1)[0]
     result = summary(json.loads(args.export.read_bytes()),json.loads(content),digest(content.encode())[:16])
     print(json.dumps(result,indent=2))

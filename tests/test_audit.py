@@ -13,8 +13,15 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(counts,{r['audit_id']:int(r['raw_steps']) for r in summary})
         self.assertEqual(len(steps),648)
         self.assertEqual(sum(r['env_query']=='True' for r in steps),16)
-        self.assertEqual(sum(r['error_flag']=='True' for r in steps),45)
+        self.assertEqual(sum(r['error_flag']=='True' for r in steps),50)
         self.assertTrue(all(r['match']=='True' for r in steps))
+
+    def test_reviewed_error_flags(self):
+        flags = {(r['audit_id'],int(r['step'])):r['error_flag']=='True'
+                 for r in read(OUT/'steps.csv')}
+        for key in [('A01',45), ('A01',48), ('A02',20), ('A03',55), ('A05',50), ('A05',51)]:
+            self.assertTrue(flags[key],key)
+        self.assertFalse(flags['A04',14])
 
     def test_cases(self):
         cases=read(OUT/'outcomes.csv')

@@ -1,9 +1,9 @@
 audit_id,agent,instance_id,resolved,raw_steps,parsed_steps,matched,errors,missing_reply,tests,env_queries,tests_without_queries
-A01,sweagent,django__django-13112,False,71,71,71,3,0,22,0,22
-A02,sweagent,django__django-14559,True,52,52,52,0,0,15,0,15
-A03,sweagent,pydata__xarray-4687,False,74,74,74,1,0,22,0,22
-A04,sweagent,scikit-learn__scikit-learn-25102,False,63,63,63,8,0,22,0,22
-A05,sweagent,sympy__sympy-17655,True,71,71,71,0,0,24,0,24
+A01,sweagent,django__django-13112,False,71,71,71,5,0,22,0,22
+A02,sweagent,django__django-14559,True,52,52,52,1,0,15,0,15
+A03,sweagent,pydata__xarray-4687,False,74,74,74,2,0,22,0,22
+A04,sweagent,scikit-learn__scikit-learn-25102,False,63,63,63,7,0,22,0,22
+A05,sweagent,sympy__sympy-17655,True,71,71,71,2,0,24,0,24
 A06,openhands,django__django-12193,True,45,45,45,7,0,18,4,14
 A07,openhands,sympy__sympy-19040,True,97,97,97,8,0,25,4,21
 A08,openhands,django__django-13964,False,74,74,74,10,0,27,4,23

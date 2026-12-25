@@ -49,6 +49,16 @@ def main():
     version = digest(content.encode())[:16]
     html = Path(__file__).with_name('review.html').read_text(encoding='utf8')
     dst = DATA/'audit'/'开始复核.html'
+    if dst.exists():
+        old = dst.read_text(encoding='utf8')
+        previous = old.split('<script id="data" type="application/json">',1)[1].split('</script>',1)[0]
+        old_version = digest(previous.encode())[:16]
+        if old_version != version:
+            archive = dst.with_name(f'review-{old_version}.html')
+            if not archive.exists():
+                archive.write_bytes(dst.read_bytes())
+            elif archive.read_text(encoding='utf8') != old:
+                raise ValueError('Existing review archive differs. Preserve both pages before updating.')
     dst.write_text(html.replace('__VERSION__',version).replace('__DATA__',content),encoding='utf8')
     print(dst,version)
 
