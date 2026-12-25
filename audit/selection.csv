@@ -1,0 +1,11 @@
+pair,instance_id,swe_edit,swe_check,swe_excerpt,oh_edit,oh_check,oh_excerpt
+P01,sphinx-doc__sphinx-9658,22,120,23 passed,28,67,31 passed
+P02,django__django-13964,21,62,Ran 1 test,34,74,Ran 10 tests
+P03,sympy__sympy-17655,12,66,12 passed,36,61,3 passed
+P04,matplotlib__matplotlib-25775,28,80,5 passed,38,96,Drawing successful
+P05,psf__requests-1766,10,29,89 passed,18,33,7 passed
+P06,django__django-13112,42,65,Ran 150 tests,64,82,Ran 98 tests
+P07,pydata__xarray-4687,34,58,AssertionError,50,99,collected 0 items / 1 error
+P08,scikit-learn__scikit-learn-25102,15,62,14 passed,33,123,NumPy input -> DataFrame output: True
+P09,django__django-14122,55,114,Meta.ordering field 'name' is in GROUP BY clause,44,107,Ran 112 tests
+P10,sympy__sympy-24562,17,45,Result: 1/200,27,47,0 passed

@@ -2,6 +2,12 @@
 
 本项目分析 SWE-agent 与 OpenHands 在 SWE-bench Verified 上的公开执行轨迹。研究重点是统一事件格式、比较成功与失败轨迹的行为特征、核对修复位置，并检查两种 Agent 的表现是否一致。
 
+## 轨迹审计与典型案例
+
+[审计报告和 10 对案例](docs/audit.md) · [随机抽查结果](audit/summary.csv) · [逐步复核](audit/steps.csv) · [原始反馈摘录](audit/evidence.csv) · [官方评测计数](audit/outcomes.csv) · [来源和哈希](audit/sources.csv)
+
+本轮为 AI 辅助复核，未代填真人意见。完成下方数据采集和解析后运行 `python src/audit.py`，即可核对并重建审计证据。本地 data/audit/ 中另有 10 份待填的人工复核表和 20 份案例反馈文件。公开仓库不保存完整原始日志。
+
 ## 论文统计结果
 
 [分析报告与四幅论文图](docs/statistics.md) · [300 dpi PNG 和矢量 PDF](results/statistics/figures) · [分组描述统计](results/statistics/descriptive.csv) · [主检验及稳健性检验](results/statistics/tests.csv) · [同题配对检验](results/statistics/paired.csv)

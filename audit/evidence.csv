@@ -1,0 +1,41 @@
+case_id,agent,instance_id,resolved,step,source_index,reply_index,event,observation_excerpt,observation_sha256
+P01-O,openhands,sphinx-doc__sphinx-9658,False,28,56,57,edit,The file /workspace/sphinx-doc__sphinx__4.3/sphinx/util/typing.py has been edited.,d3f42dc898dff6d17b961784c75957f57052a228afd91678d42775a2f94ed1f4
+P01-O,openhands,sphinx-doc__sphinx-9658,False,67,134,135,test,31 passed,2642179ae773deb18ee4222a3c9f9bfa539ec9b64c64835cfb50a5e2747db13e
+P01-S,sweagent,sphinx-doc__sphinx-9658,True,22,21,21,edit,The file /testbed/sphinx/util/typing.py has been edited.,8e6f8e1d9d0251a6160a6c705894dae1b85492454f6a89235dffeb947f2f3611
+P01-S,sweagent,sphinx-doc__sphinx-9658,True,120,119,119,test,23 passed,babb0b0017c9dd40df22867a797353cbfa0577723eeeef48a7370cb370af12b4
+P02-O,openhands,django__django-13964,False,34,68,69,edit,The file /workspace/django__django__4.0/django/db/models/base.py has been edited.,cfbee7e60e1dc945a98b2052db82ae2f024ee8e86c7e6b3f1047a3bc6b2ffda8
+P02-O,openhands,django__django-13964,False,74,148,149,test,Ran 10 tests,bb6bc173acf753dc6d46f2862c3cd74cb881da0ebba2ecd6a86f6a49ce962a22
+P02-S,sweagent,django__django-13964,True,21,20,20,edit,The file /testbed/django/db/models/base.py has been edited.,25e20633ea005876c9f8af91a80542ad174d5a5476776082686876f3cf2eefab
+P02-S,sweagent,django__django-13964,True,62,61,61,test,Ran 1 test,94cc1fa7f60948cdff02edad18cdcb5123235f6d82c430beb19f40935d70c63a
+P03-O,openhands,sympy__sympy-17655,False,36,72,73,edit,The file /workspace/sympy__sympy__1.5/sympy/geometry/point.py has been edited.,74f1a48a76ed968810a7ac914582fef638ba7ab9f1cf62ffb2b84eeff1048674
+P03-O,openhands,sympy__sympy-17655,False,61,122,123,test,3 passed,2a955c72621c980b88df1ca33101647b7927f237903a1eb0c882e1a5e10f2bf7
+P03-S,sweagent,sympy__sympy-17655,True,12,11,11,edit,The file /testbed/sympy/geometry/point.py has been edited.,1ee185fd28ec12d6ae7ea84103b74b9824e4cee04956c374ef28f61c02cf4d46
+P03-S,sweagent,sympy__sympy-17655,True,66,65,65,test,12 passed,cdb223315e27cbc2f4d4ccf203a7233d32567e5a68b3d29fbc4341fe768074c9
+P04-O,openhands,matplotlib__matplotlib-25775,False,38,76,77,edit,The file /workspace/matplotlib__matplotlib__3.7/lib/matplotlib/text.py has been edited.,36eee8e143ea4ebe574360828c8b59e4174a8fac8c1aa94cbade878ea031c669
+P04-O,openhands,matplotlib__matplotlib-25775,False,96,192,193,test,Drawing successful,a0e7521049671eb58c8ba15dcd11fcf654bdea9633651067ecc43be53aeca4f3
+P04-S,sweagent,matplotlib__matplotlib-25775,True,28,27,27,edit,The file /testbed/lib/matplotlib/text.py has been edited.,4c4367b0b22b445a5d413f227f8a88a9ea1894698f5aebe733f0e52b94553b63
+P04-S,sweagent,matplotlib__matplotlib-25775,True,80,79,79,test,5 passed,31728d0b25222ac24aed11e6dd8f0fb624a6eec6c169bf8fe02843c13dc2fab1
+P05-O,openhands,psf__requests-1766,False,18,36,37,edit,The file /workspace/psf__requests__2.0/requests/auth.py has been edited.,401dce5ae24b40d3e05d4d09b24e54f9e8c1e4b9c7ce4fbcab384bffda079553
+P05-O,openhands,psf__requests-1766,False,33,66,67,test,7 passed,f640a01b025ec835b5e42baf3818836de80b17f2f5a08cd5c7518a1d7149f57b
+P05-S,sweagent,psf__requests-1766,True,10,9,9,edit,The file /testbed/requests/auth.py has been edited.,e0d06d12eeee8a6531e87341e30cf6c6baae207a0e845d8cbbed89f4001602ea
+P05-S,sweagent,psf__requests-1766,True,29,28,28,test,89 passed,4887dc1ad065fb7615b7ee827517f4dabf47f847760694f05713dff04e84f3de
+P06-O,openhands,django__django-13112,True,64,128,129,edit,The file /workspace/django__django__3.2/django/db/models/fields/related.py has been edited.,1667b33cb03089855e4cedab589e6b55850b78bc43af923c8912ed6501ed105e
+P06-O,openhands,django__django-13112,True,82,164,165,test,Ran 98 tests,0c6e8b7b3d524d16291a0e998aab15f4f4e5e96dc32cc219c937b36e481ff60b
+P06-S,sweagent,django__django-13112,False,42,41,41,edit,The file /testbed/django/db/models/utils.py has been edited.,97a6acd7e8d2b69c8b94457a7ecc209d13ab6eb01d8cae90b21e5d4b1838aba2
+P06-S,sweagent,django__django-13112,False,65,64,64,test,Ran 150 tests,2d15b7d15f40e642673f0dcc8d6c194b5d036af852df1786cb811792e650a4aa
+P07-O,openhands,pydata__xarray-4687,True,50,100,101,edit,The file /workspace/pydata__xarray__0.12/xarray/core/computation.py has been edited.,535a2e7a0dfbc55d0a58735e1f2112f1dd29b5ebfc8b33a44515055ad3175ed9
+P07-O,openhands,pydata__xarray-4687,True,99,198,199,test,collected 0 items / 1 error,3820cf84b8b6befc984ec2e482120c644223786ed7c1534e6557c3600a81d779
+P07-S,sweagent,pydata__xarray-4687,False,34,33,33,edit,The file /testbed/xarray/core/computation.py has been edited.,3f57005a894d6292ba150867bfe2f659d52ace9ae9025747c7ca00544292e784
+P07-S,sweagent,pydata__xarray-4687,False,58,57,57,test,AssertionError,31e097d0cfb8ceed4a232d1a044e71368e1d0c239f305a0be26403fda373b60d
+P08-O,openhands,scikit-learn__scikit-learn-25102,True,33,66,67,edit,The file /workspace/scikit-learn__scikit-learn__1.3/sklearn/utils/_set_output.py has been edited.,62ff9715610051b73ec9867062bc402db174f92432a541cab63580d3334ea9a9
+P08-O,openhands,scikit-learn__scikit-learn-25102,True,123,246,247,test,NumPy input -> DataFrame output: True,84ebe8f6eb9698c0b43def6b77403c9b73ba4255a145ce702be442ea32ec09f2
+P08-S,sweagent,scikit-learn__scikit-learn-25102,False,15,14,14,edit,The file /testbed/sklearn/utils/_set_output.py has been edited.,bf7e0279d431bb495935c0ea231cac6fa031b5a75d4dc9245e44f8e44461c598
+P08-S,sweagent,scikit-learn__scikit-learn-25102,False,62,61,61,test,14 passed,113505ad8ca775b5f97d406a8a03fbd4b352072f6b8a1a955df6ad572144c301
+P09-O,openhands,django__django-14122,True,44,88,89,edit,The file /workspace/django__django__4.0/django/db/models/sql/compiler.py has been edited.,7d14afc86919a84459f55611cf754278cfe8a3bc83214e60b41e1700c52b4eb9
+P09-O,openhands,django__django-14122,True,107,214,215,test,Ran 112 tests,9dd53d7430d374ea65ad4ee86c1cb567ba8dd58e11c023ddd9af24c83ae3df5c
+P09-S,sweagent,django__django-14122,False,55,54,54,edit,The file /testbed/django/db/models/sql/compiler.py has been edited.,0fb91a6fa57d87dea42e70f64fe331a57f9887606a27d4583cc2c07dd1d3472b
+P09-S,sweagent,django__django-14122,False,114,113,113,test,Meta.ordering field 'name' is in GROUP BY clause,9d1ab1fe7749e1dd1d45fe6f12d438e9ac321b6b0d19d1a3c1a43dab466d7214
+P10-O,openhands,sympy__sympy-24562,True,27,54,55,edit,The file /workspace/sympy__sympy__1.12/sympy/core/numbers.py has been edited.,50216e6bad525462be57bd9c2e0ca9504a415303981571c3f0d161c40acbcf93
+P10-O,openhands,sympy__sympy-24562,True,47,94,95,test,0 passed,371fe2758b2bd9ec1afb83730dcdc060b1db0c1d5b218115c7e025d5b764bce0
+P10-S,sweagent,sympy__sympy-24562,False,17,16,16,edit,The file /testbed/sympy/core/numbers.py has been edited.,c340ff27c39d26270dfe295dfbe723bbec1eaf3b017ac9257fd8f4976b0d1223
+P10-S,sweagent,sympy__sympy-24562,False,45,44,44,test,Result: 1/200,f95b1701153627d75af6c8a08939e2fb27398cfeb386c004414e0f289a75ea75
