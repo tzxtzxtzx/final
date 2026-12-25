@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="680" viewBox="0 0 1140 680">
+<rect width="1140" height="680" fill="#f6f8fa"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="40" y="58" fill="#152e45" font-size="32" font-weight="700" text-anchor="start">同一处改动，能说明多少问题？</text>
+<text x="40" y="94" fill="#4d6577" font-size="18" font-weight="400" text-anchor="start">SWE-bench Verified   /   8 份公开提交   /   两组分析使用不同的任务范围</text>
+<rect x="32" y="126" width="527" height="488" fill="white" rx="3"/>
+<rect x="581" y="126" width="527" height="488" fill="white" rx="3"/>
+<text x="57" y="172" fill="#152e45" font-size="23" font-weight="700" text-anchor="start">A    参考位置的容差</text>
+<text x="57" y="205" fill="#4d6577" font-size="16" font-weight="400" text-anchor="start">245 道成败有分歧的题  ·  单位为补丁数</text>
+<text x="57" y="250" fill="#4d6577" font-size="16" font-weight="400" text-anchor="start">容差</text>
+<text x="168" y="250" fill="#007765" font-size="16" font-weight="700" text-anchor="start">成功却零命中</text>
+<text x="378" y="250" fill="#b64a29" font-size="16" font-weight="700" text-anchor="start">失败却全命中</text>
+<text x="57" y="294" fill="#152e45" font-size="17" font-weight="400" text-anchor="start">精确</text>
+<rect x="168" y="281" width="141.6" height="14" fill="#007765" rx="3"/>
+<text x="317.6" y="294" fill="#007765" font-size="16" font-weight="700" text-anchor="start">354</text>
+<rect x="378" y="281" width="19.200000000000003" height="14" fill="#b64a29" rx="3"/>
+<text x="405.2" y="294" fill="#b64a29" font-size="16" font-weight="700" text-anchor="start">48</text>
+<text x="57" y="339" fill="#152e45" font-size="17" font-weight="400" text-anchor="start">半行</text>
+<rect x="168" y="326" width="116.80000000000001" height="14" fill="#007765" rx="3"/>
+<text x="292.8" y="339" fill="#007765" font-size="16" font-weight="700" text-anchor="start">292</text>
+<rect x="378" y="326" width="25.6" height="14" fill="#b64a29" rx="3"/>
+<text x="411.6" y="339" fill="#b64a29" font-size="16" font-weight="700" text-anchor="start">64</text>
+<text x="57" y="384" fill="#152e45" font-size="17" font-weight="400" text-anchor="start">1 行</text>
+<rect x="168" y="371" width="94.4" height="14" fill="#007765" rx="3"/>
+<text x="270.4" y="384" fill="#007765" font-size="16" font-weight="700" text-anchor="start">236</text>
+<rect x="378" y="371" width="31.200000000000003" height="14" fill="#b64a29" rx="3"/>
+<text x="417.2" y="384" fill="#b64a29" font-size="16" font-weight="700" text-anchor="start">78</text>
+<text x="57" y="429" fill="#152e45" font-size="17" font-weight="400" text-anchor="start">3 行</text>
+<rect x="168" y="416" width="71.60000000000001" height="14" fill="#007765" rx="3"/>
+<text x="247.60000000000002" y="429" fill="#007765" font-size="16" font-weight="700" text-anchor="start">179</text>
+<rect x="378" y="416" width="44.400000000000006" height="14" fill="#b64a29" rx="3"/>
+<text x="430.4" y="429" fill="#b64a29" font-size="16" font-weight="700" text-anchor="start">111</text>
+<text x="57" y="474" fill="#152e45" font-size="17" font-weight="400" text-anchor="start">5 行</text>
+<rect x="168" y="461" width="67.2" height="14" fill="#007765" rx="3"/>
+<text x="243.2" y="474" fill="#007765" font-size="16" font-weight="700" text-anchor="start">168</text>
+<rect x="378" y="461" width="53.6" height="14" fill="#b64a29" rx="3"/>
+<text x="439.6" y="474" fill="#b64a29" font-size="16" font-weight="700" text-anchor="start">134</text>
+<text x="57" y="519" fill="#152e45" font-size="17" font-weight="400" text-anchor="start">10 行</text>
+<rect x="168" y="506" width="53.6" height="14" fill="#007765" rx="3"/>
+<text x="229.6" y="519" fill="#007765" font-size="16" font-weight="700" text-anchor="start">134</text>
+<rect x="378" y="506" width="69.2" height="14" fill="#b64a29" rx="3"/>
+<text x="455.2" y="519" fill="#b64a29" font-size="16" font-weight="700" text-anchor="start">173</text>
+<text x="57" y="576" fill="#4d6577" font-size="16" font-weight="400" text-anchor="start">两列分别以 1,377 份成功、583 份失败为分母。</text>
+<text x="606" y="172" fill="#152e45" font-size="23" font-weight="700" text-anchor="start">B    没有参考答案时选哪份补丁</text>
+<text x="606" y="205" fill="#4d6577" font-size="16" font-weight="400" text-anchor="start">359 道八方齐全的题  ·  并列时取均匀抽取期望</text>
+<text x="606" y="274" fill="#4d6577" font-size="17" font-weight="400" text-anchor="start">等概率抽取</text>
+<rect x="772" y="260" width="226" height="15" fill="#edf2f5" rx="3"/>
+<rect x="772" y="260" width="150.53551532033427" height="15" fill="#4d6577" rx="3"/>
+<text x="1081" y="274" fill="#4d6577" font-size="17" font-weight="700" text-anchor="end">66.6%</text>
+<text x="606" y="322" fill="#4d6577" font-size="17" font-weight="400" text-anchor="start">文件共识</text>
+<rect x="772" y="308" width="226" height="15" fill="#edf2f5" rx="3"/>
+<rect x="772" y="308" width="156.66365565724897" height="15" fill="#4d6577" rx="3"/>
+<text x="1081" y="322" fill="#4d6577" font-size="17" font-weight="700" text-anchor="end">69.3%</text>
+<text x="606" y="370" fill="#4d6577" font-size="17" font-weight="400" text-anchor="start">仓库内打乱选择</text>
+<rect x="772" y="356" width="226" height="15" fill="#edf2f5" rx="3"/>
+<rect x="772" y="356" width="174.86407369518136" height="15" fill="#4d6577" rx="3"/>
+<text x="1081" y="370" fill="#4d6577" font-size="17" font-weight="700" text-anchor="end">77.4%</text>
+<text x="606" y="418" fill="#007765" font-size="17" font-weight="700" text-anchor="start">位置共识</text>
+<rect x="772" y="404" width="226" height="15" fill="#edf2f5" rx="3"/>
+<rect x="772" y="404" width="178.51721713755143" height="15" fill="#007765" rx="3"/>
+<text x="1081" y="418" fill="#007765" font-size="17" font-weight="700" text-anchor="end">79.0%</text>
+<text x="606" y="466" fill="#4d6577" font-size="17" font-weight="400" text-anchor="start">按其他仓库成绩选</text>
+<rect x="772" y="452" width="226" height="15" fill="#edf2f5" rx="3"/>
+<rect x="772" y="452" width="182.24791086350976" height="15" fill="#4d6577" rx="3"/>
+<text x="1081" y="466" fill="#4d6577" font-size="17" font-weight="700" text-anchor="end">80.6%</text>
+<text x="606" y="514" fill="#4d6577" font-size="17" font-weight="400" text-anchor="start">事后可达上限</text>
+<rect x="772" y="500" width="226" height="15" fill="#edf2f5" rx="3"/>
+<rect x="772" y="500" width="196.41225626740948" height="15" fill="#4d6577" rx="3"/>
+<text x="1081" y="514" fill="#4d6577" font-size="17" font-weight="700" text-anchor="end">86.9%</text>
+<text x="606" y="576" fill="#4d6577" font-size="15" font-weight="400" text-anchor="start">灰色底条为 0 到 100%。打乱时保留各提交的选择频率。</text>
+<text x="40" y="652" fill="#4d6577" font-size="16" font-weight="400" text-anchor="start">A 读取参考补丁逐位置核对。B 的位置共识只比较候选，按其与其余候选的平均位置 Jaccard 排序。</text>
+</g>
+</svg>
