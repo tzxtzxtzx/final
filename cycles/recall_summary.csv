@@ -1,0 +1,7 @@
+unit,group,n,retry,within10,unchanged,recovered,failed_again
+first,any,59,7,7,4,2,5
+first,available,16,7,7,4,2,5
+first,same_state,6,2,2,0,2,0
+all,any,121,11,11,7,4,7
+all,available,25,11,11,7,4,7
+all,same_state,10,4,4,2,3,1

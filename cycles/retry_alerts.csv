@@ -1,0 +1,11 @@
+sample,policy,n,tasks,labeled,resolved,recovered,failed,unknown,retry,later_pass,left_edit,remaining
+development,fail_twice,14,13,14,4,0,14,0,11,8,12,624
+development,twice_no_source,9,9,9,4,0,9,0,6,5,7,399
+development,twice_bare,1,1,1,1,0,1,0,0,0,1,30
+development,fail_thrice,7,6,7,2,0,7,0,5,3,6,303
+development,thrice_bare,0,0,0,0,0,0,0,0,0,0,0
+new,fail_twice,59,49,59,44,0,59,0,39,23,37,1479
+new,twice_no_source,36,31,36,28,0,36,0,27,16,25,992
+new,twice_bare,7,7,7,6,0,7,0,5,5,6,174
+new,fail_thrice,25,19,25,18,0,25,0,22,10,23,817
+new,thrice_bare,4,4,4,3,0,4,0,3,3,4,85
