@@ -1,0 +1,5 @@
+agent,resolved,n,after,ran_after,pass_after,fail_after,final_pass
+sweagent,1,30,30,25,24,8,24
+sweagent,0,30,28,19,18,5,17
+openhands,1,30,30,23,23,5,23
+openhands,0,30,30,26,26,10,23

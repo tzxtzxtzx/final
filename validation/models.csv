@@ -1,0 +1,9 @@
+id,submission,artifact
+agentless,20250627_agentless_MCTS-Refine-7B,all_preds.jsonl
+oh_kimi,20250716_openhands_kimi_k2,all_preds.jsonl
+oh_qwen,20250805-openhands-Qwen3-Coder-480B-A35B-Instruct,all_preds.jsonl
+oh_gpt5,20250807_openhands_gpt5,all_preds.jsonl
+frog,20251110_frogmini-14b,all_preds.jsonl
+live_gemini,20251120_livesweagent_gemini-3-pro-preview,preds.json
+oh_opus,20251127_openhands_claude-opus-4-5,all_preds.jsonl
+live_opus,20251215_livesweagent_claude-opus-4-5,preds.json
