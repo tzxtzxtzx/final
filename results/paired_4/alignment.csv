@@ -1,0 +1,9 @@
+agent,instance_id,base_commit,file_jaccard,file_coverage,hunk_overlap
+sweagent,sympy__sympy-13757,a5e6a101869e027e7930e694f8b1cfb082603453,1.0,1.0,1
+openhands,sympy__sympy-13757,a5e6a101869e027e7930e694f8b1cfb082603453,1.0,1.0,1
+sweagent,astropy__astropy-14598,80c3854a5f4f4a6ab86c03d9db7854767fcd83c1,0.5,1.0,1
+openhands,astropy__astropy-14598,80c3854a5f4f4a6ab86c03d9db7854767fcd83c1,1.0,1.0,0
+sweagent,sphinx-doc__sphinx-9658,232dbe41c5250eb7d559d40438c4743483e95f15,0.0,0.0,0
+openhands,sphinx-doc__sphinx-9658,232dbe41c5250eb7d559d40438c4743483e95f15,0.0,0.0,0
+sweagent,sympy__sympy-19040,b9179e80d2daa1bb6cba1ffe35ca9e6612e115c9,1.0,1.0,0
+openhands,sympy__sympy-19040,b9179e80d2daa1bb6cba1ffe35ca9e6612e115c9,0.0,0.0,0

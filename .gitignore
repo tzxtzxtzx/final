@@ -7,6 +7,7 @@
 secrets/
 # 本机环境和缓存
 .venv/
+.venv-local/
 venv/
 __pycache__/
 *.py[cod]
@@ -17,3 +18,7 @@ __pycache__/
 Thumbs.db
 .DS_Store
 ~$*
+
+/data/
+/runs/
+/.mpl/

@@ -1,0 +1,9 @@
+agent,instance_id,parse_status
+sweagent,sympy__sympy-13757,ok
+openhands,sympy__sympy-13757,ok
+sweagent,astropy__astropy-14598,ok
+openhands,astropy__astropy-14598,ok
+sweagent,sphinx-doc__sphinx-9658,ok
+openhands,sphinx-doc__sphinx-9658,ok
+sweagent,sympy__sympy-19040,ok
+openhands,sympy__sympy-19040,ok
