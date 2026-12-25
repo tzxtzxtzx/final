@@ -2,6 +2,10 @@
 
 [课题三毕业设计要求清单](docs/requirements.md)
 
+**代码结构、修改过程和候选选择**　[研究总览](deepening/report.md)　[过程回放研究](deepening/trajectory.md)　[候选选择研究](deepening/selection.md)　[离线交互图](deepening/view.html)　[复现与工具](deepening/README.md)
+
+在 450 道任务上分析 3,504 份补丁，重建两套历史系统的 182 条动作序列。另核对上轮参考补丁坐标，245 题中有 7 题需要重定位。实验区分事后比较、轨迹演化和无参考答案的候选选择，仍独立于正式论文。
+
 **位置反例与候选选择**　[研究报告](boundaries/report.md)　[结果图](boundaries/findings.svg)　[离线打分工具与复现说明](boundaries/README.md)
 
 核查 402 份反例，追踪参考位置、函数边界和目标组与回归组的失败情况。在 359 道题上评估无参考答案的候选排序，加入仓库内置换对照，再回到原两套系统检查结果能否迁移。均为拓展实验。

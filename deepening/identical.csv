@@ -1,0 +1,13 @@
+sample,resolved,scope,n,both_parsed,identical,usable
+extension,0,all,31,31,0,31
+extension,0,no_omissions,18,18,0,18
+extension,1,all,31,31,0,31
+extension,1,no_omissions,15,15,0,15
+original,0,all,60,60,1,60
+original,0,no_omissions,27,27,0,27
+original,1,all,60,60,9,60
+original,1,no_omissions,39,39,4,39
+panel,0,all,959,949,1,946
+panel,0,no_omissions,608,608,0,606
+panel,1,all,1913,1913,501,1901
+panel,1,no_omissions,1305,1305,374,1299
