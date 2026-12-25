@@ -2,6 +2,17 @@
 
 本项目分析 SWE-agent 与 OpenHands 在 SWE-bench Verified 上的公开执行轨迹。研究重点是统一事件格式、比较成功与失败轨迹的行为特征、核对修复位置，并检查两种 Agent 的表现是否一致。
 
+## 论文统计结果
+
+[分析报告与四幅论文图](docs/statistics.md) · [300 dpi PNG 和矢量 PDF](results/statistics/figures) · [分组描述统计](results/statistics/descriptive.csv) · [主检验及稳健性检验](results/statistics/tests.csv) · [同题配对检验](results/statistics/paired.csv)
+
+已安装 requirements.txt 的 Python 环境可直接读取仓库内的 CSV。生成图表需要微软雅黑、思源黑体 Noto Sans CJK SC、黑体或苹方之一。无需下载原始轨迹。
+
+```powershell
+.\.venv-local\Scripts\python.exe src/study.py
+.\.venv-local\Scripts\python.exe src/figures.py
+```
+
 ## 60 个共同任务与 120 条执行轨迹
 
 阅读[样本与分类规则](docs/dataset.md)。两份公开提交各包含 30 条成功轨迹和 30 条失败轨迹。首批四题包含在这 60 题中，合并表格时请勿重复计数。
