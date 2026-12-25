@@ -1,4 +1,5 @@
-"""Fetch the four pilot references for offline evaluation only."""
+"""Fetch references for offline evaluation only."""
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode
 from collect import sample
@@ -20,5 +21,7 @@ def gold(task):
 
 
 if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--n',type=int,default=4)
     with ThreadPoolExecutor(4) as pool:
-        list(pool.map(gold,sample()[:4]))
+        list(pool.map(gold,sample()[:parser.parse_args().n]))

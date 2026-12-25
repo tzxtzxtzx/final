@@ -12,7 +12,7 @@ def get(url, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
         tmp = path.with_suffix(path.suffix+'.part')
-        subprocess.run(['curl','-fsSL','--retry','2','--max-time','600',url,'-o',str(tmp)], check=True)
+        subprocess.run(['curl','-fsSL','--retry','2','--max-time','75' if 'trajs/' not in url or 'openhands' in url else '600',url,'-o',str(tmp)], check=True)
         tmp.replace(path)
     return path
 

@@ -1,0 +1,3 @@
+instance_id,agent,report_resolved,summary_resolved,decision
+scikit-learn__scikit-learn-26323,sweagent,True,False,exclude_pair_label_conflict
+matplotlib__matplotlib-24149,sweagent,True,False,exclude_pair_label_conflict

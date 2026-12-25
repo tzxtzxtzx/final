@@ -12,7 +12,15 @@ class TestEvents(unittest.TestCase):
             ('grep -n python a.py','search'),
             ('str_replace_editor view /testbed/a.py --view_range 2 4','read'),
             ('str_replace_editor create /tmp/a.py --file_text "pytest"','edit'),
-            ('submit','submit'), ('think','other')]
+            ('submit','submit'), ('think','aux'), ('git reset HEAD','aux'),
+            ('rm tmp.py','aux'), ('git restore a.py','edit'),
+            ('git restore --staged a.py','aux'), ('git diff','read'),
+            ('pip install pytest','aux'), ('cat > a.py','edit'),
+            ('tool_unknown','other'), ('','other')]
+        cases.extend([('cd /workspace/d/tests && ./runtests.py i18n','test'),
+                      ('./bin/test module','test'),('./bin/test --help','read'),
+                      ('git tag | grep 5.1','search'),('pylint example.py','test'),
+                      ('readlink -f /testbed','read'),('echo "$PYTHONPATH"','read')])
         for cmd, expected in cases:
             with self.subTest(cmd=cmd):
                 self.assertEqual(classify(cmd)[0],expected)
@@ -56,7 +64,33 @@ class TestEvents(unittest.TestCase):
         with self.assertRaises(ValueError):
             features([])
 
+    def test_auxiliary_is_retained(self):
+        raw={'trajectory':[{'action':c} for c in
+                           ['git add a.py','git reset HEAD','rm test.py','pytest','']]}
+        m=features(list(parse('sweagent','t',raw)))
+        self.assertEqual((m['n_steps'],m['auxiliary'],m['other']),(5,3,1))
+        self.assertEqual(m['test_rate'],0.2)
+        self.assertIsNone(m['first_edit'])
+
+    def test_restore_many_files_counts_once(self):
+        raw={'trajectory':[{'action':'str_replace_editor insert /testbed/a.py'},
+                           {'action':'git checkout -- a.py b.py'},
+                           {'action':'git restore --staged a.py b.py'}]}
+        rows=list(parse('sweagent','t',raw))
+        self.assertEqual(rows[1]['files'],['a.py','b.py'])
+        self.assertEqual(features(rows)['repeat_rate'],0.5)
+
+    def test_copy_paths(self):
+        self.assertEqual(classify('cp /a/x.py /b/ && cp /a/y.py /b/')[2],
+                         ['/b/x.py','/b/y.py'])
+        self.assertEqual(classify('cp src.py dst.py')[2],['dst.py'])
+        self.assertEqual(classify('cp *.py /b/')[2],[])
+        self.assertEqual(classify('cd /testbed/demo && cp ../a.py . && python -m sphinx')[2],
+                         ['/testbed/demo/a.py'])
+        self.assertEqual(classify('mkdir trial')[:2],('aux','directory'))
+
     def test_unknown_is_not_failure(self):
         self.assertEqual(truncation(None),'unknown')
         self.assertTrue(truncation('exit_cost'))
+        self.assertTrue(truncation('submitted (exit_cost)'))
         self.assertFalse(truncation('submitted'))

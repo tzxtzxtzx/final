@@ -2,7 +2,19 @@
 
 本项目分析 SWE-agent 与 OpenHands 在 SWE-bench Verified 上的公开执行轨迹。研究重点是统一事件格式、比较成功与失败轨迹的行为特征、核对修复位置，并检查两种 Agent 的表现是否一致。
 
-## 复现第一轮配对试验
+## 60 个共同任务与 120 条执行轨迹
+
+阅读[样本与分类规则](docs/dataset.md)。两份公开提交各包含 30 条成功轨迹和 30 条失败轨迹。首批四题包含在这 60 题中，合并表格时请勿重复计数。
+
+| 表格 | 一行代表什么 |
+| --- | --- |
+| [行为特征](results/paired_60/features.csv) | 一条轨迹，包括官方标签及原始文件的 SHA-256 |
+| [补丁对齐](results/paired_60/alignment.csv) | 一条轨迹的最终补丁与参考补丁的比较 |
+| [动作序列](results/paired_60/actions.csv) | 一次动作，去除命令、文件名与模型文本 |
+| [清洗状态](results/paired_60/cleaning.csv) | 一个 Agent 在一个任务上的解析状态 |
+| [排除记录](results/paired_60/exclusions.csv) | 一道因官方标签冲突被剔除的题 |
+
+## 复现完整样本
 
 在项目根目录使用 Python 3.11 和 curl。以下命令适用于 Windows PowerShell。首次运行需联网，下载文件保留在本机。
 
@@ -11,17 +23,19 @@ python -m venv .venv-local
 .\.venv-local\Scripts\python.exe -m pip install -r requirements.txt
 $env:PYTHONPATH = "src"
 .\.venv-local\Scripts\python.exe -m unittest discover -s tests
-.\.venv-local\Scripts\python.exe src/collect.py --n 4
-.\.venv-local\Scripts\python.exe src/analyze.py --n 4
-.\.venv-local\Scripts\python.exe src/gold.py
-.\.venv-local\Scripts\python.exe src/align.py
+.\.venv-local\Scripts\python.exe src/collect.py --n 60 --separate-swe
+.\.venv-local\Scripts\python.exe src/batch.py
+.\.venv-local\Scripts\python.exe src/gold.py --n 60
+.\.venv-local\Scripts\python.exe src/analyze.py --n 60
+.\.venv-local\Scripts\python.exe src/align.py --n 60
+.\.venv-local\Scripts\python.exe src/verify.py
 ```
 
-参数 n 是共同任务数，每个任务有两条轨迹。若大文件下载超时，可在原进程退出后运行 `python src/ranges.py` 分段补齐前四个任务的 SWE-agent 轨迹，再重跑采集。下载器跳过已完成的文件。
+参数 n 是共同任务数，每个任务有两条轨迹。batch.py 专门下载 60 题的 SWE-agent 轨迹，可续传。网络中断或数据服务限流时，等进程退出并稍后重跑对应下载步骤。下载器跳过已完成的文件。仅查阅 CSV 时无需下载原始数据。
 
 查看[字段盘点与研究计划](docs/pilot.md)、[清洗记录](results/paired_4/cleaning.csv)和[行为特征](results/paired_4/features.csv)。这是流程验证，尚未用于正式统计推断。
 
-另见[补丁对齐表](results/paired_4/alignment.csv)。标准补丁下载及对齐脚本目前限定为首批四个任务。
+另见[首轮补丁对齐表](results/paired_4/alignment.csv)。复现前四题可将 collect、gold、analyze、align 的 n 改为 4，collect 去掉 --separate-swe，跳过 batch 和 verify。
 
 ## 两台电脑如何接续工作
 

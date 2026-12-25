@@ -14,7 +14,7 @@ fields = dict(traj_id='string',agent='string',instance_id='string',step='integer
               command='string',exit_code=['null','integer'],has_error='boolean')
 properties = {k:{'type':v} for k,v in fields.items()}
 properties.update(files={'type':'array','items':{'type':'string'}},
-                  event={'enum':['read','search','edit','test','submit','error','other']})
+                  event={'enum':['read','search','edit','test','submit','error','other','aux']})
 validator = Draft202012Validator({'type':'object','required':list(properties),
                                   'properties':properties,'additionalProperties':False})
 
