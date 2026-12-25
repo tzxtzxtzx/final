@@ -44,6 +44,8 @@
 
 ## 论文统计结果
 
+[研究贡献与答辩准备](docs/innovation.md)另附[同题指标口径对照](review/paired_definitions.csv)，属论文 edebd02 之后的探索性分析。在根目录运行 `python review/paired_definitions.py` 可单独复算。
+
 [分析报告与四幅论文图](docs/statistics.md) · [300 dpi PNG 和矢量 PDF](results/statistics/figures) · [分组描述统计](results/statistics/descriptive.csv) · [主检验及稳健性检验](results/statistics/tests.csv) · [同题配对检验](results/statistics/paired.csv)
 
 已安装 requirements.txt 的 Python 环境可直接读取仓库内的 CSV。生成图表需要微软雅黑、思源黑体 Noto Sans CJK SC、黑体或苹方之一。无需下载原始轨迹。
