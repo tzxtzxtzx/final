@@ -1,0 +1,17 @@
+agent,instance_id,step,source_index,reason,has_error,exit_code
+sweagent,sphinx-doc__sphinx-9658,20,19,replacement_not_performed,1,
+sweagent,django__django-13964,53,52,replacement_not_performed,1,
+sweagent,sphinx-doc__sphinx-8595,43,42,replacement_not_performed,1,
+sweagent,sphinx-doc__sphinx-8595,56,55,replacement_not_performed,1,
+sweagent,sphinx-doc__sphinx-8595,66,65,replacement_not_performed,1,
+sweagent,django__django-13344,54,53,replacement_not_performed,1,
+sweagent,sphinx-doc__sphinx-9258,28,27,parent_directory_missing,1,
+sweagent,sphinx-doc__sphinx-9258,46,45,parent_directory_missing,1,
+sweagent,sphinx-doc__sphinx-9258,61,60,replacement_not_performed,1,
+sweagent,sphinx-doc__sphinx-9258,79,78,parent_directory_missing,1,
+sweagent,sphinx-doc__sphinx-9258,89,88,parent_directory_missing,1,
+openhands,pylint-dev__pylint-6386,32,64,internal_check_failure,1,0
+openhands,pylint-dev__pylint-6386,58,116,internal_check_failure,1,0
+sweagent,django__django-14539,52,51,replacement_not_performed,1,
+sweagent,django__django-14539,58,57,replacement_not_performed,1,
+sweagent,django__django-11149,29,28,replacement_not_performed,1,

@@ -13,6 +13,9 @@ import tempfile
 from settings import N, CONFIG
 
 ROOT = Path(__file__).resolve().parents[1]
+REVIEW_INPUTS = [Path('review/evidence_flags.csv'),Path('review/simulated_labels.csv')]
+REVIEW_TABLES = [Path('review')/f'{name}.csv' for name in
+                 ('by_repository','by_definition','joint_holm','run_checks','corrections')]
 
 
 def digest(path):
@@ -41,7 +44,7 @@ def main():
         def invoke(cwd,*params):
             record('>', 'python', *params)
             actual = list(params)
-            if actual[0].startswith('src/'):
+            if actual[0].startswith(('src/','review/')):
                 actual[0] = str(ROOT/actual[0])
             result = subprocess.run([sys.executable,*actual],cwd=cwd,env=env,
                                     stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
@@ -59,6 +62,7 @@ def main():
             record(name,actual,'ok' if actual==expected else 'version differs')
         for path in sorted([*Path('src').glob('*.py'),*Path('src').glob('*.html'),
                             *Path('tests').glob('test*.py'),Path('experiment.toml'),
+                            Path('review/check.py'),*REVIEW_INPUTS,
                             Path('requirements.txt'),Path('audit/review_labels.csv'),Path('audit/selection.csv')]):
             record('source',path.as_posix(),digest(path))
         invoke(ROOT,'-m','unittest','discover','-s','tests','-v')
@@ -70,7 +74,7 @@ def main():
         # Only audited input files are copied. No local opinions or machine paths in results.
         with tempfile.TemporaryDirectory(dir=run) as tmp:
             work = Path(tmp)
-            for path in [Path('data/tasks.xml'),Path('audit/review_labels.csv'),Path('audit/selection.csv'),
+            for path in [*REVIEW_INPUTS,Path('data/tasks.xml'),Path('audit/review_labels.csv'),Path('audit/selection.csv'),
                          *(Path('data/oracle')/a/'results.json' for a in CONFIG['submissions'])]:
                 if path.exists():
                     (work/path).parent.mkdir(parents=True,exist_ok=True)
@@ -87,22 +91,24 @@ def main():
                 for job in [('inventory.py',),('analyze.py','--n',n),('align.py','--n',n),
                             ('verify.py',),('audit.py',),('study.py',),('sensitivity.py',),('figures.py',)]:
                     invoke(work,'src/'+job[0],*job[1:])
+                invoke(work,'review/check.py','--local')
             finally:
-                for folder in ['results','audit']:
+                for folder in ['results','audit','review']:
                     if (work/folder).exists():
                         shutil.copytree(work/folder,run/folder)
         # Missing outputs must also fail validation, even if a stage returned zero.
         expected = set(Path('results/paired_60').glob('*.csv')) - {Path('results/paired_60/exclusions.csv')}
         expected.update(p for p in Path('results/statistics').rglob('*') if p.suffix in ('.png','.pdf','.csv'))
         expected.update(Path('audit').glob('*.csv'))
+        expected.update(REVIEW_TABLES)
         missing = [p for p in sorted(expected) if not (run/p).is_file()]
         for path in missing:
             record('missing',path.as_posix())
         mismatches = []
-        for folder in ('results','audit'):
+        for folder in ('results','audit','review'):
             for path in sorted((run/folder).rglob('*')):
                 ref = path.relative_to(run)
-                if not path.is_file() or path.name in ('selection.csv','review_labels.csv'):
+                if not path.is_file() or ref in REVIEW_INPUTS or path.name in ('selection.csv','review_labels.csv'):
                     continue
                 if path.suffix=='.pdf':
                     record('generated',ref.as_posix())

@@ -2,9 +2,9 @@
 
 [课题三毕业设计要求清单](docs/requirements.md)
 
-[论文深度审查报告](docs/deep-review.md) · [审查脚本](review/check.py) · [待核查的错误标记与退出码](review/evidence_flags.csv)
+[论文深度审查报告](docs/deep-review.md) · [审查脚本](review/check.py) · [原审查清单](review/evidence_flags.csv)
 
-针对 `6842537` 的审查复现了原主分析，另发现 14 处编辑失败漏标和 1 处退出码冲突。逐仓库剔除和补丁口径对照见报告。审查期间保留论文和正式结果原样，以下进度对应被审查版本。
+已修正 14 处编辑失败漏标及 1 处外层退出码解析问题。全样本重算另检出 1 处内部检查失败，见[本轮 16 步诊断](review/corrections.csv)。第五章增加[逐仓库剔除](review/by_repository.csv)、[补丁口径对照](review/by_definition.csv)和[十二项合并校正](review/joint_holm.csv)。第六章以全部单题报告核实 60 条失败运行中 9 条仅回归组未通过。
 
 [毕业论文初稿（Word）](thesis/draft.docx) · [在线阅读（Markdown）](thesis/draft.md)
 
@@ -16,7 +16,7 @@
 
 [人工复核指南](docs/human-review.md) · [实验环境](ENV.md) · [集中配置](experiment.toml) · [清洗与重试记录](docs/cleaning.md) · [完整复现日志](results/reproduction/run.log)
 
-[错误标记变化](results/reproduction/error_changes.csv)涉及 48 步，标记总数从 607 增至 645。六项主指标及统计结论保持不变。[窄口径检验](results/statistics/narrow_tests.csv)剔除 151 次明确查询，OpenHands 测试频率中位数降至成功组 29.3%、失败组 30.8%，Holm 校正后 p = 1.0000。当前尚需本人完成 10 条随机复核与案例确认。原[审查报告](docs/progress-review.md)留作修订前基线。
+[错误标记变化](results/reproduction/error_changes.csv)累计涉及 42 条轨迹的 63 步，标记总数从 607 增至 645，再增至 660。六项主指标及统计结论保持不变。[窄口径检验](results/statistics/narrow_tests.csv)剔除 151 次明确查询，OpenHands 测试频率中位数降至成功组 29.3%、失败组 30.8%，Holm 校正后 p = 1.0000。当前尚需本人完成 10 条随机复核与案例确认。原[审查报告](docs/progress-review.md)留作修订前基线。
 
 按 [ENV](ENV.md) 安装后，在仓库根目录使用 PowerShell。选择其中一条执行。结果、日志和校验信息写入独立的 runs 子目录，正式结果表保持不变。
 
@@ -37,6 +37,7 @@
 
 ~~~powershell
 .\.venv-local\Scripts\python.exe src/analyze.py --n 60
+.\.venv-local\Scripts\python.exe src/verify.py
 .\.venv-local\Scripts\python.exe src/audit.py
 .\.venv-local\Scripts\python.exe src/review.py
 ~~~
@@ -50,6 +51,7 @@
 ```powershell
 .\.venv-local\Scripts\python.exe src/study.py
 .\.venv-local\Scripts\python.exe src/sensitivity.py --tables-only
+.\.venv-local\Scripts\python.exe review/check.py
 .\.venv-local\Scripts\python.exe src/figures.py
 ```
 

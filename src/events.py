@@ -125,11 +125,26 @@ TEST_DIAGNOSTIC = re.compile(
     r"|!+[ \t]+Interrupted: [1-9]\d* errors? during collection\b)", re.M)
 
 
-def feedback_status(kind, obs):
-    status = re.search(r'exit code\s*[:=]?\s*(-?\d+)', obs, re.I)
+TOOL_STATUS = re.compile(
+    r'^\[(?:Command finished|The command completed) with exit code (-?\d+)\.?\]\s*\Z', re.M)
+PLAIN_STATUS = re.compile(r'exit code\s*[:=]?\s*(-?\d+)', re.I)
+EDITOR_FAILURE = {
+    'str_replace': re.compile(r'No replacement was performed[.,]'),
+    'create': re.compile(r'The parent directory [^\r\n]+ does not exist\.'),
+}
+# A script may treat a nonzero subcommand status as expected. Only count
+# explicit failed checks paired with a printed status, never that number alone.
+CHECK_FAILURE = re.compile(r'^Exit code:[ \t]*-?\d+[ \t]*\r?\n✗[ \t]+\S', re.M)
+
+
+def feedback_status(kind, obs, subtype=None):
+    status = TOOL_STATUS.search(obs) or PLAIN_STATUS.search(obs)
     code = int(status[1]) if status else None
     failed = bool(code or ERROR_LINE.search(obs)
-                  or (kind == 'test' and TEST_DIAGNOSTIC.search(obs)))
+                  or (kind == 'edit' and subtype in EDITOR_FAILURE
+                      and EDITOR_FAILURE[subtype].match(obs))
+                  or (kind == 'test' and (TEST_DIAGNOSTIC.search(obs)
+                                          or CHECK_FAILURE.search(obs))))
     return code, failed
 
 
@@ -138,10 +153,11 @@ def parse(agent, task, raw):
     for step,(index,cmd,obs,call_id) in enumerate(adapter(raw),1):
         kind,sub,paths = classify(cmd)
         paths = [re.sub(r'^/(?:testbed|workspace/[^/]+)/','',p) for p in paths]
-        code, failed = feedback_status(kind, obs)
+        code, failed = feedback_status(kind, obs, sub)
         row = dict(traj_id=agent+'__'+task,agent=agent,instance_id=task,step=step,
                    source_index=index,call_id=call_id,event=kind,subtype=sub,files=paths,
-                   command=cmd[:500],exit_code=code,has_error=failed)
+                   command=cmd[:500],exit_code=code,has_error=failed,
+                   internal_check_failed=bool(kind=='test' and CHECK_FAILURE.search(obs)))
         yield row
         if failed:
             yield dict(row,event='error',subtype='observation')

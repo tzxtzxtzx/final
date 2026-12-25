@@ -2,11 +2,11 @@
 
 ## 摘要
 
-代码 Agent 在真实仓库中修复缺陷时，会反复检索文件、编辑代码并运行测试。最终评测可以判定任务是否解决，却无法直接说明成功与失败的运行在何处出现差异。本文选取 SWE-bench Verified 上 SWE-agent 与 OpenHands 的两份公开提交，按两个系统的评测结果组合分层，抽取 60 道共同任务的 120 条执行轨迹。通过统一两类日志的动作与反馈表示，提取 8,318 个动作，计算轨迹长度、首次编辑位置、测试调用频率、重复编辑率、文件对齐度和代码块重叠指标。
+代码 Agent 在真实仓库中修复缺陷时，会反复检索文件、编辑代码并运行测试。最终评测可以判定任务是否解决，却无法直接说明成功与失败的运行在何处出现差异。本文选取 SWE-bench Verified 上 SWE-agent 与 OpenHands 的两份公开提交，按两个系统的评测结果组合分层，抽取 60 道共同任务的 120 条执行轨迹。通过统一两类日志的动作与反馈表示，提取 8,318 个动作，计算轨迹长度、首次编辑调用位置、测试类调用频率、重复编辑率、文件对齐度和代码块重叠指标。
 
 研究在每个 Agent 内分别比较成功组与失败组，采用双侧 Mann–Whitney U 检验和 Fisher 精确检验，报告 Cliff’s δ 及其置信区间，并对每组六项检验实施 Holm 校正。两种 Agent 的四项过程指标均未检出显著差异。扣除明确的版本与帮助查询后，测试频率的检验结论不变。SWE-agent 成功组与失败组的文件对齐度中位数分别为 1.00 和 0.50，代码块重叠率分别为 90.0% 和 56.7%，校正后 p 值分别为 0.0106 和 0.0370。排除 3 条已知截断轨迹后，两项差异仍显著。OpenHands 的对齐指标方向相同，校正后未达到显著水平。在双方结果相反的 30 道任务中，成功方的文件对齐度有 18 题更高、4 题更低、8 题相同。
 
-AI 辅助案例复核发现，部分成功补丁没有修改参考文件，部分失败补丁尽管通过了全部目标测试，仍未通过回归检查。研究结果支持将修复位置对齐程度用于离线描述，同时保留官方测试结果作为成败判据。上述关联限于所选提交和样本，无法证明特定行为会提高修复成功率。
+事后分析显示，逐一排除仓库时，SWE-agent 的两项对齐差异方向保持一致，但排除占 23 题的 Django 后均未达到显著水平。排除补丁中的新增文件后，文件对齐度的校正 p 值升至 0.0650。60 条失败运行中有 9 条通过全部目标测试，仍有回归测试失败。修复位置可用于描述所选提交在这一分层样本中的差异，不能据此推断某种操作能提高成功率。
 
 关键词　代码智能体；执行轨迹；仓库级软件维护；行为分析；SWE-bench
 
@@ -14,11 +14,11 @@ AI 辅助案例复核发现，部分成功补丁没有修改参考文件，部�
 
 A Trajectory-Based Analysis of Successful and Failed Repository-Level Coding Agent Runs
 
-A final evaluation identifies whether a coding agent resolved an issue, but it reveals little about how the agent worked. This study examines 120 public trajectories from SWE-agent and OpenHands on 60 common SWE-bench Verified tasks. Tasks were sampled across four strata defined by the joint outcomes of both agents. We mapped two distinct log formats to 8,318 actions and measured trajectory length, relative position of the first edit, test invocation frequency, repeated editing, file-set overlap, and overlap between patch hunks.
+A final evaluation identifies whether a coding agent resolved an issue, but it reveals little about how the agent worked. This study examines 120 public trajectories from SWE-agent and OpenHands on 60 common SWE-bench Verified tasks. Tasks were sampled across four strata defined by the joint outcomes of both agents. We mapped two distinct log formats to 8,318 actions and measured trajectory length, relative position of the first edit request, frequency of test-related calls, repeated editing, file-set overlap, and overlap between patch hunks.
 
 Within each agent, we used two-sided Mann–Whitney U and Fisher exact tests and applied Holm correction to six comparisons. None of the four process metrics reached statistical significance after correction. For SWE-agent, the median file-set Jaccard index was 1.00 for successful runs and 0.50 for failed runs. Hunk overlap occurred in 90.0% and 56.7% of runs, respectively. The adjusted p-values were 0.0106 and 0.0370. Both differences remained significant after excluding three cost-limited runs. OpenHands showed the same direction for both alignment metrics, but neither difference was significant after correction.
 
-Among 30 tasks with discordant outcomes, the successful run had higher file-set overlap in 18 cases, lower overlap in four, and equal overlap in eight. Excluding isolated help and version queries did not change the inference for test frequency. AI-assisted case comparisons show that a patch may pass evaluation without touching any reference file. Other patches passed the target tests but failed regression tests. Alignment is therefore useful for retrospective analysis, while the observations do not establish causal effects or prospective predictive performance.
+On 18 of the 30 tasks with discordant outcomes, the successful run had higher file overlap. Excluding version and help queries did not change the inference for test frequency. In exploratory analyses, both SWE-agent effects remained positive when each repository was omitted in turn. Neither reached significance after removing the 23 Django tasks. Excluding newly added files raised the adjusted p-value for file overlap to 0.0650. Among the 60 failed runs, nine passed all target tests but failed at least one regression test. Alignment describes the final patches in this stratified sample. It does not establish a causal effect on task resolution.
 
 Keywords　coding agents, execution trajectories, repository-level maintenance, behavioral analysis, SWE-bench
 
@@ -75,7 +75,7 @@ Xia 等的 Agentless 将软件问题处理划分为定位、修复和验证等�
 
 Majgaonkar 等比较了多种代码 Agent 的成功与失败轨迹，考察轨迹长度及修复定位，观察到失败运行往往更长[6]。Chen 等把求解阶段的日志与测试阶段的错误区分开来，研究执行过程中出现的异常及其处理[7]。这些研究提示，轨迹中间出现错误和最终修复失败是需要分别记录的事件。
 
-本文选择两份时间接近、模型系列标注相同的公开提交，以共同任务和明确的统计口径检查这些现象。与直接汇总所有运行相比，按 Agent 分开比较可以避免把接口差异直接计入组间差异。限定共同任务则让案例比较具有确定的参照对象。这样的设计也改变了样本组成，因而已有研究的数值仅作背景，本文不以复现其显著性作为验收条件。
+本文把这两类观察放在同一批任务上检验。按系统分别比较成功与失败轨迹，可以保留各自的调用边界，避免把工具接口造成的计步差异混入组间比较。再对同题运行核查最终补丁和评测反馈，可以区分两个问题。智能体是否更早发起编辑，取决于执行轨迹。修改是否落在参考修复位置，则需要在补丁形成后判断。
 
 ## 第三章　执行轨迹统一表示与特征计算
 
@@ -110,15 +110,19 @@ SWE-agent 的轨迹文件以对象形式存储，trajectory 数组中的每个�
 
 aux 记录状态管理等辅助行为，other 保留无法归类的动作。两者合并用于检查六类核心事件的覆盖率。提交后仍可能出现测试或清理，解析持续到原始记录末尾。
 
-判错时先检查非零退出码及行首异常信息，排除带源码行号的回溯示例。对测试类动作另识别 Python 模块缺失或定位失败、输出末尾的未识别参数提示，以及 pytest 收集阶段的中断摘要。错误标记用于定位异常线索，不参与官方成败判定或六项指标计算。
+判错时检查非零退出码及行首异常信息，排除带源码行号的回溯示例。对测试类动作另识别 Python 模块缺失或定位失败、输出末尾的未识别参数提示，以及 pytest 收集阶段的中断摘要。错误标记用于定位异常线索，不参与官方成败判定或六项指标计算。
+
+若反馈末尾有工具给出的命令结束状态，以该状态记录外层退出码。没有结束状态时，文本中的退出码仅作诊断线索。测试脚本可能自行打印多次子命令状态，预期中的非零值不单独判错。若状态行下一行以叉号明确标出检查失败，则另记内部检查失败。一次调用即使同时触发多条规则，仍只附加一个错误标记。
+
+编辑工具的替换操作只有在反馈开头明确报告未执行替换时，才触发替换失败规则。创建操作同样要求反馈开头说明父目录不存在。该限制可以排除帮助文本和源码中引用的同类提示。编辑尝试仍按原步号计入过程指标。
 
 ### 3.4　过程指标的数学定义
 
 令一条轨迹包含 L 个按时间排列的动作。令 E 和 T 分别表示编辑和测试的步号集合。第 i 次动作涉及的规范化文件路径集合记为 Fᵢ。对路径去除已知工作目录前缀，使同一仓库中的绝对路径与相对路径尽量可比。
 
-轨迹长度 L 统计全部动作，包括辅助动作及无法识别的记录。一个动作若产生错误反馈，反馈沿用其步号。首次编辑位置定义为 min(E) / L。轨迹未发生编辑时该值缺失。由于创建测试脚本同样算编辑，该指标量化第一次改变文件的相对时点，不能据此判断何时定位到源码缺陷。
+轨迹长度 L 统计全部动作，包括辅助动作及无法识别的记录。错误反馈沿用原动作步号。首次编辑调用位置（下文简称首次编辑位置）定义为 min(E) / L，未发生编辑时留空。它记录首次发出编辑请求的相对时点，既不要求写入成功，也不要求编辑对象属于缺陷源码。
 
-测试调用频率定义为 |T| / L。一个运行了多个测试用例的命令在此处仍记为一次调用。为了覆盖不同工具生成的复现脚本，规则纳入通用 Python 调用。其代价是查询版本的命令也可能归入测试，第六章利用抽查记录衡量这一偏差。
+测试类调用频率（下文简称测试频率）定义为 |T| / L。一次调用即使运行多个用例，或因缺少模块而未启动用例，均计一次。为了覆盖不同工具生成的复现脚本，规则纳入通用 Python 调用。其代价是查询版本的命令也可能归入测试，第六章利用抽查记录衡量这一偏差。
 
 重复编辑率计算每次编辑与此前编辑路径集合的交集。对 i 属于 E，若 Fᵢ 与此前所有编辑路径的并集存在交集，则记 rᵢ = 1，否则记为 0。重复编辑率为所有 rᵢ 之和除以 |E|。一次还原多个文件的操作即使命中多个旧路径也只记一次。未编辑或存在无法确认目标路径的编辑时，重复率留空。该量不区分同一文件内不同功能区的修改，也不要求每次编辑请求实际写入成功。
 
@@ -152,17 +156,19 @@ aux 记录状态管理等辅助行为，other 保留无法归类的动作。两�
 
 每个入选任务均需具备两份可解析轨迹、两份评测报告、最终补丁及对应参考补丁。对原始轨迹保存 SHA-256，对联合主键执行唯一性校验，并比对单题结果与汇总清单。解析中检查源索引、工具调用标识、连续步号和错误事件的归属。若同一任务任一方缺失，不将另一方当作完整配对纳入。对未知截断状态保留独立取值，避免将缺少结束标记的轨迹默认归入失败组。
 
-质量复核分为随机抽查和同题案例核查。前者用随机种子 2026 在两套系统内各抽 5 条，核对动作序列及类别。后者从成败不同的任务中选 10 对，核对编辑位置、局部验证结果与官方评测。两类样本的选取目的不同，不能混用其比例。
+质量复核分为随机抽查和同题案例核查。前者用随机种子 2026 在两套系统内各抽 5 条，核对动作序列及类别。后者从成败不同的任务中选 10 对，有意保留对齐度相近而评测结果相反、发生回归失败或触及预算上限的运行，核对编辑位置、局部验证结果与官方评测。两类样本的选取目的不同，不能混用其比例。
+
+首轮按既定规则检查解析结果，第二轮由 AI 按动作意图先记录标签再对照程序。两轮均为辅助核查。第二轮样本参与规则修订，初判和修订前程序标记分别封存，仅报告样本内一致程度。
 
 ### 4.3　统计检验与效应量
 
 每种 Agent 的成功组和失败组各有 30 条观测。按组计算样本量、中位数、第一与第三四分位数、四分位距、均值和样本标准差。轨迹步数、编辑相对位置及重叠系数的取值受限或存在并列值，本文以分位数呈现分布，同时报告效应量，避免均值掩盖分布差异。
 
-对五项数值指标采用双侧 Mann–Whitney U 检验，使用带并列秩和连续性修正的渐近法[10]。U 值以成功组为第一组。该检验依据秩进行比较，当两组分布形态不同时，不能把检验结果简单解释成中位数检验。对代码块重叠这一二值指标，将结果与是否重叠组成二乘二列联表，进行双侧 Fisher 精确检验，并报告成功组相对失败组的优势比。
+对五项数值指标采用双侧 Mann–Whitney U 检验，使用带并列秩和连续性修正的渐近法[10]。U 值以成功组为第一组。该检验依据秩进行比较，当两组分布形态不同时，不能把检验结果简单解释成中位数检验。对代码块重叠这一二值指标，将结果与是否重叠组成二乘二列联表，进行双侧 Fisher 精确检验[11]，并报告成功组相对失败组的优势比。
 
-采用 Cliff’s δ 量化组间差异[11]。从成功组与失败组各取一条轨迹，指标值分别记为 X 和 Y，则 δ = P(X > Y) − P(X < Y)。样本估计对两组所有跨组组合计算符号并取平均，并列记零。二值指标的 δ 等于两组比例之差。按常用经验阈值，绝对值在 0.147、0.33 和 0.474 处分隔可忽略、小、中和大效应[12]。这些分界用于辅助阅读，具体意义仍需结合指标单位与置信区间判断。
+采用 Cliff’s δ 量化组间差异[12]。从成功组与失败组各取一条轨迹，指标值分别记为 X 和 Y，则 δ = P(X > Y) − P(X < Y)。样本估计对两组所有跨组组合计算符号并取平均，并列记零。二值指标的 δ 等于两组比例之差。按常用经验阈值，绝对值在 0.147、0.33 和 0.474 处分隔可忽略、小、中和大效应[13]。这些分界用于辅助阅读，具体意义仍需结合指标单位与置信区间判断。
 
-对两组分别按轨迹进行 10,000 次有放回重抽样，使用 δ 分布的 2.5% 与 97.5% 分位数估计单项 95% 置信区间。图中二值比例另给出 Wilson 区间。每种 Agent 的六项主检验构成一个检验族，采用 Holm 方法控制组内多重比较误差[13]。将原始 p 值升序排列，对第 i 项乘以 7−i，取截至该项的最大值并限制在 1 以内，再恢复原顺序。以校正后 p < 0.05 为判据。单项效应量区间未作多重校正，不能替代该判据。
+对两组分别按轨迹进行 10,000 次有放回重抽样，使用 δ 分布的 2.5% 与 97.5% 分位数估计单项 95% 置信区间，采用百分位 Bootstrap 方法[14]。图中二值比例另给出 Wilson 区间[15]。每种 Agent 的六项主检验构成一个检验族，采用 Holm 方法控制组内多重比较误差[16]。将原始 p 值升序排列，对第 i 项乘以 7−i，取截至该项的最大值并限制在 1 以内，再恢复原顺序。以校正后 p < 0.05 为判据。单项效应量区间未作多重校正，不能替代该判据。
 
 ### 4.4　稳健性与配对分析
 
@@ -174,11 +180,19 @@ aux 记录状态管理等辅助行为，other 保留无法归类的动作。两�
 
 同一任务可能因难度较高而使两个系统都执行更多步骤。为了控制任务身份，补充分析只取一方成功、另一方失败的题，计算每道题中成功方的值减去失败方的值。排除零差值后，使用双侧精确符号检验判断正负方向是否均衡，六项配对检验共同校正。该方法不要求两种系统使用相同工具，但差值仍可能包含工具和配置差异。
 
+### 4.5　仓库构成与补丁定义的敏感性分析
+
+为考察任务来源的影响，每次移除一个仓库的全部任务及双方轨迹，不补抽任务。分别重算各系统的组间差异，记录效应方向和校正 p 值。各次分析使用的任务相互重叠，不能视为十次独立重复实验。
+
+为区分上下文相交和实际改动相交，沿修复前的文件逐行读取补丁。删除与替换记原行号，纯插入记原文件的行间位置。只有在同一文件改动同一原行，或在同一间隙插入，才判为重叠。另一项检查只从 Agent 修改集合 A 中剔除新增文件，再与原参考集合 G 计算 Jaccard 系数。两项定义分别调整，每次只改一项。
+
+以上分析在查看样本后提出。每种方案仍按系统分别校正六项检验，不跨探索方案校正。另将两套系统的十二项主检验合并实施一次 Holm 校正，考察检验族定义的影响。第五章保留原主分析作为比较基准。
+
 ## 第五章　实验结果与分析
 
 ### 5.1　解析覆盖与数据完整性（RQ1）
 
-120 条轨迹均可解析，联合主键没有重复。60 个共同实例来自 10 个仓库，其中 Django 有 23 题，SymPy 与 Sphinx 各有 9 题。SWE-agent 有 3,952 步，OpenHands 有 4,366 步。表 5-1 仅统计主动作。修订后另有 645 个错误事件，其中 SWE-agent 197 个，OpenHands 448 个，均未重复计步。
+120 条轨迹均可解析，联合主键没有重复。60 个共同实例来自 10 个仓库，其中 Django 有 23 题，SymPy 与 Sphinx 各有 9 题。SWE-agent 有 3,952 步，OpenHands 有 4,366 步。表 5-1 仅统计主动作。修订后另有 660 个错误标记，其中 SWE-agent 211 个，OpenHands 449 个，均未重复计步。
 
 表 5-1　动作类别与计数
 
@@ -211,6 +225,8 @@ aux 记录状态管理等辅助行为，other 保留无法归类的动作。两�
 图 5-1　按 Agent 与官方评测结果分组的行为指标分布。箱体为四分位区间，线为中位数，散点为各次运行。
 
 两种 Agent 的成功与失败轨迹长度中位数相差均不超过一步。重复编辑率则呈相反方向，SWE-agent 成功组高出约 11.4 个百分点，OpenHands 成功组低约 10.5 个百分点。两者的效应量区间都跨过零，现有数据不足以判断反复编辑与任务成败之间存在稳定关联。首次编辑位置与测试调用频率也未显示跨 Agent 一致的方向。
+
+逐条核对首次编辑调用，120 条轨迹中有 119 条先调用创建文件工具，另 1 条通过重定向写入 mytest.py。因而表 5-2 中的首次编辑位置主要反映何时开始创建文件。即使两组在该指标上相近，也无法据此判断定位缺陷源码所需的时间是否相近。
 
 以轨迹长度为例，两个 Agent 的 δ 分别为 −0.123 和 −0.093，点估计都指向成功组略短，与相关研究[6]报告的方向相符。但两个区间均包含零。本文按结果平衡抽取共同任务，以一次调用为一步，样本规模和任务构成也与已有研究不同，不能由此判定更大总体中的效应为零。
 
@@ -272,6 +288,26 @@ OpenHands 的 1,478 次测试类动作中，151 次符合纯查询规则，分�
 
 文件对齐度在 18 题中成功方较高、4 题中较低、8 题相同，中位差为 0.10，校正 p 为 0.0261。代码块重叠指标有 23 题相同，余下 7 题均为成功方重叠而失败方没有重叠。有效配对只有 7 个，校正 p 为 0.0781。四项过程指标的配对检验校正 p 均为 1.0000。
 
+### 5.5　对齐差异对样本与指标定义的敏感性
+
+表 5-5　SWE-agent 在不同分析方案下的效应量及 Holm 校正 p 值
+
+| 分析方案 | 成功/失败 | 文件 δ | 文件 p | 重叠 δ | 重叠 p |
+|---|---:|---:|---:|---:|---:|
+| 主分析 | 30/30 | 0.436 | 0.0106 | 0.333 | 0.0370 |
+| 排除 Django | 18/19 | 0.275 | 0.7627 | 0.254 | 0.7627 |
+| 仅计改动位置 | 30/30 | 0.436 | 0.0106 | 0.367 | 0.0411 |
+| 排除新增文件 | 30/30 | 0.340 | 0.0650 | 0.333 | 0.0445 |
+| 十二项合并校正 | 30/30 | 0.436 | 0.0211 | 0.333 | 0.0815 |
+
+**仓库构成。** 逐一移除 10 个仓库时，SWE-agent 的两项 δ 始终为正。文件对齐度有 9 次达到显著水平，代码块重叠率有 7 次。排除 Django 后样本从 60 题降至 37 题，两项差异均未达到显著水平。排除 scikit-learn 或 SymPy 时，重叠率的校正 p 值分别为 0.0769 和 0.0642。样本量与仓库构成同时改变，不能将差异归因于某个仓库。OpenHands 在 10 次检查中两项 δ 均为正，校正后均未达到显著水平。
+
+**实际改动位置。** 去除上下文后，SWE-agent 成功组与失败组的重叠数分别由 27 和 17 降至 23 和 12，差距由 33.3 扩大到 36.7 个百分点。OpenHands 两组由 25 和 18 降至 18 和 15，差距从 23.3 缩小到 10.0 个百分点，校正 p 为 1.0000。识别到相同改动位置仍不能说明实现逻辑相同。
+
+**新增文件。** SWE-agent 的成功组与失败组分别有 0 条和 3 条运行新增文件，OpenHands 分别有 17 条和 26 条。本样本的新增文件均未命中参考路径。剔除新增文件后，SWE-agent 文件对齐度的校正 p 从 0.0106 升至 0.0650，OpenHands 的 δ 从 0.300 降至 0.038，校正 p 为 1.0000。新增文件可能承载必要功能，主分析仍保留这些文件。
+
+**检验族。** 表 5-5 中，排除新增文件并未改变重叠率，但文件检验在 Holm 排序中的位置变化使重叠率的校正 p 随之变化。若将两套系统合并校正，只有 SWE-agent 的文件对齐度仍达到显著水平。因而原主分析中两项差异的显著性均有适用条件。
+
 ## 第六章　轨迹复核、案例分析与讨论
 
 ### 6.1　逐步复核与测量偏差
@@ -283,7 +319,11 @@ OpenHands 的 1,478 次测试类动作中，151 次符合纯查询规则，分�
 查询命令会抬高测试频率。5 条 OpenHands 轨迹共有 317 步，原规则记录 103 个 test。其中 5 次库版本查询、4 次 pytest 版本查询、7 次帮助查询。若只把这 16 步改为环境查询且保留总步数，合并频率由 103/317（32.49%）降为 87/317（27.44%）。这是抽查样本按动作汇总的敏感性测算，不能直接替代全样本的轨迹级中位数。表 5-4 使用全样本逐条计算，两种分析的分母不同。
 错误标记初判与程序一致 618 步（95.37%）。在 30 处分歧中，6 处漏报涉及模块缺失或定位失败、参数不受支持及测试收集失败。另有 1 处误报，A04 第 14 步显示的回溯来自源码文档示例。修正后，抽查样本的错误标记由 45 个增至 50 个，与初判一致 625 步（96.45%）。剩余 23 处分歧涉及脚本内部检查、管道写入及检索未命中。该样本参与了规则修订，一致率变化仅反映样本内结果。
 
-将修订规则应用于全部 8,318 步后，38 条轨迹中有 48 步改变标记，包括抽查中的 7 步和其余轨迹中的 41 步。新增 43 个标记，撤销 5 个，总数由 607 增至 645。重新计算后，六项主指标、效应量、置信区间和校正后的 p 值均未改变。
+第一次修订后，38 条轨迹中有 48 步改变标记，新增 43 处，撤销 5 处，标记总数由 607 增至 645。随后检查全样本的编辑反馈，又识别出 10 次未执行替换和 4 次因父目录缺失而拒绝创建的调用。这 14 步涉及 7 条 SWE-agent 轨迹，均在原抽查样本之外。
+
+OpenHands 的 pylint 6386 第 58 步展示了退出码与内部检查的区别。脚本首个子命令返回 16，工具末尾记录的外层退出码为 0。脚本仍明确报告有一项检查失败，故将退出码由 16 改为 0，保留错误标记。按同一规则回查还识别出第 32 步的内部失败，新增 1 个标记。
+
+两轮修订合计改变 42 条轨迹的 63 个标记，最终为 660 个，占 8,318 个动作的 7.93%。第二次修订未改变抽查样本的标签。六项主指标均不使用错误标记，重算后的效应量、置信区间和校正 p 值保持不变。
 
 ### 6.2　十组同题案例
 
@@ -323,6 +363,16 @@ P05-S（成功）第 10 步编辑 auth.py，第 29 步筛选测试后显示 89 p
 P05-O（失败）第 18 步编辑 auth.py，第 33 步筛选 auth 相关测试，输出 7 passed。官方目标同样通过 6/6，回归通过 77/79。
 
 此例与 P02 均表现为目标测试全部通过而回归未全通过。仅根据失败报告不能进一步断定两项回归失败由哪处修改引起。
+
+表 6-1　按官方测试结果划分的失败运行数
+
+| 系统 | 仅目标组失败 | 仅回归组失败 | 两组均有失败 | 合计 |
+|---|---:|---:|---:|---:|
+| SWE-agent | 23 | 2 | 5 | 30 |
+| OpenHands | 17 | 7 | 6 | 30 |
+| 合计 | 40 | 9 | 11 | 60 |
+
+在全部 60 条失败运行中，9 条通过了全部目标测试，仍有回归测试未通过，占 15.0%（表 6-1）。P02-O 和 P05-O 展示了这一现象。该比例只描述分层样本中的失败运行，不能据此估算其他提交的回归失败率。
 
 #### P06　Django 13112　大小写混合的应用名与迁移
 
@@ -365,7 +415,9 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 
 本研究使用观察性数据。文件对齐度由最终补丁计算，只有在修复完成后才能获得。结果不能直接用于声称提前预测失败，也不能据此认定修改与官方相同的文件会提高成功率。不同修复方案可能通过同一组测试，Hunk 的上下文行也可能增加重叠概率。
 
-各组仅有 30 条轨迹，同一仓库内任务可能相关。抽样固定了成功比例，区间估计未对仓库聚类或抽样设计加权。两种 Agent 对动作的记录粒度不同，宽口径 Python 命令可能包含环境检查。分类规则曾参考本批样本进行修订。这些因素均限制了向其他模型、任务及代码仓库推广的范围。
+每组只有 30 条轨迹。四种成败组合各取 15 题，使每个系统的成功组和失败组都恰好包含另一系统成功与失败的任务各半。按轨迹重抽样没有保留这一配额，也没有考虑仓库内的相关性。逐一排除仓库的分析显示效应方向保持一致，显著性却会变化。上述结果只能解释所选提交和样本。
+
+官方标签反映特定版本评测套件的通过状态。OpenAI 对 SWE-bench Verified 的复查指出，测试可能附加题面未说明的实现要求，公开仓库和参考答案也存在训练数据污染风险[17]。本文没有逐题裁定测试是否覆盖所有合理实现，也没有证据判定所选模型接触过这些题目的答案。
 
 案例选择有意保留指标相同而结果相反的运行，便于考察指标解释的边界。这些例子无法用于估计各种失败模式的比例。更严格的验证还需在未参与规则调整的任务上进行独立人工标注，区分工具执行错误、脚本报告的异常和源码中的错误示例。
 
@@ -379,15 +431,15 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 
 对于 RQ2，当前样本中，两种 Agent 的轨迹长度、首次编辑位置、测试频率、重复编辑率均未检出校正后的显著差异。重复编辑率在两个系统中的估计方向相反，区间也较宽。仅从运行步数或编辑频次判断修复质量，缺乏本样本的统计支持。
 
-对于 RQ3，SWE-agent 成功组的文件对齐度和代码块重叠率较高，排除已知费用截断后仍得到相同方向的显著差异。同时，案例中存在文件集合完全一致却失败、参考文件完全未被修改却成功的运行。离线位置指标适合描述修复路径，最终任务状态仍应依据评测结果。
+对于 RQ3，SWE-agent 成功组的文件对齐度和代码块重叠率在主分析中较高。剔除已知费用截断后两项差异仍显著。仅计实际改动位置时，重叠率差异仍显著。排除新增文件后，文件对齐度差异未达到显著水平。修复位置适合描述最终补丁，无法单独判定修复是否成功。
 
-对于 RQ4，两种 Agent 的对齐指标方向一致，统计证据强度不同。同题比较也显示成功方的文件对齐度更常高于失败方。本文未检验 Agent 与成败状态之间的交互效应，不能据此对框架优劣作出排序。
+对于 RQ4，两种系统的对齐差异方向一致。同题比较中，成功方的文件对齐度较高的任务也更多。但移除 Django 后，两套系统的两项差异均未达到显著水平。若合并校正十二项检验，仅 SWE-agent 的文件对齐度差异显著。本文未检验系统与成败状态的交互效应，不能据此对框架优劣作出排序。
 
 ### 7.2　后续研究
 
 第一，在已识别纯查询的基础上，进一步区分复现脚本、局部测试和回归套件，区分测试请求与真正执行到测试用例的运行。采用双人独立标注记录分歧，在未参与规则修订的新任务上报告分类一致性，再与本文的宽口径结果比较。
 
-第二，拆分修改范围。按源码、测试和临时脚本报告文件集合，对比包含上下文的 Hunk 区间与仅包含实际变化行的区间。对于表面上偏离参考位置却测试通过的补丁，可进一步考察不同文件是否处于同一调用路径。
+第二，在区分新增文件和既有文件的基础上，逐一核对新增文件承担的功能，按源码、测试和调试脚本分别报告文件集合。对于改动位置不同却测试通过的补丁，可进一步考察不同文件是否处于同一调用路径。
 
 第三，扩大提交与仓库范围。收集工具、预算与模型版本更清晰的运行，保留仓库层次和同题配对关系。若要研究提前预警，应重新定义观测时点，只使用该时点以前的事件，并按任务或仓库划分评估集，避免把最终补丁与官方答案带入预测过程。
 
@@ -413,17 +465,25 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 
 [10] MANN H B, WHITNEY D R. On a test of whether one of two random variables is stochastically larger than the other[J]. Annals of Mathematical Statistics, 1947, 18(1), 50–60. https://doi.org/10.1214/aoms/1177730491
 
-[11] CLIFF N. Dominance statistics: Ordinal analyses to answer ordinal questions[J]. Psychological Bulletin, 1993, 114(3), 494–509. https://doi.org/10.1037/0033-2909.114.3.494
+[11] SCIPY COMMUNITY. Fisher’s exact test, SciPy v1.17.0 Manual[EB/OL]. https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.stats.fisher_exact.html
 
-[12] TORCHIANO M. effsize: Cliff’s Delta effect size for ordinal variables[EB/OL]. https://github.com/cran/effsize/blob/master/man/cliff.delta.Rd
+[12] CLIFF N. Dominance statistics: Ordinal analyses to answer ordinal questions[J]. Psychological Bulletin, 1993, 114(3), 494–509. https://doi.org/10.1037/0033-2909.114.3.494
 
-[13] HOLM S. A simple sequentially rejective multiple test procedure[J]. Scandinavian Journal of Statistics, 1979, 6(2), 65–70. https://www.jstor.org/stable/4615733
+[13] TORCHIANO M. effsize: Cliff’s Delta effect size for ordinal variables[EB/OL]. https://github.com/cran/effsize/blob/master/man/cliff.delta.Rd
+
+[14] SCIPY COMMUNITY. Bootstrap confidence intervals, SciPy v1.17.0 Manual[EB/OL]. https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.stats.bootstrap.html
+
+[15] WILSON E B. Probable inference, the law of succession, and statistical inference[J]. Journal of the American Statistical Association, 1927, 22(158), 209–212. https://doi.org/10.2307/2276774
+
+[16] HOLM S. A simple sequentially rejective multiple test procedure[J]. Scandinavian Journal of Statistics, 1979, 6(2), 65–70. https://www.jstor.org/stable/4615733
+
+[17] OPENAI. Why we no longer evaluate SWE-bench Verified[EB/OL]. 2026-02-23. https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
 
 ## 附录 A　数据卡与复现路径
 
 ### A.1　运行来源与数据边界
 
-首轮分析对应提交 0878e64，错误规则修订前的快照为 5dcc25b。修订后的源码与输出校验值见 results/reproduction/run.log。两份存档的提交目录为 20250522_sweagent_claude-4-sonnet-20250514 和 20250524_openhands_claude_4_sonnet。研究使用公开轨迹，未让 Agent 重新求解任务，也未执行日志中的命令或重跑官方测试套件。AI 辅助复核仅用于检查已有记录。
+首轮分析对应提交 0878e64，两次判错规则修订前的快照分别为 5dcc25b 和 d8a2d72。修订后的源码与输出校验值见 results/reproduction/run.log。两份存档的提交目录为 20250522_sweagent_claude-4-sonnet-20250514 和 20250524_openhands_claude_4_sonnet。研究使用公开轨迹，未让 Agent 重新求解任务，也未执行日志中的命令或重跑官方测试套件。AI 辅助复核仅用于检查已有记录。
 
 分析使用 Python 3.11.9、NumPy 2.4.6、pandas 3.1.2、SciPy 1.17.1、Matplotlib 3.11.2 和 jsonschema 4.23.0。抽样与区间估计分别使用固定随机种子 2026。由于两种生成器及其调用方式不同，复现时须同时保留代码版本和输入排序。
 
@@ -438,7 +498,13 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 | results/paired_60/test_rates.csv | 两种口径逐轨迹频率 | 复算表 5-4 |
 | results/statistics/ | 描述统计、检验表与图 | 第五章表图 |
 | audit/steps.csv | 逐步复核记录 | 648 步动作 |
-| results/reproduction/error_changes.csv | 错误标记变化 | 48 步前后对照 |
+| results/reproduction/error_changes.csv | 累计错误标记变化 | 63 步前后对照 |
+| review/corrections.csv | 编辑和脚本检查 | 本轮 16 步诊断 |
+| review/simulated_labels.csv | 第二轮 AI 初判 | 复算样本内一致率 |
+| review/by_repository.csv | 逐仓库剔除 | 两系统各 10 次 |
+| review/by_definition.csv | 修改补丁定义 | 两种口径对照 |
+| review/joint_holm.csv | 合并检验族 | 十二项同时校正 |
+| review/run_checks.csv | 逐条核对结果 | 首次编辑及回归失败 |
 | audit/evidence.csv | 编辑反馈和验证输出 | 40 条短摘录 |
 | audit/sources.csv | 公开来源与哈希 | 定位并验证原始证据 |
 | audit/outcomes.csv | 评测计数 | 20 条案例结果 |
@@ -447,11 +513,15 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 
 从已发布的表格复现第五章时，安装 requirements.txt 所列依赖，依次执行 python src/study.py、python src/sensitivity.py --tables-only 和 python src/figures.py。程序读取特征表和对齐表，按 Agent 和任务编号核对配对完整性。描述统计表保留原始比例，正文中的百分比由原始比例乘以 100 得到。
 
+运行 python review/check.py 可从公开表重建逐仓库分析与十二项合并校正。若要从原始补丁重建实际改动位置和排除新增文件的分析，需准备本地缓存并使用下述完整流程。
+
 从本地完整缓存复现时运行 python src/reproduce.py。首次采集需加 --download 参数。程序按 experiment.toml 读取提交与抽样设置，在独立目录重建结果并比对校验值。输入清单覆盖任务索引、汇总结果、原始轨迹、单题报告、最终补丁和参考数据共 423 份文件。早期并发采集出现超时与限流，无法定位的请求保留为未知，详见 docs/cleaning.md。
 
 ### A.3　审计证据的读取示例
 
 以 P02-O 为例，在案例结果表查到 OpenHands 的 django__django-13964 记录。在证据表定位第 34 和 74 步，通过 source_index 找到原始调用，再通过 reply_index 检查反馈。第 74 步显示局部测试执行了 10 项，官方报告却在回归组记录了 5 项失败。引用此例时应同时给出运行中的验证范围和官方计数，避免将两种测试混为一谈。
+
+另有三条补充证据。P02-O 的第 64、66 步对应原始调用索引 128、132，反馈索引 129、133。P09-S 的第 117 步对应原始轨迹索引 116，动作字段为空，需结合结束状态判读自动提交。这三条不计入 40 段编辑与验证摘录。
 
 
 表 A-2　随机抽查的轨迹与测试计数
@@ -470,6 +540,25 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 | A10 | scikit-learn-13135 | 30 | 12 | 1 | 11 |
 
 A01 至 A05 为 SWE-agent，A06 至 A10 为 OpenHands。“查询”只统计已经计入测试的版本或帮助请求。“扣除后”列只改变分子，仍按全部动作作为分母。以 A06 为例，原值为 18/45，去掉 4 次查询后为 14/45。这里没有修改主分析所用的动作表。
+
+### A.4　同题案例索引
+
+表 A-3　案例任务、文件对齐度及编辑与验证步号
+
+| 案例 | 任务编号 | S 对齐度 | S 步号 | O 对齐度 | O 步号 |
+|---|---|---:|---:|---:|---:|
+| P01 | sphinx-doc__sphinx-9658 | 0.000 | 22/120 | 0.000 | 28/67 |
+| P02 | django__django-13964 | 1.000 | 21/62 | 0.200 | 34/74 |
+| P03 | sympy__sympy-17655 | 1.000 | 12/66 | 0.250 | 36/61 |
+| P04 | matplotlib__matplotlib-25775 | 1.000 | 28/80 | 1.000 | 38/96 |
+| P05 | psf__requests-1766 | 1.000 | 10/29 | 0.250 | 18/33 |
+| P06 | django__django-13112 | 0.000 | 42/65 | 1.000 | 64/82 |
+| P07 | pydata__xarray-4687 | 1.000 | 34/58 | 0.067 | 50/99 |
+| P08 | scikit-learn__scikit-learn-25102 | 0.000 | 15/62 | 0.000 | 33/123 |
+| P09 | django__django-14122 | 0.091 | 55/114 | 0.167 | 44/107 |
+| P10 | sympy__sympy-24562 | 1.000 | 17/45 | 1.000 | 27/47 |
+
+S 和 O 分别对应 SWE-agent 和 OpenHands。斜线前后分别为编辑与验证的动作步号，均从 1 开始。用案例号加后缀 -S 或 -O 可在证据表中定位摘录，在评测计数表中核对目标与回归结果。
 
 ## 附录 B　分组描述统计
 

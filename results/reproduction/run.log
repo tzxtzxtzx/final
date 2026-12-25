@@ -1,4 +1,4 @@
-2026-12-25T07:10:48.379081+00:00 cached Python 3.11.9
+2026-12-25T07:48:20.194451+00:00 cached Python 3.11.9
 {'seed': 2026, 'bootstrap': 10000, 'tasks': 60, 'review_per_agent': 5, 'model': 'Claude Sonnet 4', 'excluded': ['scikit-learn__scikit-learn-26323', 'matplotlib__matplotlib-24149'], 'submissions': {'sweagent': '20250522_sweagent_claude-4-sonnet-20250514', 'openhands': '20250524_openhands_claude_4_sonnet'}}
 attrs 26.1.0 ok
 jsonschema 4.23.0 ok
@@ -23,20 +23,23 @@ source audit/review_labels.csv 9ccba112c325bf2c53f29d38cba5012ed256a4ba69057ae5d
 source audit/selection.csv 7a6733eb78367e7ac0cb6bf2ff8a0acc1cda59ee397bfbc101093e7167cf5326
 source experiment.toml e286b9c863a002a207dd023b60543e7373919c5b79683943af0df4ff2ec440c1
 source requirements.txt 41223060d024d27c43180932ac53d903913eea57c58e6ae89b0dc6a58eba72d8
+source review/check.py 181428b6288a5001d188c882ee613a7ee83e515a561799fc540df583132de512
+source review/evidence_flags.csv f46950a82839a7b209bde8d7e1bf10f26f3c8b2bd28f9a3482eb43e2d2256a1b
+source review/simulated_labels.csv 54f98ccd94141e3e96d68cd83db016722f9d79f0678e5799866c53a6e8c10da8
 source src/align.py 8ab7cec09a663a325d766582bc91cb2db88f225116307c04424f5a6bbde50a3b
-source src/analyze.py d5a53d8ff8650304911ac3466f355372c8fd50a3d5d39a2b393ac2d89baa17d5
+source src/analyze.py 94c3eb9e6de17e45f0697b56e7aac369bae757e8e18554cf807cd60b17de4efa
 source src/audit.py fbb7e16fb8bbc74e2f3821f758248b8f95b790c0c65558aaa889d802e1f726b9
 source src/batch.py 5f8ae849f718e44aa75ba7e0d3f5a52520c22dca0b1dcbfdd4b7c2299f4e662e
 source src/check_review.py 08d4e230ac6a2103c0205d3016c16c254b555071c6776a7e41147d96088dec76
 source src/collect.py fa9888d0e55c2604031a349c168574d9b4eb7065935fd4cf98953386d7547068
 source src/compare_errors.py 42ac70bb146c82406bf9e916db5fee18c91b54f79054abd39db189bcffb0cb6b
 source src/download.py e246a20c23f638d6c4f5de3bab29e425d31ed527e6fdbe23e97055f3e09c7bf6
-source src/events.py c9515f3787424e0a74fe3b60d6eefcdf93c83b7f5856934f51b6b73dd9829285
+source src/events.py a6f87f8e542154765266c4bd14e49b40f237c3b719162a88590605b70b59cd48
 source src/figures.py 50f1ede005d5b9776a5b13a75806ae4242a7ee275fd153704a6efd4531e050df
 source src/gold.py 70180f2b23196843d85430ed08f1df07e48d429fa9fb8bd36f7675b48a65f6d7
 source src/inventory.py a934767827164a30049cc502fd493ec38bcb2b325d86e748804fa9a050193003
 source src/ranges.py 46ae64a3338653cadb922be162cb8686b393017bcd97dc8b4da84347a5939c08
-source src/reproduce.py 89c9deae5e6d714c0a6456d71e2d652d48912b69be2143421925f846753c4305
+source src/reproduce.py 4699f3c486e047cca866c225a7412a767274eeaa18dbcb365023690c1097532f
 source src/review.html 6411ad7aefbaa19d43ae92545b88fb1eedbd0f0fc21d601da53b9a0f1ce965cb
 source src/review.py f57806862c6bc98907025d9ebb29e7060dfec8398a24e8bbebd321a1e31ee303
 source src/sensitivity.py 4a822b92022349fc92a70001a97f4307beba52bae39be009788df821fda3441b
@@ -45,7 +48,7 @@ source src/study.py 720e2a8a5f64e2acea9c7982c5d7fb081be39466e4cd7b0226ca9b3b4e1c
 source src/verify.py 1643a1c6ac7199eab0a49b240d72094161e163f77b8f79e195e9004def5895e5
 source tests/test_align.py 5ac8070923b2f64223f514eead62b3efe61a6fb0cf19326be90db453d4c4bffc
 source tests/test_audit.py 7aa687159ba7a83a229063b413ea411b92c57b1aaf04ccb5e72d1013d1319b17
-source tests/test_events.py 5cfcbad94a35ee63eb5db00f780045e971e2e90dc765e2020997312fbc17a8ac
+source tests/test_events.py 6ab8d2a47250d083b66d2fd06d4ca3d28a898a46d1b8d7b90bd98839c7b4b02e
 source tests/test_human_review.py c221c3edc8090bb4a0686a34a82c92cbc4b476bfd980258af33883e7f5150963
 source tests/test_robustness.py 0819c835a6ff58cf65f7452aa1593396fdc74d60a213772e14a0078f444a2701
 source tests/test_study.py 6f2ba23ff7db4a03347c569ad16478f8ff6f352d77e901c0eb7d9ad6f266683c
@@ -62,14 +65,18 @@ test_argument_error_is_terminal (test_events.TestEvents.test_argument_error_is_t
 test_auxiliary_is_retained (test_events.TestEvents.test_auxiliary_is_retained) ... ok
 test_collection_error (test_events.TestEvents.test_collection_error) ... ok
 test_copy_paths (test_events.TestEvents.test_copy_paths) ... ok
+test_editor_diagnostic_context (test_events.TestEvents.test_editor_diagnostic_context) ... ok
 test_empty (test_events.TestEvents.test_empty) ... ok
 test_error_does_not_inflate_length (test_events.TestEvents.test_error_does_not_inflate_length) ... ok
+test_expected_inner_nonzero_is_not_failure (test_events.TestEvents.test_expected_inner_nonzero_is_not_failure) ... ok
 test_interpreter_startup (test_events.TestEvents.test_interpreter_startup) ... ok
 test_mapping (test_events.TestEvents.test_mapping) ... ok
 test_match_by_id (test_events.TestEvents.test_match_by_id) ... ok
 test_numbered_example_and_live_traceback (test_events.TestEvents.test_numbered_example_and_live_traceback) ... ok
 test_oracle_independence (test_events.TestEvents.test_oracle_independence) ... ok
+test_outer_status_and_failed_script_check (test_events.TestEvents.test_outer_status_and_failed_script_check) ... ok
 test_pipeline_preserves_status_and_counts_one_error (test_events.TestEvents.test_pipeline_preserves_status_and_counts_one_error) ... ok
+test_rejected_editor_calls_keep_one_step (test_events.TestEvents.test_rejected_editor_calls_keep_one_step) ... ok
 test_restore_many_files_counts_once (test_events.TestEvents.test_restore_many_files_counts_once) ... ok
 test_schema (test_events.TestEvents.test_schema) ... ok
 test_unknown_is_not_failure (test_events.TestEvents.test_unknown_is_not_failure) ... ok
@@ -89,7 +96,7 @@ test_pairs (test_study.StudyTests.test_pairs) ... ok
 test_rank_identity (test_study.StudyTests.test_rank_identity) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 0.237s
+Ran 41 tests in 0.231s
 
 OK
 exit 0
@@ -145,10 +152,16 @@ exit 0
 > python src/figures.py
 
 exit 0
-match results/paired_60/actions.csv a9ba273d8dbf0736770b4ca813208e258b89b6cce6586241f9ccf59f2ccf8484
+> python review/check.py --local
+AI comparison: {'steps': 648, 'actions': 612, 'original': 618, 'revised': 625}
+Matched process metrics, descriptive statistics, main tests and paired tests.
+Verified archived findings: 15 Current diagnostics: 16
+agent, any target failure, any regression failure: [(('openhands', False, False), 30), (('openhands', False, True), 7), (('openhands', True, False), 17), (('openhands', True, True), 6), (('sweagent', False, False), 30), (('sweagent', False, True), 2), (('sweagent', True, False), 23), (('sweagent', True, True), 5)]
+exit 0
+match results/paired_60/actions.csv 83b031fd201e470f632d0fb42b019b8081111ab1cbb7c08c0dda1595557d1727
 match results/paired_60/alignment.csv cb04f406a3c0c1fb26dc6fa8148d39cb471b6c9b7493ea384a8690d0b288d79b
 match results/paired_60/cleaning.csv 1c2e061f5f124e6a7473ef95a105be00db37b870c9b17e159bcbefb8ae7bb075
-match results/paired_60/features.csv f9a6b9586fe494ec0a35db43fdbce27f84d0500d7b9f9bf944e4d4832c8a990f
+match results/paired_60/features.csv 8e17a7a9c6216011a78df607d91da3a5b4b7e7891ed2a33a99d4540710e1d52f
 match results/paired_60/inputs.csv 2bad1e0550ca4cd68a6ccce49824831ff5ec93decf2e8f449c6a4a9680ac8eb2
 match results/paired_60/queries.csv 72c75704e8abcaa2870a7b4fd9bf73b53256862314deb1300c0224c699de65ac
 match results/paired_60/test_rates.csv 8ec79e1b32ee52203f5335bee46c945d9d9816682f04ebdee4e102251f9ee2b5
@@ -171,5 +184,10 @@ match audit/outcomes.csv 29e188a763888116b462c678a8f5dd7759c6be6f706f1437b427dfe
 match audit/sources.csv 76d167fa26e316d7aeaa125f5bfbd14a0760cb9e933fa736f778741403024546
 match audit/steps.csv 5d973370927fc32f8794d97ef104c82e7bf9da3645b87f5a3a2c11fd73855809
 match audit/summary.csv 9c3a0c33eb4fab7b47de6acf752da170e2266dec411945c736eb8692f2322150
+match review/by_definition.csv e0400c2ed3330d76dd4a3840e74dc9f7482bdf3f83c8b3a2c785c52183856d58
+match review/by_repository.csv 96b012f90e33e7b32acfed28d17dee7fa2d5e20326043f185dfe0f87950c3728
+match review/corrections.csv 96a1b014388925e44cbb07112d679513bac21535471177fa431f9c053e7393ae
+match review/joint_holm.csv 59a8530987a5ee410a645b4371ca196a886436c9c993ea0d0edf80772703ade1
+match review/run_checks.csv e83d7031f393f289336dc2c5e023a48b29e1f0fab18447c5559243ad254509a1
 CSV differences 0
-complete 2026-12-25T07:11:56.450774+00:00
+complete 2026-12-25T07:50:06.962015+00:00

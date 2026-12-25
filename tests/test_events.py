@@ -5,6 +5,40 @@ from jsonschema import ValidationError
 
 
 class TestEvents(unittest.TestCase):
+    def test_rejected_editor_calls_keep_one_step(self):
+        for op, text in [('str_replace', 'No replacement was performed, old_str not found'),
+                         ('str_replace', 'No replacement was performed. Multiple occurrences'),
+                         ('create', 'The parent directory /a b does not exist. Please create it first.')]:
+            with self.subTest(op=op, text=text):
+                rows = list(parse('sweagent','sample',{'trajectory':[
+                    {'action':f'str_replace_editor {op} /x.py','observation':text}]}))
+                self.assertEqual([(x['event'], x['step']) for x in rows], [('edit',1),('error',1)])
+                self.assertEqual(features(rows)['n_steps'],1)
+
+    def test_editor_diagnostic_context(self):
+        for op, text in [('create', 'The parent directory /p does not exist.'),
+                         ('str_replace', 'No replacement was performed.')]:
+            for prefix in ['  2\t', 'Updated x.py\n+', 'Usage:\n']:
+                self.assertEqual(feedback_status('edit', prefix+text, op), (None,False))
+            self.assertEqual(feedback_status('read', text, 'view'), (None,False))
+            self.assertEqual(feedback_status('edit', text, 'insert'), (None,False))
+
+    def test_outer_status_and_failed_script_check(self):
+        text = ('Exit code: 16\r\n✓ expected\r\nExit code: 1\r\n✗ invalid output\r\n'
+                '[The command completed with exit code 0.]\r\n[Command finished with exit code 0]\r\n')
+        rows = list(parse('sweagent','sample',{'trajectory':[
+            {'action':'python check.py','observation':text}]}))
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(rows[0]['internal_check_failed'])
+        self.assertTrue(rows[0]['has_error'])
+        self.assertEqual(rows[0]['exit_code'], 0)
+
+    def test_expected_inner_nonzero_is_not_failure(self):
+        text = 'Exit code: 16\n✓ expected\n[Command finished with exit code 0]'
+        self.assertEqual(feedback_status('test', text), (0,False))
+        self.assertEqual(feedback_status('test', 'Exit code: 0\n[The command completed with exit code -1.]'),
+                         (-1,True))
+
     def test_interpreter_startup(self):
         for text in ('/env/bin/python: No module named pytest',
                      "python3.11: Error while finding module specification for 'pkg.runner'"):

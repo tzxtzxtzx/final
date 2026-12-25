@@ -282,7 +282,7 @@ sweagent,sphinx-doc__sphinx-9658,16,15,edit,,0,7
 sweagent,sphinx-doc__sphinx-9658,17,16,test,,0,
 sweagent,sphinx-doc__sphinx-9658,18,17,read,,0,6
 sweagent,sphinx-doc__sphinx-9658,19,18,read,,0,6
-sweagent,sphinx-doc__sphinx-9658,20,19,edit,,0,6
+sweagent,sphinx-doc__sphinx-9658,20,19,edit,,1,6
 sweagent,sphinx-doc__sphinx-9658,21,20,read,,0,6
 sweagent,sphinx-doc__sphinx-9658,22,21,edit,,0,6
 sweagent,sphinx-doc__sphinx-9658,23,22,read,,0,6
@@ -1097,7 +1097,7 @@ sweagent,django__django-13964,49,48,test,,0,
 sweagent,django__django-13964,50,49,edit,,0,12
 sweagent,django__django-13964,51,50,test,,0,
 sweagent,django__django-13964,52,51,read,,0,7
-sweagent,django__django-13964,53,52,edit,,0,12
+sweagent,django__django-13964,53,52,edit,,1,12
 sweagent,django__django-13964,54,53,edit,,0,12
 sweagent,django__django-13964,55,54,test,,0,
 sweagent,django__django-13964,56,55,edit,,0,12
@@ -1590,7 +1590,7 @@ sweagent,sphinx-doc__sphinx-8595,39,38,edit,,0,11
 sweagent,sphinx-doc__sphinx-8595,40,39,test,,1,
 sweagent,sphinx-doc__sphinx-8595,41,40,edit,,0,12
 sweagent,sphinx-doc__sphinx-8595,42,41,test,,0,
-sweagent,sphinx-doc__sphinx-8595,43,42,edit,,0,11
+sweagent,sphinx-doc__sphinx-8595,43,42,edit,,1,11
 sweagent,sphinx-doc__sphinx-8595,44,43,edit,,0,11
 sweagent,sphinx-doc__sphinx-8595,45,44,edit,,0,11
 sweagent,sphinx-doc__sphinx-8595,46,45,test,,1,
@@ -1603,7 +1603,7 @@ sweagent,sphinx-doc__sphinx-8595,52,51,read,,0,3
 sweagent,sphinx-doc__sphinx-8595,53,52,search,,0,
 sweagent,sphinx-doc__sphinx-8595,54,53,edit,,0,13
 sweagent,sphinx-doc__sphinx-8595,55,54,test,,0,
-sweagent,sphinx-doc__sphinx-8595,56,55,edit,,0,11
+sweagent,sphinx-doc__sphinx-8595,56,55,edit,,1,11
 sweagent,sphinx-doc__sphinx-8595,57,56,edit,,0,11
 sweagent,sphinx-doc__sphinx-8595,58,57,edit,,0,11
 sweagent,sphinx-doc__sphinx-8595,59,58,test,,1,
@@ -1613,7 +1613,7 @@ sweagent,sphinx-doc__sphinx-8595,62,61,edit,,0,11
 sweagent,sphinx-doc__sphinx-8595,63,62,test,,1,
 sweagent,sphinx-doc__sphinx-8595,64,63,read,,0,11
 sweagent,sphinx-doc__sphinx-8595,65,64,read,,0,13
-sweagent,sphinx-doc__sphinx-8595,66,65,edit,,0,11
+sweagent,sphinx-doc__sphinx-8595,66,65,edit,,1,11
 sweagent,sphinx-doc__sphinx-8595,67,66,edit,,0,14
 sweagent,sphinx-doc__sphinx-8595,68,67,test,,0,
 sweagent,sphinx-doc__sphinx-8595,69,68,edit,,0,3
@@ -2444,7 +2444,7 @@ sweagent,django__django-13344,50,49,test,,0,
 sweagent,django__django-13344,51,50,read,,0,7
 sweagent,django__django-13344,52,51,read,,0,7
 sweagent,django__django-13344,53,52,read,,0,7
-sweagent,django__django-13344,54,53,edit,,0,7
+sweagent,django__django-13344,54,53,edit,,1,7
 sweagent,django__django-13344,55,54,edit,,0,7
 sweagent,django__django-13344,56,55,edit,,0,7
 sweagent,django__django-13344,57,56,test,,0,
@@ -3946,7 +3946,7 @@ sweagent,sphinx-doc__sphinx-9258,24,23,read,,0,6
 sweagent,sphinx-doc__sphinx-9258,25,24,search,,0,
 sweagent,sphinx-doc__sphinx-9258,26,25,edit,,0,9
 sweagent,sphinx-doc__sphinx-9258,27,26,test,,0,
-sweagent,sphinx-doc__sphinx-9258,28,27,edit,,0,10
+sweagent,sphinx-doc__sphinx-9258,28,27,edit,,1,10
 sweagent,sphinx-doc__sphinx-9258,29,28,aux,directory,0,
 sweagent,sphinx-doc__sphinx-9258,30,29,edit,,0,10
 sweagent,sphinx-doc__sphinx-9258,31,30,edit,,0,11
@@ -3964,7 +3964,7 @@ sweagent,sphinx-doc__sphinx-9258,42,41,aux,cleanup,0,
 sweagent,sphinx-doc__sphinx-9258,43,42,search,,0,
 sweagent,sphinx-doc__sphinx-9258,44,43,search,,0,
 sweagent,sphinx-doc__sphinx-9258,45,44,edit,,0,14
-sweagent,sphinx-doc__sphinx-9258,46,45,edit,,0,15
+sweagent,sphinx-doc__sphinx-9258,46,45,edit,,1,15
 sweagent,sphinx-doc__sphinx-9258,47,46,aux,directory,0,
 sweagent,sphinx-doc__sphinx-9258,48,47,edit,,0,15
 sweagent,sphinx-doc__sphinx-9258,49,48,edit,,0,16
@@ -3979,7 +3979,7 @@ sweagent,sphinx-doc__sphinx-9258,57,56,read,,0,19
 sweagent,sphinx-doc__sphinx-9258,58,57,edit,,0,6
 sweagent,sphinx-doc__sphinx-9258,59,58,test,,0,
 sweagent,sphinx-doc__sphinx-9258,60,59,edit,,0,6
-sweagent,sphinx-doc__sphinx-9258,61,60,edit,,0,6
+sweagent,sphinx-doc__sphinx-9258,61,60,edit,,1,6
 sweagent,sphinx-doc__sphinx-9258,62,61,test,,0,
 sweagent,sphinx-doc__sphinx-9258,63,62,read,,0,7
 sweagent,sphinx-doc__sphinx-9258,64,63,read,,0,7
@@ -3997,7 +3997,7 @@ sweagent,sphinx-doc__sphinx-9258,75,74,test,,0,
 sweagent,sphinx-doc__sphinx-9258,76,75,test,,1,
 sweagent,sphinx-doc__sphinx-9258,77,76,test,,0,
 sweagent,sphinx-doc__sphinx-9258,78,77,edit,,0,20
-sweagent,sphinx-doc__sphinx-9258,79,78,edit,,0,21
+sweagent,sphinx-doc__sphinx-9258,79,78,edit,,1,21
 sweagent,sphinx-doc__sphinx-9258,80,79,aux,directory,0,
 sweagent,sphinx-doc__sphinx-9258,81,80,edit,,0,21
 sweagent,sphinx-doc__sphinx-9258,82,81,edit,,0,22
@@ -4007,7 +4007,7 @@ sweagent,sphinx-doc__sphinx-9258,85,84,search,,0,
 sweagent,sphinx-doc__sphinx-9258,86,85,search,,0,
 sweagent,sphinx-doc__sphinx-9258,87,86,search,,0,
 sweagent,sphinx-doc__sphinx-9258,88,87,edit,,0,24
-sweagent,sphinx-doc__sphinx-9258,89,88,edit,,0,25
+sweagent,sphinx-doc__sphinx-9258,89,88,edit,,1,25
 sweagent,sphinx-doc__sphinx-9258,90,89,aux,directory,0,
 sweagent,sphinx-doc__sphinx-9258,91,90,edit,,0,25
 sweagent,sphinx-doc__sphinx-9258,92,91,edit,,0,26
@@ -5123,7 +5123,7 @@ openhands,pylint-dev__pylint-6386,28,56,search,,0,
 openhands,pylint-dev__pylint-6386,29,58,read,,0,6
 openhands,pylint-dev__pylint-6386,30,60,read,,0,6
 openhands,pylint-dev__pylint-6386,31,62,edit,,0,10
-openhands,pylint-dev__pylint-6386,32,64,test,,0,
+openhands,pylint-dev__pylint-6386,32,64,test,,1,
 openhands,pylint-dev__pylint-6386,33,66,aux,think,0,
 openhands,pylint-dev__pylint-6386,34,68,search,,0,
 openhands,pylint-dev__pylint-6386,35,70,search,,0,
@@ -5215,13 +5215,13 @@ sweagent,django__django-14539,48,47,test,,0,
 sweagent,django__django-14539,49,48,edit,,0,12
 sweagent,django__django-14539,50,49,edit,,0,13
 sweagent,django__django-14539,51,50,test,,0,
-sweagent,django__django-14539,52,51,edit,,0,12
+sweagent,django__django-14539,52,51,edit,,1,12
 sweagent,django__django-14539,53,52,read,,0,12
 sweagent,django__django-14539,54,53,test,,0,
 sweagent,django__django-14539,55,54,test,,0,
 sweagent,django__django-14539,56,55,edit,,0,14
 sweagent,django__django-14539,57,56,test,,0,
-sweagent,django__django-14539,58,57,edit,,0,14
+sweagent,django__django-14539,58,57,edit,,1,14
 sweagent,django__django-14539,59,58,edit,,0,14
 sweagent,django__django-14539,60,59,test,,0,
 sweagent,django__django-14539,61,60,edit,,0,15
@@ -7882,7 +7882,7 @@ sweagent,django__django-11149,25,24,test,,0,
 sweagent,django__django-11149,26,25,edit,,0,4
 sweagent,django__django-11149,27,26,test,,0,
 sweagent,django__django-11149,28,27,edit,,0,4
-sweagent,django__django-11149,29,28,edit,,0,4
+sweagent,django__django-11149,29,28,edit,,1,4
 sweagent,django__django-11149,30,29,read,,0,4
 sweagent,django__django-11149,31,30,edit,,0,4
 sweagent,django__django-11149,32,31,test,,0,

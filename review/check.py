@@ -1,4 +1,4 @@
-"""Independent checks for the review of 6842537. Never execute archived commands."""
+"""Independent checks and exploratory analyses. Never execute archived commands."""
 import argparse
 import csv
 import hashlib
@@ -11,8 +11,8 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(__file__).resolve().parent
+ROOT = Path.cwd()
+OUT = ROOT / 'review'
 TABLE = ROOT / 'results/paired_60'
 STATS = ROOT / 'results/statistics'
 ORACLE = ROOT / 'data/oracle'
@@ -176,7 +176,7 @@ def positions(diff):
     return paths, added, changed
 
 
-def check_trajectory(r, issues, evidence):
+def check_trajectory(r, corrections, evidence):
     # Read raw evidence separately from the evaluation reports. Neither the
     # official patch nor the outcome is needed to identify a first edit.
     a, t = r['agent'], r['task']
@@ -221,18 +221,34 @@ def check_trajectory(r, issues, evidence):
             r['first_kind'] = x['subtype']
             check(len(x['files'])==1 and x['files'][0].endswith('.py'), (a,t,n))
         reason = None
-        if x['event']=='edit' and not x['has_error']:
+        if x['event']=='edit':
             if obs.startswith('No replacement was performed'):
                 reason = 'replacement_not_performed'
             if re.match(r'^The parent directory .+ does not exist\.',obs):
                 reason = 'parent_directory_missing'
         status = re.search(r'\[Command finished with exit code (-?\d+)\]\s*$',obs)
-        if status and int(status[1]) != x['exit_code']:
-            reason = 'outer_status_differs'
+        if status:
+            check(int(status[1]) == x['exit_code'], ('wrong tool status',a,t,n))
+        if x['internal_check_failed']:
+            check(x['event']=='test' and '✗' in obs and status, (a,t,n))
+            reason = 'internal_check_failure'
         if reason:
-            issues.append(dict(agent=a,instance_id=t,step=n,source_index=i,
-                               reason=reason,has_error=int(x['has_error']),stored_code=x['exit_code'],
-                               outer_code=int(status[1]) if status else None))
+            check(x['has_error'], ('unmarked failure',a,t,n))
+            corrections.append(dict(agent=a,instance_id=t,step=n,source_index=i,
+                                    reason=reason,has_error=int(x['has_error']),
+                                    exit_code=x['exit_code']))
+
+
+def simulated():
+    totals = Counter()
+    for step, ai in zip(read(ROOT/'audit/steps.csv'),read(OUT/'simulated_labels.csv'),strict=True):
+        check(all(ai[k]==step[k] for k in ('audit_id','step')), 'unmatched audit step')
+        totals['steps'] += 1
+        totals['actions'] += ai['ai_action']==step['parsed']
+        totals['original'] += ai['ai_error']==ai['program_error_5dcc25b']
+        totals['revised'] += int(ai['ai_error'])==(step['error_flag']=='True')
+    print('AI comparison:',dict(totals))
+    check(totals==dict(steps=648,actions=612,original=618,revised=625),'AI comparison')
 
 
 def local_checks(data):
@@ -250,9 +266,9 @@ def local_checks(data):
         equal(item['hunk'],r['hunk_overlap'],item['case_id'])
         r['evidence'] = [x for x in evidence if x['case_id']==item['case_id']]
         check([x['event'] for x in r['evidence']]==['edit','test'],item['case_id'])
-    issues = []
+    corrections = []
     for r in data:
-        check_trajectory(r, issues, r.get('evidence', []))
+        check_trajectory(r, corrections, r.get('evidence', []))
     counts = Counter()
     detail = []
     for r in data:
@@ -284,7 +300,15 @@ def local_checks(data):
                            regression_failure=regression,added_files=len(added),
                            new_ref_files=len(ref & added),strict=r['strict'],
                            existing=r['existing']))
-    save(OUT/'evidence_flags.csv',issues)
+    fixed = {(key(r), str(r['step'])):r for r in corrections}
+    original = read(OUT/'evidence_flags.csv')
+    for before in original:
+        after = fixed[key(before),before['step']]
+        check(str(after['source_index'])==before['source_index'] and
+              (before['outer_code']==str(after['exit_code']) if before['outer_code']
+               else before['reason']==after['reason']), before)
+    print('Verified archived findings:',len(original),'Current diagnostics:',len(corrections))
+    save(OUT/'corrections.csv',corrections)
     save(OUT/'run_checks.csv',detail)
     print('agent, any target failure, any regression failure:', sorted(counts.items()))
 
@@ -298,6 +322,9 @@ def main():
     groups = [[r for r in data if r['agent']==a] for a in agents]
     base = [row for g in groups for row in family(g,'main')]
     validate(data,base)
+    simulated()
+    save(OUT/'joint_holm.csv',[dict(agent=r['agent'],metric=r['metric'],p=r['p'],
+                                     p_holm_12=p) for r,p in zip(base,adjust([r['p'] for r in base]))])
     print('Matched process metrics, descriptive statistics, main tests and paired tests.')
     rows = list(base)
     for group in groups:

@@ -11,7 +11,8 @@ from download import DATA, SUB
 
 fields = dict(traj_id='string',agent='string',instance_id='string',step='integer',
               source_index='integer',call_id=['null','string'],subtype='string',
-              command='string',exit_code=['null','integer'],has_error='boolean')
+              command='string',exit_code=['null','integer'],has_error='boolean',
+              internal_check_failed='boolean')
 properties = {k:{'type':v} for k,v in fields.items()}
 properties.update(files={'type':'array','items':{'type':'string'}},
                   event={'enum':['read','search','edit','test','submit','error','other','aux']})
