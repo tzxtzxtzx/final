@@ -2,6 +2,10 @@
 
 [课题三毕业设计要求清单](docs/requirements.md)
 
+**新增探索**　[研究报告](explore/report.md)　[离线交互图](explore/lab.html)　[扩展实验复现与表格索引](explore/README.md)
+
+在论文 60 题之外，另核对 40 道候选题，排除 9 道标签冲突题后纳入 31 对补丁。扩展组未重现原样本的全文件配对优势。新增实验只对原 120 条轨迹分析行为，未改论文主样本与统计表。
+
 [论文深度审查报告](docs/deep-review.md) · [审查脚本](review/check.py) · [原审查清单](review/evidence_flags.csv)
 
 已修正 14 处编辑失败漏标及 1 处外层退出码解析问题。全样本重算另检出 1 处内部检查失败，见[本轮 16 步诊断](review/corrections.csv)。第五章增加[逐仓库剔除](review/by_repository.csv)、[补丁口径对照](review/by_definition.csv)和[十二项合并校正](review/joint_holm.csv)。第六章以全部单题报告核实 60 条失败运行中 9 条仅回归组未通过。

@@ -1,0 +1,10 @@
+instance_id,expected_winner,reason
+matplotlib__matplotlib-23314,openhands,label_conflict
+matplotlib__matplotlib-24026,openhands,label_conflict
+matplotlib__matplotlib-24627,openhands,label_conflict
+matplotlib__matplotlib-25287,openhands,label_conflict
+matplotlib__matplotlib-26113,openhands,label_conflict
+psf__requests-5414,openhands,label_conflict
+pytest-dev__pytest-7324,openhands,label_conflict
+pytest-dev__pytest-7521,openhands,label_conflict
+scikit-learn__scikit-learn-15100,openhands,label_conflict
