@@ -2,9 +2,9 @@
 
 [课题三毕业设计要求清单](docs/requirements.md)
 
-**有效试错与疑似循环**　[研究报告](cycles/report.md)　[离线案例核查](cycles/lab.html)　[复现与数据索引](cycles/README.md)
+**有效试错与疑似循环**　[核心结论](cycles/conclusions.md)　[研究报告](cycles/report.md)　[离线案例核查](cycles/lab.html)　[复现与数据索引](cycles/README.md)
 
-新增 200 题的 600 条 OpenHands 轨迹和其中 40 题的 SWE-agent 快照轨迹。分两批检验源码回返检测，核查回返之后探索了哪些新状态、复测条件是否发生变化，并离线模拟重复反馈与失败历史提醒。各项探索独立于论文原始样本。
+新增 200 题的 600 条 OpenHands 轨迹和其中 40 题的 SWE-agent 快照轨迹。43 条出现已核实源码回返的运行中，29 条后来探索了新状态，28 条最终通过。源码回返适合提醒使用者复查先前证据，单凭回返无法判定运行已陷入无效循环。
 
 **运行诊断与候选排序**　[研究报告](diagnostics/report.md)　[轨迹诊断台](diagnostics/console.html)　[复现与表格索引](diagnostics/README.md)
 
