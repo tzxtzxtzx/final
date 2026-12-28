@@ -1,0 +1,7 @@
+task,version,mode,repeat,code,status,count,skipped,seconds,fail,error
+15695,B,base,0,0,P,1,0,1.919,,
+15695,B,agent,0,0,P,1,0,2.316,,
+15695,B,ref,0,0,P,1,0,2.202,,
+15695,C,base,0,0,P,1,0,2.124,,
+15695,C,agent,0,1,F,1,0,2.142,OperationTests.test_rename_index_unnamed_index,
+15695,C,ref,0,0,P,1,0,2.308,,

@@ -1,0 +1,5 @@
+version,tasks,reference_pass,base_comparable,base_reject,agent_pass,G_comparable,accept_G_reject,reject_G_accept,stable,ref_ran,ref_skipped,primary,invalid,median_ref_seconds
+A,11,11,11,0,10,11,1,0,11,79,7,76,6,1.952
+B,11,11,11,8,11,11,2,0,11,94,7,76,6,1.86
+G,11,11,11,11,9,11,0,0,11,92,7,76,6,2.059
+D,10,10,10,2,10,10,1,0,10,71,6,69,6,1.8815
