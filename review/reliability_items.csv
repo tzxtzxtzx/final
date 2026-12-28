@@ -1,0 +1,451 @@
+agent,task,group,name,evidence,line
+openhands,astropy__astropy-14598,FAIL_TO_PASS,astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_long_string_value_with_quotes,direct,1499
+openhands,astropy__astropy-8872,FAIL_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_preserve_dtype,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_1,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_2,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_3,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_nan_inf,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_unit_property,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_copy,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_subok,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_order,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_ndmin,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_non_quantity_with_unit,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_creation_via_view,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_rshift_warns,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_addition,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_subtraction,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_multiplication,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_division,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_commutativity,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_power,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_matrix_multiplication,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_unary,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_abs,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_incompatible_units,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_non_number_type,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_dimensionless_operations,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_complicated_operation,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_comparison,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_numeric_converters,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_array_converters,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_conversion,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_value_views,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_conversion_with_equiv,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_conversion_equivalency_passed_on,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_self_equivalency,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_si,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_cgs,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_equality,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_equality_array,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_comparison,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_repr,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_str,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_format,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_str,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_repr,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_array_quantity_str,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_array_quantity_repr,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_format,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_uninitialized_unit_format,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_to_string,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_repr_latex,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_decompose,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_decompose_regression,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_arrays,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_array_indexing_slicing,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_array_setslice,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_inverse_quantity,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_mutability,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_initialized_with_quantity,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_string_unit,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_invalid_unit_string,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_implicit_conversion,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_implicit_conversion_autocomplete,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_iterability,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_copy,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_deepcopy,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_equality_numpy_scalar,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_pickelability,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_initialisation_from_string,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_unsupported,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_unit_identity,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_to_view,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_tuple_power,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_fraction_power,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_inherit_docstrings,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_repr_array_of_quantity,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityMatplotlib::test_plot,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_unit_class_override,collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_input[QuantityMimic],collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_input[QuantityMimic2],collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_setting[QuantityMimic],collection,712
+openhands,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_setting[QuantityMimic2],collection,712
+openhands,django__django-11141,PASS_TO_PASS,test_load_empty_dir (migrations.test_loader.LoaderTests),direct,392
+openhands,django__django-11149,PASS_TO_PASS,test_inline_add_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),direct,554
+openhands,django__django-11149,PASS_TO_PASS,test_inline_change_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),direct,564
+openhands,django__django-11149,PASS_TO_PASS,test_inline_change_m2m_change_perm (admin_inlines.tests.TestInlinePermissions),direct,574
+openhands,django__django-11433,FAIL_TO_PASS,test_default_not_populated_on_non_empty_value_in_cleaned_data (model_forms.tests.ModelFormBaseTest),direct,504
+openhands,django__django-11433,PASS_TO_PASS,test_default_not_populated_on_optional_checkbox_input (model_forms.tests.ModelFormBaseTest),joined_ok,378
+openhands,django__django-11433,PASS_TO_PASS,test_default_populated_on_optional_field (model_forms.tests.ModelFormBaseTest),direct,545
+openhands,django__django-11433,PASS_TO_PASS,test_default_selectdatewidget (model_forms.tests.ModelFormBaseTest),direct,554
+openhands,django__django-11433,PASS_TO_PASS,test_default_splitdatetime_field (model_forms.tests.ModelFormBaseTest),direct,562
+openhands,django__django-13343,PASS_TO_PASS,test_callable_base_class_error_raises (file_storage.tests.FieldCallableFileStorageTests),direct,569
+openhands,django__django-13343,PASS_TO_PASS,test_callable_class_storage_file_field (file_storage.tests.FieldCallableFileStorageTests),joined_ok,494
+openhands,django__django-13344,FAIL_TO_PASS,test_coroutine (deprecation.test_middleware_mixin.MiddlewareMixinTests),direct,982
+openhands,django__django-13344,FAIL_TO_PASS,test_deprecation (deprecation.test_middleware_mixin.MiddlewareMixinTests),joined_ok,931
+openhands,django__django-13568,PASS_TO_PASS,test_username_partially_unique (auth_tests.test_checks.UserModelChecksTests),direct,503
+openhands,django__django-13794,FAIL_TO_PASS,test_lazy_add (utils_tests.test_functional.FunctionalTests),direct,397
+openhands,django__django-13964,PASS_TO_PASS,test_assign_fk_id_none (many_to_one.tests.ManyToOneTests),direct,543
+openhands,django__django-13964,PASS_TO_PASS,test_assign_fk_id_value (many_to_one.tests.ManyToOneTests),direct,551
+openhands,django__django-13964,PASS_TO_PASS,test_cached_foreign_key_with_to_field_not_cleared_by_save (many_to_one.tests.ManyToOneTests),direct,493
+openhands,django__django-13964,PASS_TO_PASS,test_reverse_foreign_key_instance_to_field_caching (many_to_one.tests.ManyToOneTests),direct,511
+openhands,django__django-13964,PASS_TO_PASS,test_save_nullable_fk_after_parent_with_to_field (many_to_one.tests.ManyToOneTests),direct,529
+openhands,django__django-14155,FAIL_TO_PASS,test_repr (urlpatterns_reverse.tests.ResolverMatchTests),direct,759
+openhands,django__django-14155,FAIL_TO_PASS,test_repr_functools_partial (urlpatterns_reverse.tests.ResolverMatchTests),direct,771
+openhands,django__django-14155,FAIL_TO_PASS,test_resolver_match_on_request (urlpatterns_reverse.tests.ResolverMatchTests),joined_ok,711
+openhands,django__django-14434,FAIL_TO_PASS,test_unique_constraint (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,"effective_default() should be used for DateField, DateTimeField, and",code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests adding fields to models,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests binary fields get a sane default (#22851),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_add_field_db_collation (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_add_field_default_dropped (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_add_field_default_nullable (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests adding fields to models with a default that is not directly,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Adding a field and removing it removes all deferred sql referring to it.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests adding fields to models with a temporary default,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests adding fields to models with a temporary default where,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,#23987 - effective_default() should be used as the field default when,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Regression test for #23009.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_add_foreign_key_quoted_db_table (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_add_foreign_object (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests index addition and removal,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_add_textfield_unhashable_default (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests simple altering of fields,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_auto_field_quoted_db_column (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_auto_field_to_char_field (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_auto_field_to_integer_field (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Converting an implicit PK to BigAutoField(primary_key=True) should keep,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Converting an implicit PK to SmallAutoField(primary_key=True) should,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,#24307 - Should skip an alter statement on databases with,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_db_table_case (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_field_add_index_to_integerfield (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_field_db_collation (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_field_default_dropped (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,No queries are performed when changing field attributes that don't,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_field_fk_keeps_index (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_field_fk_to_o2o (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_field_o2o_keeps_unique (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_field_o2o_to_fk (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_field_type_and_db_collation (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests altering of FKs,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,#25492 - Altering a foreign key's structure and data in the same,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,#24163 - Tests altering of ForeignKey to OneToOneField,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,"Should be able to convert an implicit ""id"" field to an explicit ""id""",code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Should be able to rename an IntegerField(primary_key=True) to,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_not_unique_field_to_primary_key (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,#23609 - Tests handling of default values when altering from NULL to NOT NULL.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Changing a field type shouldn't affect the not null status.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,#24163 - Tests altering of OneToOneField to ForeignKey,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Changing the primary key field name of a model with a self-referential,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_primary_key_quoted_db_table (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Should be able to rename an SmallIntegerField(primary_key=True) to,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_text_field (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,#25002 - Test conversion of text field to date field.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,#25002 - Test conversion of text field to datetime field.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_alter_text_field_to_not_null_with_default_value (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,#25002 - Test conversion of text field to time field.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,#24447 - Tests adding a FK constraint for an existing column,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_char_field_pk_to_auto_field (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_char_field_with_db_index_to_fk (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests creating/deleting CHECK constraints,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_ci_cs_db_collation (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_composite_func_index (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_composite_func_index_field_and_expression (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_composite_func_unique_constraint (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Ensures transaction is correctly closed when an error occurs,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests creating models with index_together already defined,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,"Tries creating a model's table, and then deleting it.",code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,"Tries creating a model's table, and then deleting it when it has a",code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_db_collation_charfield (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_db_collation_textfield (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests renaming of the table,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,"Creating tables out of FK order, then repointing, works",code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,The db_constraint parameter is respected,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Creating a FK to a proxy model creates database constraints.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Regression test for #21497.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_calc (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_cast (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_collate (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_collate_f_ordered (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_f (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_f_decimalfield (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_invalid_topmost_expressions (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_json_key_transform (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_json_key_transform_cast (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_lookups (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_multiple_wrapper_references (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_nondeterministic (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_index_nonexistent_field (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_unique_constraint (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_unique_constraint_collate (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_unique_constraint_lookups (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_unique_constraint_nondeterministic (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_unique_constraint_nonexistent_field (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_func_unique_constraint_partial (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests removing and adding index_together constraints on a model.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests removing and adding index_together constraints that include,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests creation/altering of indexes,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_create (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_create_custom (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_create_inherited (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_create_through (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_create_through_custom (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_create_through_inherited (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_custom (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_db_constraint (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_db_constraint_custom (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_db_constraint_inherited (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_inherited (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_rename_field_in_target_model (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_repoint (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_repoint_custom (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_repoint_inherited (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_through_alter (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_through_alter_custom (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_m2m_through_alter_inherited (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Table names are stripped of their namespace/schema before being used to,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,When a primary key that's pointed to by a ForeignKey with,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Indexes defined with ordering (ASC/DESC) defined on column,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests altering of the primary key,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Foreign keys without database level constraint don't prevent the field,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Foreign keys without database level constraint don't prevent the table,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,#23065 - Constraint names must be quoted if they contain capital letters.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Changing db_index to False doesn't remove indexes from Meta.indexes.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_remove_field_check_does_not_remove_meta_constraints (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_remove_field_unique_does_not_remove_meta_constraints (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_remove_index_together_does_not_remove_meta_indexes (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_remove_unique_together_does_not_remove_meta_constraints (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Renaming a field shouldn't affect the not null status.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_rename_referenced_field (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_rename_table_renames_deferred_sql_references (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_text_field_with_db_index (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_text_field_with_db_index_to_fk (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests removing and adding unique constraints to a single column.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_unique_constraint_field_and_expression (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,test_unique_name_quoting (schema.tests.SchemaTests),code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests removing and adding unique_together constraints on a model.,code_abort,454
+openhands,django__django-14434,PASS_TO_PASS,Tests removing and adding unique_together constraints that include,code_abort,454
+openhands,django__django-14792,FAIL_TO_PASS,The _get_timezone_name() helper must return the offset for fixed offset,description,453
+openhands,django__django-14792,FAIL_TO_PASS,test_is_aware (utils_tests.test_timezone.TimezoneTests),joined_ok,432
+openhands,django__django-15098,FAIL_TO_PASS,test_get_language_from_path_real (i18n.tests.MiscTests),direct,641
+openhands,django__django-15098,FAIL_TO_PASS,test_get_supported_language_variant_null (i18n.tests.MiscTests),joined_ok,534
+openhands,django__django-15098,PASS_TO_PASS,test_page_with_dash (i18n.tests.UnprefixedDefaultLanguageTests),direct,649
+openhands,django__django-15563,FAIL_TO_PASS,test_mti_update_grand_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest),direct,759
+openhands,matplotlib__matplotlib-21568,FAIL_TO_PASS,lib/matplotlib/tests/test_dates.py::test_date_formatter_usetex[delta2-expected2],direct,636
+openhands,matplotlib__matplotlib-21568,FAIL_TO_PASS,lib/matplotlib/tests/test_dates.py::test_date_formatter_usetex[delta3-expected3],direct,637
+openhands,matplotlib__matplotlib-21568,FAIL_TO_PASS,lib/matplotlib/tests/test_dates.py::test_concise_formatter_usetex[t_delta2-expected2],direct,638
+openhands,matplotlib__matplotlib-21568,FAIL_TO_PASS,lib/matplotlib/tests/test_dates.py::test_concise_formatter_usetex[t_delta3-expected3],direct,639
+openhands,matplotlib__matplotlib-24570,FAIL_TO_PASS,lib/matplotlib/tests/test_offsetbox.py::test_packers[bottom],direct,847
+openhands,matplotlib__matplotlib-24570,FAIL_TO_PASS,lib/matplotlib/tests/test_offsetbox.py::test_packers[top],direct,848
+openhands,matplotlib__matplotlib-25332,FAIL_TO_PASS,lib/matplotlib/tests/test_pickle.py::test_complete[png],direct,719
+openhands,matplotlib__matplotlib-25775,FAIL_TO_PASS,lib/matplotlib/tests/test_text.py::test_set_antialiased,direct,676
+openhands,matplotlib__matplotlib-25775,FAIL_TO_PASS,lib/matplotlib/tests/test_text.py::test_get_antialiased,direct,677
+openhands,matplotlib__matplotlib-25775,FAIL_TO_PASS,lib/matplotlib/tests/test_text.py::test_annotation_antialiased,direct,678
+openhands,matplotlib__matplotlib-25960,FAIL_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigures_wspace_hspace,direct,730
+openhands,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure[png],direct,724
+openhands,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure_tightbbox,direct,725
+openhands,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure_ss[png],direct,726
+openhands,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure_double[png],direct,727
+openhands,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure_spanning,direct,728
+openhands,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure_scatter_size[png],direct,729
+openhands,psf__requests-1724,PASS_TO_PASS,test_requests.py::RequestsTestCase::test_POSTBIN_GET_POST_FILES_WITH_DATA,http,381
+openhands,psf__requests-1766,PASS_TO_PASS,test_requests.py::RequestsTestCase::test_POSTBIN_GET_POST_FILES_WITH_DATA,http,355
+openhands,psf__requests-1766,PASS_TO_PASS,test_requests.py::RequestsTestCase::test_generic_cookiejar_works,http,393
+openhands,pydata__xarray-6599,FAIL_TO_PASS,xarray/tests/test_computation.py::test_polyval[timedelta-False],direct,1113
+openhands,pydata__xarray-6599,PASS_TO_PASS,xarray/tests/test_computation.py::test_polyval[timedelta-True],direct,1114
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataarray.py::TestDataArray::test_reset_index,direct,2165
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index,direct,2166
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_dims,direct,2167
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[foo-False-dropped0-converted0-renamed0],direct,2168
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[foo-True-dropped1-converted1-renamed1],direct,2169
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[x-False-dropped2-converted2-renamed2],direct,2170
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[x-True-dropped3-converted3-renamed3],direct,2171
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg4-False-dropped4-converted4-renamed4],direct,2172
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg5-True-dropped5-converted5-renamed5],direct,2173
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg6-False-dropped6-converted6-renamed6],direct,2174
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg7-True-dropped7-converted7-renamed7],direct,2175
+openhands,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_groupby.py::test_groupby_drops_nans,direct,2176
+openhands,pytest-dev__pytest-5840,FAIL_TO_PASS,testing/test_conftest.py::test_setinitial_conftest_subdirs[test],direct,2870
+openhands,pytest-dev__pytest-5840,FAIL_TO_PASS,testing/test_conftest.py::test_setinitial_conftest_subdirs[tests],direct,2871
+openhands,sphinx-doc__sphinx-8056,FAIL_TO_PASS,tests/test_ext_napoleon_docstring.py::NumpyDocstringTest::test_multiple_parameters,direct,624
+openhands,sphinx-doc__sphinx-8595,FAIL_TO_PASS,tests/test_ext_autodoc_automodule.py::test_empty_all,patch_collision,473
+openhands,sphinx-doc__sphinx-9658,FAIL_TO_PASS,tests/test_util_typing.py::test_restify_mock,direct,481
+openhands,sympy__sympy-13974,FAIL_TO_PASS,test_tensor_product_simp,direct,397
+openhands,sympy__sympy-17655,FAIL_TO_PASS,test_point,direct,354
+openhands,sympy__sympy-17655,FAIL_TO_PASS,test_point3D,direct,355
+sweagent,astropy__astropy-14598,FAIL_TO_PASS,astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_long_string_value_with_quotes,direct,1518
+sweagent,astropy__astropy-8872,FAIL_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_preserve_dtype,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_1,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_2,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_3,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_nan_inf,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_unit_property,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_copy,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_subok,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_order,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_ndmin,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_non_quantity_with_unit,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_creation_via_view,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityCreation::test_rshift_warns,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_addition,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_subtraction,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_multiplication,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_division,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_commutativity,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_power,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_matrix_multiplication,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_unary,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_abs,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_incompatible_units,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_non_number_type,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_dimensionless_operations,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_complicated_operation,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_comparison,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_numeric_converters,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityOperations::test_array_converters,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_conversion,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_value_views,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_conversion_with_equiv,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_conversion_equivalency_passed_on,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_self_equivalency,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_si,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_cgs,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_equality,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_equality_array,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_comparison,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_repr,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_str,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_format,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_str,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_repr,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_array_quantity_str,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_array_quantity_repr,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_format,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_uninitialized_unit_format,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_to_string,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_repr_latex,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_decompose,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_decompose_regression,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_arrays,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_array_indexing_slicing,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_array_setslice,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_inverse_quantity,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_mutability,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_initialized_with_quantity,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_string_unit,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_invalid_unit_string,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_implicit_conversion,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_implicit_conversion_autocomplete,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_iterability,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_copy,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_deepcopy,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_equality_numpy_scalar,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_pickelability,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_initialisation_from_string,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_unsupported,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_unit_identity,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_to_view,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_tuple_power,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_quantity_fraction_power,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_inherit_docstrings,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_repr_array_of_quantity,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityMatplotlib::test_plot,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::test_unit_class_override,collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_input[QuantityMimic],collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_input[QuantityMimic2],collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_setting[QuantityMimic],collection,708
+sweagent,astropy__astropy-8872,PASS_TO_PASS,astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_setting[QuantityMimic2],collection,708
+sweagent,django__django-11141,PASS_TO_PASS,test_load_empty_dir (migrations.test_loader.LoaderTests),direct,385
+sweagent,django__django-11433,FAIL_TO_PASS,test_default_not_populated_on_non_empty_value_in_cleaned_data (model_forms.tests.ModelFormBaseTest),direct,498
+sweagent,django__django-12193,FAIL_TO_PASS,test_get_context_does_not_mutate_attrs (forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest),direct,496
+sweagent,django__django-13112,FAIL_TO_PASS,test_reference_mixed_case_app_label (migrations.test_state.StateTests),direct,434
+sweagent,django__django-13344,FAIL_TO_PASS,test_coroutine (deprecation.test_middleware_mixin.MiddlewareMixinTests),direct,947
+sweagent,django__django-13344,FAIL_TO_PASS,test_deprecation (deprecation.test_middleware_mixin.MiddlewareMixinTests),joined_ok,942
+sweagent,django__django-13512,FAIL_TO_PASS,test_json_display_for_field (admin_utils.tests.UtilsTests),direct,570
+sweagent,django__django-13512,FAIL_TO_PASS,test_label_for_field (admin_utils.tests.UtilsTests),joined_ok,543
+sweagent,django__django-13794,FAIL_TO_PASS,test_lazy_add (utils_tests.test_functional.FunctionalTests),direct,388
+sweagent,django__django-14122,FAIL_TO_PASS,test_default_ordering_does_not_affect_group_by (ordering.tests.OrderingTests),direct,479
+sweagent,django__django-14155,FAIL_TO_PASS,test_repr (urlpatterns_reverse.tests.ResolverMatchTests),direct,768
+sweagent,django__django-14155,FAIL_TO_PASS,test_repr_functools_partial (urlpatterns_reverse.tests.ResolverMatchTests),direct,780
+sweagent,django__django-14155,FAIL_TO_PASS,test_resolver_match_on_request (urlpatterns_reverse.tests.ResolverMatchTests),joined_ok,720
+sweagent,django__django-14792,FAIL_TO_PASS,The _get_timezone_name() helper must return the offset for fixed offset,description,472
+sweagent,django__django-14792,FAIL_TO_PASS,test_is_aware (utils_tests.test_timezone.TimezoneTests),joined_ok,451
+sweagent,django__django-15098,FAIL_TO_PASS,test_get_language_from_path_real (i18n.tests.MiscTests),direct,673
+sweagent,django__django-15098,FAIL_TO_PASS,test_get_supported_language_variant_null (i18n.tests.MiscTests),joined_ok,566
+sweagent,django__django-15098,PASS_TO_PASS,test_page_with_dash (i18n.tests.UnprefixedDefaultLanguageTests),direct,681
+sweagent,matplotlib__matplotlib-21568,FAIL_TO_PASS,lib/matplotlib/tests/test_dates.py::test_date_formatter_usetex[delta2-expected2],direct,586
+sweagent,matplotlib__matplotlib-21568,FAIL_TO_PASS,lib/matplotlib/tests/test_dates.py::test_date_formatter_usetex[delta3-expected3],direct,587
+sweagent,matplotlib__matplotlib-21568,FAIL_TO_PASS,lib/matplotlib/tests/test_dates.py::test_concise_formatter_usetex[t_delta2-expected2],direct,588
+sweagent,matplotlib__matplotlib-21568,FAIL_TO_PASS,lib/matplotlib/tests/test_dates.py::test_concise_formatter_usetex[t_delta3-expected3],direct,589
+sweagent,matplotlib__matplotlib-25960,FAIL_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigures_wspace_hspace,direct,1893
+sweagent,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure[png],direct,1887
+sweagent,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure_tightbbox,direct,1888
+sweagent,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure_ss[png],direct,1889
+sweagent,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure_double[png],direct,1890
+sweagent,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure_spanning,direct,1891
+sweagent,matplotlib__matplotlib-25960,PASS_TO_PASS,lib/matplotlib/tests/test_figure.py::test_subfigure_scatter_size[png],direct,1892
+sweagent,pydata__xarray-4687,FAIL_TO_PASS,xarray/tests/test_computation.py::test_where_attrs,direct,2714
+sweagent,pydata__xarray-6599,FAIL_TO_PASS,xarray/tests/test_computation.py::test_polyval[timedelta-False],direct,1074
+sweagent,pydata__xarray-6599,PASS_TO_PASS,xarray/tests/test_computation.py::test_polyval[timedelta-True],direct,1075
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataarray.py::TestDataArray::test_reset_index,direct,2227
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index,direct,2228
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_dims,direct,2229
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[foo-False-dropped0-converted0-renamed0],direct,2230
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[foo-True-dropped1-converted1-renamed1],direct,2231
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[x-False-dropped2-converted2-renamed2],direct,2232
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[x-True-dropped3-converted3-renamed3],direct,2233
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg4-False-dropped4-converted4-renamed4],direct,2234
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg5-True-dropped5-converted5-renamed5],direct,2235
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg6-False-dropped6-converted6-renamed6],direct,2236
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_dataset.py::TestDataset::test_reset_index_drop_convert[arg7-True-dropped7-converted7-renamed7],direct,2237
+sweagent,pydata__xarray-6992,FAIL_TO_PASS,xarray/tests/test_groupby.py::test_groupby_drops_nans,direct,2238
+sweagent,pylint-dev__pylint-6386,FAIL_TO_PASS,tests/config/test_config.py::test_short_verbose,direct,580
+sweagent,pylint-dev__pylint-7277,PASS_TO_PASS,tests/test_self.py::TestRunTC::test_jobs_score,resource,2067
+sweagent,pytest-dev__pytest-5840,FAIL_TO_PASS,testing/test_conftest.py::test_setinitial_conftest_subdirs[test],direct,2853
+sweagent,pytest-dev__pytest-5840,FAIL_TO_PASS,testing/test_conftest.py::test_setinitial_conftest_subdirs[tests],direct,2854
+sweagent,scikit-learn__scikit-learn-25102,FAIL_TO_PASS,sklearn/feature_selection/tests/test_base.py::test_output_dataframe,direct,3660
+sweagent,scikit-learn__scikit-learn-25102,FAIL_TO_PASS,sklearn/feature_selection/tests/test_feature_select.py::test_dataframe_output_dtypes,direct,3661
+sweagent,sphinx-doc__sphinx-10435,FAIL_TO_PASS,tests/test_build_latex.py::test_latex_code_role,direct,16763
+sweagent,sphinx-doc__sphinx-8551,FAIL_TO_PASS,tests/test_domain_py.py::test_info_field_list,direct,1273
+sweagent,sphinx-doc__sphinx-9258,FAIL_TO_PASS,tests/test_domain_py.py::test_info_field_list_piped_type,direct,1299
+sweagent,sympy__sympy-13974,FAIL_TO_PASS,test_tensor_product_simp,direct,376
+sweagent,sympy__sympy-15875,FAIL_TO_PASS,test_Add_is_zero,direct,450
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_div,direct,371
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_pow2,direct,373
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_pow_E,direct,376
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Mul_doesnt_expand_exp,direct,383
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Add_Mul_is_integer,direct,384
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Add_Mul_is_finite,direct,385
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Add_is_even_odd,direct,393
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Add_is_negative_positive,direct,397
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Add_is_nonpositive_nonnegative,direct,398
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Pow_is_integer,direct,399
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Pow_is_real,direct,400
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Pow_is_finite,direct,402
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Pow_is_even_odd,direct,403
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Pow_is_negative_positive,direct,404
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Pow_is_nonpositive_nonnegative,direct,406
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Mul_is_imaginary_real,direct,407
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Add_is_positive_2,direct,412
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Mod,direct,430
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Mod_is_integer,direct,431
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_Mod_is_nonposneg,direct,432
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_add_flatten,direct,439
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_float_int,direct,441
+sweagent,sympy__sympy-15875,PASS_TO_PASS,test_issue_8247_8354,direct,449
+sweagent,sympy__sympy-19040,FAIL_TO_PASS,test_issue_5786,direct,475
+sweagent,sympy__sympy-21379,FAIL_TO_PASS,test_Mod,direct,474
+sweagent,sympy__sympy-24562,FAIL_TO_PASS,test_issue_24543,direct,341
