@@ -1,0 +1,10 @@
+task,agent,target_pass,regression_pass,regression_fail,peer_target_fail,peer_regression_fail,shared_fail,failed_tests
+django__django-11141,sweagent,1,23,1,0,1,1,test_load_empty_dir (migrations.test_loader.LoaderTests)
+django__django-11141,openhands,1,23,1,0,1,1,test_load_empty_dir (migrations.test_loader.LoaderTests)
+django__django-11149,openhands,2,43,3,0,0,0,test_inline_add_m2m_add_perm (admin_inlines.tests.TestInlinePermissions) | test_inline_change_m2m_add_perm (admin_inlines.tests.TestInlinePermissions) | test_inline_change_m2m_change_perm (admin_inlines.tests.TestInlinePermissions)
+django__django-13343,openhands,1,128,2,0,0,0,test_callable_base_class_error_raises (file_storage.tests.FieldCallableFileStorageTests) | test_callable_class_storage_file_field (file_storage.tests.FieldCallableFileStorageTests)
+django__django-13568,openhands,1,12,1,0,0,0,test_username_partially_unique (auth_tests.test_checks.UserModelChecksTests)
+django__django-13964,openhands,1,31,5,0,0,0,test_assign_fk_id_none (many_to_one.tests.ManyToOneTests) | test_assign_fk_id_value (many_to_one.tests.ManyToOneTests) | test_cached_foreign_key_with_to_field_not_cleared_by_save (many_to_one.tests.ManyToOneTests) | test_reverse_foreign_key_instance_to_field_caching (many_to_one.tests.ManyToOneTests) | test_save_nullable_fk_after_parent_with_to_field (many_to_one.tests.ManyToOneTests)
+psf__requests-1724,openhands,6,78,1,0,0,0,test_requests.py::RequestsTestCase::test_POSTBIN_GET_POST_FILES_WITH_DATA
+psf__requests-1766,openhands,6,77,2,0,0,0,test_requests.py::RequestsTestCase::test_POSTBIN_GET_POST_FILES_WITH_DATA | test_requests.py::RequestsTestCase::test_generic_cookiejar_works
+pylint-dev__pylint-7277,sweagent,1,121,1,0,0,0,tests/test_self.py::TestRunTC::test_jobs_score
