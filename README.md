@@ -1,6 +1,6 @@
 # 基于执行轨迹的仓库级代码 Agent 成功与失败行为分析
 
-[课题三毕业设计要求清单](docs/requirements.md)
+[项目进度与论文取舍](docs/status.md) · [课题三毕业设计要求清单](docs/requirements.md)
 
 **有效试错与疑似循环**　[核心结论](cycles/conclusions.md)　[研究报告](cycles/report.md)　[离线案例核查](cycles/lab.html)　[复现与数据索引](cycles/README.md)
 
