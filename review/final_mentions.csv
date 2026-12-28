@@ -1,0 +1,74 @@
+sample,agent,task,status,step,summary,case,lines,exact,verdict
+original,sweagent,django__django-11141,regression_only,26,fail,test_load_empty_dir (migrations.test_loader.LoaderTests),2,0,
+original,sweagent,django__django-11141,regression_only,31,fail,test_load_empty_dir (migrations.test_loader.LoaderTests),2,0,
+original,sweagent,django__django-11141,regression_only,41,pass,test_load_empty_dir (migrations.test_loader.LoaderTests),1,1,ok
+original,sweagent,django__django-11141,regression_only,42,pass,test_load_empty_dir (migrations.test_loader.LoaderTests),1,1,ok
+original,sweagent,django__django-11141,regression_only,43,pass,test_load_empty_dir (migrations.test_loader.LoaderTests),1,1,ok
+original,sweagent,django__django-11141,regression_only,68,fail,test_load_empty_dir (migrations.test_loader.LoaderTests),3,1,FAIL
+original,openhands,django__django-11141,regression_only,52,pass,test_load_empty_dir (migrations.test_loader.LoaderTests),1,1,ok
+original,openhands,django__django-11141,regression_only,53,pass,test_load_empty_dir (migrations.test_loader.LoaderTests),1,1,ok
+original,sweagent,django__django-11149,success,35,pass,test_inline_add_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+original,sweagent,django__django-11149,success,35,pass,test_inline_change_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+original,sweagent,django__django-11149,success,35,pass,test_inline_change_m2m_change_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+original,sweagent,django__django-11149,success,83,pass,test_inline_add_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+original,sweagent,django__django-11149,success,83,pass,test_inline_change_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+original,sweagent,django__django-11149,success,83,pass,test_inline_change_m2m_change_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+original,openhands,django__django-11149,regression_only,125,pass,test_inline_add_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+original,openhands,django__django-11149,regression_only,125,pass,test_inline_change_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+original,openhands,django__django-11149,regression_only,125,pass,test_inline_change_m2m_change_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+original,openhands,django__django-11149,regression_only,134,pass,test_inline_add_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+original,openhands,django__django-11149,regression_only,134,pass,test_inline_change_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+original,openhands,django__django-11149,regression_only,134,pass,test_inline_change_m2m_change_perm (admin_inlines.tests.TestInlinePermissions),1,1,ok
+extension,sweagent,django__django-11490,success,40,pass,test_combining_multiple_models (queries.test_qs_combinators.QuerySetSetOperationTests),1,1,ok
+extension,sweagent,django__django-11490,success,41,pass,test_combining_multiple_models (queries.test_qs_combinators.QuerySetSetOperationTests),1,1,ok
+extension,openhands,django__django-11490,regression_only,39,pass,test_combining_multiple_models (queries.test_qs_combinators.QuerySetSetOperationTests),1,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_auth_attempted (mail.tests.SMTPBackendTests),1,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_email_tls_attempts_starttls (mail.tests.SMTPBackendTests),1,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_idn_send (mail.tests.SMTPBackendTests),4,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_lazy_addresses (mail.tests.SMTPBackendTests),4,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_manager_and_admin_mail_prefix (mail.tests.SMTPBackendTests),4,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_message_cc_header (mail.tests.SMTPBackendTests),4,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_plaintext_send_mail (mail.tests.SMTPBackendTests),4,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_recipient_without_domain (mail.tests.SMTPBackendTests),4,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_send (mail.tests.SMTPBackendTests),4,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_send_long_lines (mail.tests.SMTPBackendTests),4,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_send_many (mail.tests.SMTPBackendTests),4,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_send_unicode (mail.tests.SMTPBackendTests),4,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_send_verbose_name (mail.tests.SMTPBackendTests),4,1,ok
+extension,sweagent,django__django-11532,regression_only,27,pass,test_server_login (mail.tests.SMTPBackendTests),1,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_auth_attempted (mail.tests.SMTPBackendTests),1,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_email_tls_attempts_starttls (mail.tests.SMTPBackendTests),1,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_idn_send (mail.tests.SMTPBackendTests),4,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_lazy_addresses (mail.tests.SMTPBackendTests),4,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_manager_and_admin_mail_prefix (mail.tests.SMTPBackendTests),4,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_message_cc_header (mail.tests.SMTPBackendTests),4,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_plaintext_send_mail (mail.tests.SMTPBackendTests),4,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_recipient_without_domain (mail.tests.SMTPBackendTests),4,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_send (mail.tests.SMTPBackendTests),4,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_send_long_lines (mail.tests.SMTPBackendTests),4,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_send_many (mail.tests.SMTPBackendTests),4,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_send_unicode (mail.tests.SMTPBackendTests),4,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_send_verbose_name (mail.tests.SMTPBackendTests),4,1,ok
+extension,openhands,django__django-11532,success,51,pass,test_server_login (mail.tests.SMTPBackendTests),1,1,ok
+original,sweagent,django__django-13964,success,36,pass,test_assign_fk_id_none (many_to_one.tests.ManyToOneTests),1,1,ok
+original,sweagent,django__django-13964,success,36,pass,test_assign_fk_id_value (many_to_one.tests.ManyToOneTests),1,1,ok
+original,sweagent,django__django-13964,success,36,pass,test_cached_foreign_key_with_to_field_not_cleared_by_save (many_to_one.tests.ManyToOneTests),1,1,ok
+original,sweagent,django__django-13964,success,36,pass,test_reverse_foreign_key_instance_to_field_caching (many_to_one.tests.ManyToOneTests),1,1,ok
+original,sweagent,django__django-13964,success,36,pass,test_save_nullable_fk_after_parent_with_to_field (many_to_one.tests.ManyToOneTests),1,1,ok
+extension,sweagent,matplotlib__matplotlib-22871,regression_only,21,fail,lib/matplotlib/tests/test_dates.py::test_concise_formatter_show_offset[t_delta5-],9,1,FAILED
+extension,sweagent,matplotlib__matplotlib-22871,regression_only,22,fail,lib/matplotlib/tests/test_dates.py::test_concise_formatter_show_offset[t_delta5-],7,1,FAILED
+extension,sweagent,matplotlib__matplotlib-22871,regression_only,23,fail,lib/matplotlib/tests/test_dates.py::test_concise_formatter_show_offset[t_delta5-],10,1,FAILED
+extension,sweagent,matplotlib__matplotlib-22871,regression_only,29,fail,lib/matplotlib/tests/test_dates.py::test_concise_formatter_show_offset[t_delta5-],10,1,FAILED
+extension,openhands,matplotlib__matplotlib-22871,success,79,pass,lib/matplotlib/tests/test_dates.py::test_concise_formatter_show_offset[t_delta5-],7,1,PASSED
+extension,openhands,matplotlib__matplotlib-22871,success,82,pass,lib/matplotlib/tests/test_dates.py::test_concise_formatter_show_offset[t_delta5-],7,1,PASSED
+original,sweagent,psf__requests-1724,success,31,fail,test_requests.py::RequestsTestCase::test_POSTBIN_GET_POST_FILES_WITH_DATA,1,1,PASSED
+original,openhands,psf__requests-1724,regression_only,43,fail,test_requests.py::RequestsTestCase::test_POSTBIN_GET_POST_FILES_WITH_DATA,1,1,PASSED
+extension,sweagent,psf__requests-2931,success,45,pass,test_requests.py::TestRequests::test_params_bytes_are_encoded,2,1,PASSED
+extension,sweagent,psf__requests-2931,success,48,fail,test_requests.py::TestRequests::test_params_bytes_are_encoded,1,1,PASSED
+extension,openhands,psf__requests-2931,regression_only,36,fail,test_requests.py::TestRequests::test_params_bytes_are_encoded,4,1,FAILED
+extension,sweagent,scikit-learn__scikit-learn-13124,regression_only,26,fail,sklearn/model_selection/tests/test_split.py::test_repeated_stratified_kfold_determinstic_split,3,1,FAILED
+extension,sweagent,scikit-learn__scikit-learn-13124,regression_only,37,pass,sklearn/model_selection/tests/test_split.py::test_repeated_stratified_kfold_determinstic_split,1,1,PASSED
+extension,sweagent,scikit-learn__scikit-learn-13124,regression_only,38,pass,sklearn/model_selection/tests/test_split.py::test_repeated_stratified_kfold_determinstic_split,1,1,PASSED
+extension,sweagent,scikit-learn__scikit-learn-13124,regression_only,46,pass,sklearn/model_selection/tests/test_split.py::test_repeated_stratified_kfold_determinstic_split,1,1,PASSED
+extension,sweagent,scikit-learn__scikit-learn-13124,regression_only,56,fail,sklearn/model_selection/tests/test_split.py::test_repeated_stratified_kfold_determinstic_split,3,1,FAILED
+extension,openhands,scikit-learn__scikit-learn-13124,success,52,pass,sklearn/model_selection/tests/test_split.py::test_repeated_stratified_kfold_determinstic_split,1,1,PASSED
