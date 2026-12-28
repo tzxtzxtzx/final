@@ -1,0 +1,27 @@
+id	agent	task	category	comparison	evidence
+01	openhands	django__django-11141	边界条件	删除缺少 __file__ 时的跳过条件，未像参考实现那样再按 migration_names 或 ignore_no_migrations 分类。	空目录应用未进入 unmigrated_apps。第52、53步同名用例为 ok，反转原因未定。
+02	openhands	django__django-11149	权限语义	把关系新增映射为 add 权限，参考实现要求 change。另修改了按钮选项。	仅有 add 时显示关系，仅有 change 时不能添加关系。第134步同名测试通过。
+03	openhands	django__django-11433	边界条件	删除默认值保护，参考要求输入缺失且清洗后值为空时才保留默认值。	多种空输入返回 None 而非默认值 di。另有一项日志连写。
+04	openhands	django__django-13343	校验时机	把 callable 的类型检查延至读取属性，参考保留构造时校验并记录原 callable。	五种无效输入均未按期抛出 TypeError。第二个计分项存在连写歧义。
+05	openhands	django__django-13568	边界条件	用字段是否包含用户名判断唯一性，未限定全局单字段约束。	部分唯一用例要求 auth.E003，实际空列表。该回归用例由评测补丁新增。
+06	openhands	django__django-13964	状态副作用	访问未缓存关系并用 obj.pk 比较关联值，参考仅扩展空值判断。	两项缓存未清，三项删除 parent 缓存时 KeyError。首次失效点未插桩。
+07	openhands	django__django-14155	输出契约	展开 partial 取函数路径，参考保留 partial 表示且用 repr 输出字符串字段。	普通 URL 名缺引号，partial 结果丢失绑定参数。另有连写。
+08	openhands	django__django-15098	边界条件	最终补丁用无限重复匹配语言后缀，参考最多允许两段。	/de-simple-page-test/ 被识别成 de，页面断言失败。局部脚本预期与最终正则不一致。
+09	openhands	django__django-15563	关联映射	按祖先链接另取键，参考按继承路径为各父模型建立主键列索引。	孙类更新祖父记录后应为 senator 1，结果为空。未追踪 SQL，错键位置仍属假设。
+10	openhands	matplotlib__matplotlib-21568	输出契约	按字母与数字分段拼接，参考还处理数学模式中的空格与冒号。	日期与小时之间仍是普通空格，缺预期的 LaTeX 间距。提交改动了既有测试预期。
+11	openhands	matplotlib__matplotlib-25775	默认值	将抗锯齿选项传给后端，但属性仍可存 None，未在对象层落实默认布尔值。	读写及 Annotation 用例中出现 None 与 True 不符。
+12	openhands	pydata__xarray-6599	数值基准	按维度类型替换坐标，timedelta 仍走 offset=None 的转换，参考直接转浮点。	两种参数下观察到序列从 0 开始，预期从 1000 开始。
+13	openhands	sympy__sympy-13974	边界条件	对正整数幂展开乘积，参考在简化器中处理幂的各因子。	符号指数 x 的张量积幂未化为逐因子幂。
+14	sweagent	astropy__astropy-14598	输出契约	按长卡片和拼接结果处理引号，未同步参考的行尾正则限制。	含引号长字符串往返后尾部不符，解析与转义两处贡献未分离。
+15	sweagent	django__django-11141	边界条件	仅移除无 __file__ 时的跳过逻辑，未补空目录分类。	恢复测试后第68步重现 test_load_empty_dir 失败。
+16	sweagent	django__django-11433	边界条件	增加字段存在判断，未检查清洗后值是否为空，仍过早保留默认值。	清洗后非空输入应得到 de，实际 di。与03的遗漏方向相反。
+17	sweagent	django__django-14122	类型假设	逐项调用 startswith 解析排序字段，参考在默认排序时跳过分组扩展。	排序项为 F 表达式时触发 AttributeError。
+18	sweagent	django__django-14155	输出契约	自行拼接 partial 参数，字符串字段仍按普通字符串展开。参考使用 repr。	普通路由的 url_name 等缺引号，partial 表示也不一致。另有连写。
+19	sweagent	django__django-15098	边界条件	增加路径前缀逻辑并允许任意多段，参考限制额外段数。	超长路径错误返回 de，另有页面内容断言失败。
+20	sweagent	matplotlib__matplotlib-21568	输出契约	用排除右花括号的正则改写空格，无法覆盖带嵌套负号的形式，间距写法也不同。	日期字符串与官方期望不符。调试输出已撤回。
+21	sweagent	pydata__xarray-4687	接口契约	只在内部添加 drop_conflicts，公开 where 签名未接收 keep_attrs。	调用处抛 unexpected keyword argument，其他非计分异常未纳入。
+22	sweagent	pydata__xarray-6599	数值基准	增加命名坐标特判，时间差仍以默认偏移转换，参考直接转 float。	两个 timedelta 参数用例均出现 1000 的起点偏差。
+23	sweagent	sphinx-doc__sphinx-10435	输出契约	去除首尾换行，参考在换行边界加入百分号并调整末尾截取。	行内 LaTeX 代码标记与期望不符。
+24	sweagent	sympy__sympy-13974	边界条件	将可展开条件限定为正整数，未覆盖一般符号指数。	与13同样在 TP(A,B)**x 的逐因子幂断言失败。
+25	sweagent	sympy__sympy-15875	递归终止	重建 real_part 后再次访问 is_zero，未保留参考对空集或全部非零候选的提前退出。	栈反复进入 add.py 中的 real_part.is_zero，出现 RecursionError。未逐项证明24项根因完全相同。
+26	sweagent	sympy__sympy-24562	类型假设	提前用 int 解析字符串参数，参考将分母累积变量与输入分离。	字符串 1.5 在整数转换时触发 ValueError。

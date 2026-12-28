@@ -4,6 +4,8 @@
 
 **开题阶段**　[开题报告 Word](thesis/proposal.docx) · [在线阅读](thesis/proposal.md) · [陈述提纲与阶段清单](docs/opening.md)
 
+**非 Django 验证**　[256 题位置比较](review/non_django.md) · [26 条失败轨迹与测试修改](review/trace26.md)
+
 **主实验补充**　[60 条失败评测核查与敏感性分析](review/reliability.md) · [七题补丁与失败日志分析](review/mechanisms.md) · [回归失败同题对照](review/regression_pairs.md) · [逐项测试证据](review/regression_pairs.csv)
 
 **已暂停的探索 · 有效试错与疑似循环**　[核心结论](cycles/conclusions.md) · [研究报告](cycles/report.md) · [复现与数据索引](cycles/README.md)
