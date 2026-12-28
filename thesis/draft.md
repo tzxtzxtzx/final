@@ -89,6 +89,12 @@ Chen 等[19]研究新增测试文件并通过提示改变测试编写行为。Ce
 
 Shi 等[21]比较定位方法和已知位置提示。Goel 等[22]通过回退改动并重跑测试研究多余修改。本文能从存档回答的是相同改动数量下的落点差异。判断某处改动是否必要，需要额外的干预证据。参考补丁之外的修改也可能是合法替代实现。
 
+### 2.5　补丁规模与局部验证的解释边界
+
+在前述检索基础上，另补查三篇近期预印本。Desai 等[23]将补丁相对大小和修改范围用于衡量过度工程，并考察提示约束的作用。本文按题、按参考文件匹配修改位置数量，再比较命中比例。即使两份提交总增删行数相同，分配到相关文件的修改机会也可能不同。
+
+BOBA 研究[24]考察连续任务中未发现的错误如何影响后续工作。本文限定为单次任务，区分最后一次测试类调用和最后一次有明确结果的框架汇总。关于部分成功恢复的研究[25]先验证目标修复与回归同时存在，再要求模型修复回归。本文从历史报告中筛选候选并追溯局部证据，未重跑补丁，不能据此确认每个回归都由本次修改引起。
+
 ## 第三章　执行轨迹统一表示与特征计算
 
 ### 3.1　数据处理流程与信息隔离
@@ -363,6 +369,23 @@ OpenHands 的 1,478 次测试类动作中，151 次符合纯查询规则，分�
 
 多提交样本只能检查最终补丁。测试目录变化在仅含任务和提交固定效应时校正 p 为 0.1257，加入六项规模控制后差值为 2.99 个百分点，校正 p 为 0.0232。25 轮剔除中有 18 轮达到显著水平。写入测试本身会改变补丁大小，这种模型敏感性限制了行为建议。
 
+### 5.9　末次源码编辑后的验证证据
+
+将源码目录内未标错的替换、插入和创建操作中最后一步作为观察起点。排除纯查询后，分别记录最后一次测试类调用的反馈，以及向前回看时最后一个有明确通过或失败结果的 pytest 或 unittest 汇总。脚本打印的成功提示不作为框架通过。这个起点可能漏掉复合命令中的写入，无法保证代码与最终提交完全一致。
+
+表 5-7　末次可识别源码编辑后最后一次测试类调用的状态（条）
+
+| 状态 | 成功组 | 失败组 | 其中仅回归未过 |
+|---|---:|---:|---:|
+| 没有调用 | 0 | 2 | 0 |
+| 无可识别汇总 | 42 | 43 | 5 |
+| 明确失败 | 0 | 2 | 1 |
+| 明确通过 | 18 | 13 | 3 |
+
+末列为失败组的子集。回看最后一条可判定汇总，成功组 47 条、失败组 40 条显示通过。失败组这 40 条中有 27 条随后又执行了无法判定的调用，含 24 条符合 Python 文件执行模式的记录。将这 27 条都视作通过或失败，都会引入未经证实的判断。
+
+在原 30 对分歧题中，双方末次源码编辑后均有测试类调用。仅成功侧最后调用明确通过的有 6 题，仅失败侧有 3 题。另考察是否有调用、是否有可判定汇总、最后可判定结果通过或失败、通过后再次编辑、此前通过的命令是否有未原样重跑的情况。七项双侧精确 McNemar 检验经 Holm 校正后最小 p 为 0.875。去除环境干扰后的 27 对和扩展样本中可确定双方编辑起点的 30 对也均未显著。相同目的可能由不同命令实现，未原样重跑不能证明遗漏验证。
+
 ## 第六章　轨迹复核、案例分析与讨论
 
 ### 6.1　逐步复核与测量偏差
@@ -476,6 +499,10 @@ P10-O（成功）第 27 步修改 numbers.py，第 47 步测试工具报告 0 pa
 
 主样本有 53 条运行具备具体失败证据。从中选取覆盖全部参考文件且代码块有交集的 26 条失败记录，其中 7 条涉及测试编辑。该筛选有意保留定位接近的失败案例，不能直接与未经筛选的成功组比较。第五章因此对两侧采用同样的写入判据。Sphinx 10435 的成功运行调整了预期值，与官方证据一致。Django 11141 的局部断言修改后来被恢复。仅有目录变化无法说明断言是否合理，也不能据此推断修改动机。
 
+扩展样本中的 Scikit-learn 13124 展示了测试版本如何影响对轨迹的解读。SWE-agent 第 26 步运行的分层交叉验证用例失败。第 36 步改写该用例，第 37、38、46 步同名项通过。虽然第 45、50 步已尝试恢复，第 53 步仍显示测试文件与 HEAD 有差异。第 54 步显式从 HEAD 恢复，第 56 步同名项再度失败。最终补丁没有保留测试文件的修改。另一系统 OpenHands 第 52 步同名项通过，官方评测也成功。仅看提交会遗漏中途修改，仅看通过记录又会遗漏版本变化。
+
+主样本和扩展样本中分别有 9 条和 7 条仅回归组未通过。能与成功方配对的 14 题中有 11 题参考位置覆盖率相同。Django 13964 的成功侧覆盖率为 0，失败侧为 1。两侧代码块含上下文时均有交集，但实际修改行不同。扩展组尚未完成与主样本同等的环境核查，以上记录只作为部分成功候选。
+
 ### 6.5　结果解释与效度威胁
 
 P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功能的回归。P01 与 P08 则显示，不同文件也可能容纳满足评测条件的实现。对工具设计而言，运行记录若能明确区分测试收集、实际执行数量和验证范围，研究者就更容易判断一条“验证成功”记录究竟支持什么结论。
@@ -520,11 +547,11 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 
 [4] OPENAI. Introducing SWE-bench Verified[EB/OL]. 2024. https://openai.com/index/introducing-swe-bench-verified/
 
-[5] XIA C S, DENG Y, DUNN S, et al. Agentless: Demystifying LLM-based Software Engineering Agents[EB/OL]. 2024. https://arxiv.org/abs/2407.01489
+[5] XIA C S, DENG Y, DUNN S, et al. Demystifying LLM-Based Software Engineering Agents[J]. Proceedings of the ACM on Software Engineering, 2025, 2(FSE): 801–824. https://doi.org/10.1145/3715754
 
 [6] MAJGAONKAR O, FEI Z, LI X, et al. Understanding Code Agent Behaviour: An Empirical Study of Success and Failure Trajectories[EB/OL]. 2025. https://arxiv.org/abs/2511.00197
 
-[7] CHEN Z, MA W, JIANG L. Beyond Final Code: A Process-Oriented Error Analysis of Software Development Agents in Real-World GitHub Scenarios[EB/OL]. 2026. https://arxiv.org/abs/2503.12374v4
+[7] CHEN Z, MA W, JIANG L. Beyond Final Code: A Process-Oriented Error Analysis of Software Development Agents in Real-World GitHub Scenarios[C]//Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering. 2026: 1532–1544. https://doi.org/10.1145/3744916.3773140
 
 [8] SWE-BENCH. Experiments: Verified evaluation submissions[DS/OL]. https://github.com/SWE-bench/experiments/tree/main/evaluation/verified
 
@@ -550,11 +577,17 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 
 [19] CHEN Z, SUN Z, SHI Y, et al. Rethinking the Value of Agent-Generated Tests for LLM-Based Software Engineering Agents[EB/OL]. 2026. https://arxiv.org/abs/2602.07900
 
-[20] CEKA I, MITCHELL H, PUJAR S, et al. Understanding Automated Program Repair Agents Through the Lens of Traceability: An Empirical Study[EB/OL]. 2025. https://arxiv.org/abs/2506.08311
+[20] CEKA I, MITCHELL H, PUJAR S, et al. Understanding Automated Program Repair Agents through the Lens of Traceability: An Empirical Study[J]. Proceedings of the ACM on Software Engineering, 2026, 3(ISSTA): 4450–4473. https://doi.org/10.1145/3832285
 
 [21] SHI X, YANG Z, CHEN AR. From Finding to Fixing: How Useful is Fault Localization for Agentic Program Repair?[EB/OL]. 2026. https://arxiv.org/abs/2610.25826
 
 [22] GOEL A, STEENHOEK B, HU Y. How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches[EB/OL]. 2026. https://arxiv.org/abs/2611.34875
+
+[23] DESAI J, WU F, SENGAMEDU S H. Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It[EB/OL]. arXiv, 2026. https://arxiv.org/abs/2612.04613
+
+[24] CUADRON A, GUPTA A. Built on Broken Assumptions (BOBA): Why Coding Agents Cannot Be Left Alone[EB/OL]. arXiv, 2026. https://arxiv.org/abs/2611.02207
+
+[25] Lang Hong Nguyet Anh, Ho Viet Duc Luong. Patch-Conditioned Regression Recovery from Partial Success in Coding Agents[EB/OL]. arXiv, 2026. https://arxiv.org/abs/2612.41320
 
 ## 附录 A　数据卡与复现路径
 
@@ -595,6 +628,8 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 从本地完整缓存复现时运行 python src/reproduce.py。首次采集需加 --download 参数。程序按 experiment.toml 读取提交与抽样设置，在独立目录重建结果并比对校验值。输入清单覆盖任务索引、汇总结果、原始轨迹、单题报告、最终补丁和参考数据共 423 份文件。早期并发采集出现超时与限流，无法定位的请求保留为未知，详见 docs/cleaning.md。
 
 扩展分析的样本与证据分别见 review/non_django.md、panel.md、symmetric.md、reliability.md 和 mechanisms.md（均位于 review 目录）。在多提交缓存齐备时，运行 python review/robust.py 生成规模、匹配和剔除表，再运行 python review/verify_robust.py 复算系数和匹配差。表 5-6 对应 robust_match.csv，逐题记录见 robust_tasks.csv。检索式和引文记录见 docs/search.tsv 与 docs/related.bib。
+
+表 5-7 与同名用例证据可在缓存齐备时用 python review/final_checks.py 重建。运行 python review/test_final_checks.py 检查反馈缺失、重试及同名判据。逐步索引见 review/final_mentions.csv。
 
 ### A.3　审计证据的读取示例
 

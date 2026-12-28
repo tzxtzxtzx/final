@@ -16,6 +16,8 @@ Majgaonkar 等[6]已经比较成败轨迹及文件、函数和代码块。Meng �
 
 Chen 等[8]研究新增测试文件和提示干预，Ceka 等[9]考察复现与回归测试选择。本课题从另一角度跟踪已有断言的修改与恢复，再对照官方评测。Shi 等[10]关于定位提示的研究和 Goel 等[11]的改动回退实验也提醒我们，检验某种策略是否有效，需要实际干预。本课题以公开记录为依据，只讨论可观察关联。
 
+近期预印本已研究补丁相对规模与修改范围[12]、连续任务中未发现的错误[13]和部分成功后的回归修复[14]。本课题聚焦单次任务，比较相同修改数量下的具体落点，并核对局部测试通过时的文件版本。目标测试通过而回归组未过的记录只作为部分成功候选。
+
 ## 二、研究目标与问题
 
 RQ1　如何将两种日志转换成可回溯的统一事件？分别记录解析失败、样本排除与动作未分类的数量和原因。
@@ -78,6 +80,10 @@ RQ4　上述差异在 SWE-agent 和 OpenHands 中是否一致？限定同一道�
 
 60 条失败记录中有 9 条通过全部目标测试却出现回归失败。7 道题有同题成功对照，其中 4 题的异常与修改逻辑吻合，3 题涉及网络或测试跳过。对全部失败记录核查后，整题排除存在明显环境信号的 4 题，主实验位置指标的显著性判断不变。
 
+30 道成败分歧题中，双方在末次可识别源码编辑后都调用过测试。60 条失败记录中，40 条最后可判定的框架汇总显示通过，其中只有 13 条的最后一次调用本身提供了通过汇总。其余 27 条随后还有无法判定的调用。七项验证行为在同题检验校正后均未显著。
+
+扩展样本 Scikit-learn 13124 中，SWE-agent 第 26 步测试失败，第 36 步修改测试后同名项通过，第 54 步恢复原版测试，第 56 步再次失败。最终补丁没有保留测试改动。这一案例说明，核对测试版本有助于解释局部通过与最终结果的分歧。
+
 ## 五、拟强调的创新点与预期贡献
 
 第一，按每个参考文件匹配修改位置数，将改动数量与具体落点分开比较，并报告更严格条件下证据减弱的边界。第二，对成败两侧同时记录测试写入、恢复和最终保留，解释仅看提交遗漏的过程。第三，把目标测试、回归测试与环境信号关联到具体补丁，为失败归因提供可回查的依据。核心贡献是第一项实证比较，后两项用于核查解释。
@@ -102,7 +108,7 @@ RQ4　上述差异在 SWE-agent 和 OpenHands 中是否一致？限定同一道�
 
 [4] OPENAI. Introducing SWE-bench Verified[EB/OL]. 2024. https://openai.com/index/introducing-swe-bench-verified/
 
-[5] XIA C S, DENG Y, DUNN S, et al. Agentless: Demystifying LLM-based Software Engineering Agents[EB/OL]. 2024. https://arxiv.org/abs/2407.01489
+[5] XIA C S, DENG Y, DUNN S, et al. Demystifying LLM-Based Software Engineering Agents[J]. Proceedings of the ACM on Software Engineering, 2025, 2(FSE): 801–824. https://doi.org/10.1145/3715754
 
 [6] MAJGAONKAR O, FEI Z, LI X, et al. Understanding Code Agent Behaviour: An Empirical Study of Success and Failure Trajectories[EB/OL]. 2025. https://arxiv.org/abs/2511.00197
 
@@ -111,8 +117,14 @@ RQ4　上述差异在 SWE-agent 和 OpenHands 中是否一致？限定同一道�
 
 [8] CHEN Z, SUN Z, SHI Y, et al. Rethinking the Value of Agent-Generated Tests for LLM-Based Software Engineering Agents[EB/OL]. 2026. https://arxiv.org/abs/2602.07900
 
-[9] CEKA I, MITCHELL H, PUJAR S, et al. Understanding Automated Program Repair Agents Through the Lens of Traceability: An Empirical Study[EB/OL]. 2025. https://arxiv.org/abs/2506.08311
+[9] CEKA I, MITCHELL H, PUJAR S, et al. Understanding Automated Program Repair Agents through the Lens of Traceability: An Empirical Study[J]. Proceedings of the ACM on Software Engineering, 2026, 3(ISSTA): 4450–4473. https://doi.org/10.1145/3832285
 
 [10] SHI X, YANG Z, CHEN AR. From Finding to Fixing: How Useful is Fault Localization for Agentic Program Repair?[EB/OL]. 2026. https://arxiv.org/abs/2610.25826
 
 [11] GOEL A, STEENHOEK B, HU Y. How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches[EB/OL]. 2026. https://arxiv.org/abs/2611.34875
+
+[12] DESAI J, WU F, SENGAMEDU S H. Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It[EB/OL]. arXiv, 2026. https://arxiv.org/abs/2612.04613
+
+[13] CUADRON A, GUPTA A. Built on Broken Assumptions (BOBA): Why Coding Agents Cannot Be Left Alone[EB/OL]. arXiv, 2026. https://arxiv.org/abs/2611.02207
+
+[14] Lang Hong Nguyet Anh, Ho Viet Duc Luong. Patch-Conditioned Regression Recovery from Partial Success in Coding Agents[EB/OL]. arXiv, 2026. https://arxiv.org/abs/2612.41320
