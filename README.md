@@ -4,6 +4,8 @@
 
 **开题阶段**　[开题报告 Word](thesis/proposal.docx) · [在线阅读](thesis/proposal.md) · [陈述提纲与阶段清单](docs/opening.md)
 
+**稳健性与创新点**　[184 题逐项剔除与规模匹配](review/robust.md) · [15 篇文献对照与答辩表述](docs/innovation-evidence.md)
+
 **测试与修复位置**　[182 条轨迹对称核查](review/symmetric.md) · [14 份提交、184 道同题分歧](review/panel.md)
 
 **非 Django 验证**　[256 题位置比较](review/non_django.md) · [26 条失败轨迹与测试修改](review/trace26.md)
