@@ -1,0 +1,16 @@
+task,agent,test,origin,marker,log_line
+django__django-11149,openhands,test_inline_add_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),base,Response should not contain,560
+django__django-11149,openhands,test_inline_change_m2m_add_perm (admin_inlines.tests.TestInlinePermissions),base,Response should not contain,570
+django__django-11149,openhands,test_inline_change_m2m_change_perm (admin_inlines.tests.TestInlinePermissions),base,False is not True,579
+django__django-13343,openhands,test_callable_base_class_error_raises (file_storage.tests.FieldCallableFileStorageTests),base,TypeError not raised,578
+django__django-13343,openhands,test_callable_class_storage_file_field (file_storage.tests.FieldCallableFileStorageTests),base,... test_callable_class_storage_file_field,494
+django__django-13568,openhands,test_username_partially_unique (auth_tests.test_checks.UserModelChecksTests),test_patch,auth.E003,509
+django__django-13964,openhands,test_assign_fk_id_none (many_to_one.tests.ManyToOneTests),base,True is not false,548
+django__django-13964,openhands,test_assign_fk_id_value (many_to_one.tests.ManyToOneTests),base,True is not false,556
+django__django-13964,openhands,test_cached_foreign_key_with_to_field_not_cleared_by_save (many_to_one.tests.ManyToOneTests),base,KeyError: 'parent',508
+django__django-13964,openhands,test_reverse_foreign_key_instance_to_field_caching (many_to_one.tests.ManyToOneTests),base,KeyError: 'parent',526
+django__django-13964,openhands,test_save_nullable_fk_after_parent_with_to_field (many_to_one.tests.ManyToOneTests),base,KeyError: 'parent',540
+psf__requests-1724,openhands,test_requests.py::RequestsTestCase::test_POSTBIN_GET_POST_FILES_WITH_DATA,base,502 Server Error,381
+psf__requests-1766,openhands,test_requests.py::RequestsTestCase::test_POSTBIN_GET_POST_FILES_WITH_DATA,base,502 Server Error,355
+psf__requests-1766,openhands,test_requests.py::RequestsTestCase::test_generic_cookiejar_works,base,502 Bad Gateway,393
+pylint-dev__pylint-7277,sweagent,tests/test_self.py::TestRunTC::test_jobs_score,base,Need 2 or more cores,2067

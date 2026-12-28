@@ -1,0 +1,15 @@
+task,agent,resolved,test_actions,file_jaccard,file_coverage,hunk_overlap
+django__django-11149,sweagent,True,25,1.0,1.0,1
+django__django-11149,openhands,False,36,0.14285714285714285,1.0,1
+django__django-13343,sweagent,True,28,1.0,1.0,1
+django__django-13343,openhands,False,18,0.16666666666666666,1.0,1
+django__django-13568,sweagent,True,19,0.5,1.0,1
+django__django-13568,openhands,False,40,0.07692307692307693,1.0,1
+django__django-13964,sweagent,True,23,1.0,1.0,1
+django__django-13964,openhands,False,27,0.2,1.0,1
+psf__requests-1724,sweagent,True,11,0.5,1.0,1
+psf__requests-1724,openhands,False,15,0.2,1.0,1
+psf__requests-1766,sweagent,True,15,1.0,1.0,1
+psf__requests-1766,openhands,False,13,0.25,1.0,1
+pylint-dev__pylint-7277,sweagent,False,15,1.0,1.0,1
+pylint-dev__pylint-7277,openhands,True,27,0.14285714285714285,1.0,1
