@@ -2,7 +2,7 @@
 
 [项目进度与论文取舍](docs/status.md) · [课题三毕业设计要求清单](docs/requirements.md)
 
-**开题阶段**　[开题报告 Word](thesis/proposal.docx) · [在线阅读](thesis/proposal.md) · [陈述提纲与阶段清单](docs/opening.md)
+**开题阶段**　[开题报告 Word](thesis/proposal.docx) · [在线阅读](thesis/proposal.md) · [三分钟讲稿与答辩问答](docs/opening.md) · [离线试讲与位置演示](thesis/defense.html)
 
 **稳健性与创新点**　[184 题逐项剔除与规模匹配](review/robust.md) · [15 篇文献对照与答辩表述](docs/innovation-evidence.md)
 

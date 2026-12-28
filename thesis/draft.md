@@ -2,11 +2,11 @@
 
 ## 摘要
 
-代码 Agent 在真实仓库中修复缺陷时，会反复检索文件、编辑代码并运行测试。最终评测可以判定任务是否解决，却无法直接说明成功与失败的运行在何处出现差异。本文选取 SWE-bench Verified 上 SWE-agent 与 OpenHands 的两份公开提交，按两个系统的评测结果组合分层，抽取 60 道共同任务的 120 条执行轨迹。通过统一两类日志的动作与反馈表示，提取 8,318 个动作，计算轨迹长度、首次编辑调用位置、测试类调用频率、重复编辑率、文件对齐度和代码块重叠指标。
+面对同一个仓库缺陷，成功和失败的代码 Agent 可能修改同一文件，甚至通过相同的目标测试。本文研究执行过程和最终修改位置分别能在多大程度上区分这两类运行。按成败组合从 SWE-bench Verified 抽取 60 道共同任务，将 SWE-agent 与 OpenHands 的 120 条轨迹统一为 8,318 步动作，保留反馈与原文索引。
 
-研究在每个 Agent 内分别比较成功组与失败组，采用双侧 Mann–Whitney U 检验和 Fisher 精确检验，报告 Cliff’s δ 及其置信区间，并对每组六项检验实施 Holm 校正。两种 Agent 的四项过程指标均未检出显著差异。扣除明确的版本与帮助查询后，测试频率的检验结论不变。SWE-agent 成功组与失败组的文件对齐度中位数分别为 1.00 和 0.50，代码块重叠率分别为 90.0% 和 56.7%，校正后 p 值分别为 0.0106 和 0.0370。排除 3 条已知截断轨迹后，两项差异仍显著。OpenHands 的对齐指标方向相同，校正后未达到显著水平。在双方结果相反的 30 道任务中，成功方的文件对齐度有 18 题更高、4 题更低、8 题相同。
+在各系统内对六项比较作 Holm 校正后，轨迹长度、首次编辑位置、测试频率和重复编辑率均未检出显著差异。SWE-agent 成功组文件对齐度中位数为 1.00，失败组为 0.50。排除 Django 后，两系统的位置指标均未达到校正显著水平。60 条失败运行中有 9 条通过全部目标测试，仍未通过回归评测。
 
-事后分析显示，逐一排除仓库时，SWE-agent 的两项对齐差异方向保持一致，但排除占 23 题的 Django 后均未达到显著水平。排除补丁中的新增文件后，文件对齐度的校正 p 值升至 0.0650。60 条失败运行中有 9 条通过全部目标测试，仍有回归测试失败。修复位置可用于描述所选提交在这一分层样本中的差异，不能据此推断某种操作能提高成功率。
+为考察差异是否仅来自补丁规模，事后分析从 14 份公开提交中筛出 184 道成败有分歧的非 Django 任务，共 2,537 份补丁。成功侧平均多覆盖 27.28 个百分点的参考修改位置。逐参考文件匹配修改位置数后，122 题的平均差为 16.72 个百分点，单项 95% 置信区间为 11.46～22.32。再要求补丁总增删行数相同时，仅余 24 题，区间跨零。修复位置与评测结果的关联在多种条件下可见，但无法完全排除规模和样本选择的影响，也无法据此预测运行中的成败。
 
 关键词　代码智能体；执行轨迹；仓库级软件维护；行为分析；SWE-bench
 
@@ -14,11 +14,11 @@
 
 A Trajectory-Based Analysis of Successful and Failed Repository-Level Coding Agent Runs
 
-A final evaluation identifies whether a coding agent resolved an issue, but it reveals little about how the agent worked. This study examines 120 public trajectories from SWE-agent and OpenHands on 60 common SWE-bench Verified tasks. Tasks were sampled across four strata defined by the joint outcomes of both agents. We mapped two distinct log formats to 8,318 actions and measured trajectory length, relative position of the first edit request, frequency of test-related calls, repeated editing, file-set overlap, and overlap between patch hunks.
+We examine which aspects of coding agent runs distinguish successful repairs from failures on the same issue. We stratified 60 SWE-bench Verified tasks by the joint outcomes of SWE-agent and OpenHands and aligned 8,318 actions with their feedback across 120 traces.
 
-Within each agent, we used two-sided Mann–Whitney U and Fisher exact tests and applied Holm correction to six comparisons. None of the four process metrics reached statistical significance after correction. For SWE-agent, the median file-set Jaccard index was 1.00 for successful runs and 0.50 for failed runs. Hunk overlap occurred in 90.0% and 56.7% of runs, respectively. The adjusted p-values were 0.0106 and 0.0370. Both differences remained significant after excluding three cost-limited runs. OpenHands showed the same direction for both alignment metrics, but neither difference was significant after correction.
+After Holm correction within each system, we found no significant differences in run length, first edit position, test frequency or repeated editing. Median file overlap for SWE-agent was 1.00 on successful runs and 0.50 on failures. Neither system showed significant location differences after removing Django. Nine of 60 failed runs passed all target tests but failed regression checks.
 
-On 18 of the 30 tasks with discordant outcomes, the successful run had higher file overlap. Excluding version and help queries did not change the inference for test frequency. In exploratory analyses, both SWE-agent effects remained positive when each repository was omitted in turn. Neither reached significance after removing the 23 Django tasks. Excluding newly added files raised the adjusted p-value for file overlap to 0.0650. Among the 60 failed runs, nine passed all target tests but failed at least one regression test. Alignment describes the final patches in this stratified sample. It does not establish a causal effect on task resolution.
+An exploratory analysis of 14 submissions yielded 2,537 patches on 184 non-Django tasks with mixed outcomes. Successful patches covered an additional 27.28 percentage points of the positions changed by the reference patch on average. Matching the number of edits by distinct position in each reference file left 122 tasks and a gap of 16.72 points (95% confidence interval 11.46 to 22.32). Further matching total lines added and deleted left only 24 tasks and an interval spanning zero. These retrospective associations depend on sample selection and cannot establish the effect of guiding agents toward reference locations.
 
 Keywords　coding agents, execution trajectories, repository-level maintenance, behavioral analysis, SWE-bench
 
@@ -51,6 +51,8 @@ RQ1 关注动作能否追溯到原始记录，包括未分类动作和工具反�
 
 本文实现两套轨迹适配逻辑，在同一组任务上建立动作表、轨迹特征表和补丁对齐表。对每条轨迹保留其公开来源、结果标签和原始文件校验值。统计分析同时给出组内比较与同题配对比较，并跟踪已知费用截断对结论的影响。案例部分沿原始步号回看工具反馈，对照官方目标测试与回归测试，解释相同指标值为何可能对应不同的评测结果。
 
+本文进一步考察一个可能改变解释的问题。即使随机选择修改位置，改动越多也越容易触及参考区域。为区分改动数量与具体落点，本文在同题内分别限制整份补丁的增删行数和各参考文件的修改位置数。另从轨迹核对测试写入与恢复，从评测日志核对回归失败。三者依次检验位置指标的解释、过程记录的含义和结果标签的适用范围。
+
 第二章讨论相关研究和评测基础。第三章说明事件表示与特征计算。第四章介绍数据构造和统计方法。第五章按研究问题报告结果。第六章分析抽查记录和典型案例。第七章总结结论与后续工作，附录提供数据与复现说明。
 
 ## 第二章　相关研究与评测基础
@@ -76,6 +78,16 @@ Xia 等的 Agentless 将软件问题处理划分为定位、修复和验证等�
 Majgaonkar 等比较了多种代码 Agent 的成功与失败轨迹，考察轨迹长度及修复定位，观察到失败运行往往更长[6]。Chen 等把求解阶段的日志与测试阶段的错误区分开来，研究执行过程中出现的异常及其处理[7]。这些研究提示，轨迹中间出现错误和最终修复失败是需要分别记录的事件。
 
 本文把这两类观察放在同一批任务上检验。按系统分别比较成功与失败轨迹，可以保留各自的调用边界，避免把工具接口造成的计步差异混入组间比较。再对同题运行核查最终补丁和评测反馈，可以区分两个问题。智能体是否更早发起编辑，取决于执行轨迹。修改是否落在参考修复位置，则需要在补丁形成后判断。
+
+### 2.4　与已有实证研究的区别
+
+围绕轨迹、故障定位、修改范围和评测可信度，本文记录了 17 条网页检索式与 3 条 arXiv 全文检索式，按标识符去重后整理出 15 篇相关论文。以下重点比较直接影响指标选择的研究。检索未保存搜索引擎返回的全部候选，也没有独立双人筛选，因此不据此判断成果优先权。
+
+Majgaonkar 等[6]已比较三种 Agent 的成败轨迹，并考察文件、函数和代码块。其代码块比较包含五行容差及全部代码块匹配要求。Meng 等[18]也在多个系统间比较文件和符号定位。本文主分析只要求至少一个代码块相交，容易把局部命中和广泛覆盖归为一类。因此扩展分析按基准版本中的实际修改位置计分，并在同一道题内限制两侧可用于命中的位置数量。不同准则下的命中率不能直接横向排名。
+
+Chen 等[19]研究新增测试文件并通过提示改变测试编写行为。Ceka 等[20]追踪问题复现与回归测试选择。本文将已有文件的写入和恢复纳入成败双方核查。若只看提交，曾修改又恢复断言的运行会与从未修改断言的运行混在一起。若只数测试调用，又无法判断测试检查了哪一种输入。
+
+Shi 等[21]比较定位方法和已知位置提示。Goel 等[22]通过回退改动并重跑测试研究多余修改。本文能从存档回答的是相同改动数量下的落点差异。判断某处改动是否必要，需要额外的干预证据。参考补丁之外的修改也可能是合法替代实现。
 
 ## 第三章　执行轨迹统一表示与特征计算
 
@@ -187,6 +199,20 @@ aux 记录状态管理等辅助行为，other 保留无法归类的动作。两�
 为区分上下文相交和实际改动相交，沿修复前的文件逐行读取补丁。删除与替换记原行号，纯插入记原文件的行间位置。只有在同一文件改动同一原行，或在同一间隙插入，才判为重叠。另一项检查只从 Agent 修改集合 A 中剔除新增文件，再与原参考集合 G 计算 Jaccard 系数。两项定义分别调整，每次只改一项。
 
 以上分析在查看样本后提出。每种方案仍按系统分别校正六项检验，不跨探索方案校正。另将两套系统的十二项主检验合并实施一次 Holm 校正，考察检验族定义的影响。第五章保留原主分析作为比较基准。
+
+### 4.6　扩展样本与比较单位
+
+主样本移除 Django 后，样本量和仓库构成同时改变。为分开考察这两个问题，先在 269 道非 Django 任务中排除 12 道结果冲突题和 1 道缺日志题。余下 256 题含主样本的 37 题。原两个系统只有 38 题成败相反。加入另外 12 份公开提交，共得到 3,528 条有效记录。新增记录以批量预测和结果清单为准，缺失或坐标不可用的记录不计零分。对最新四份提交各抽查 12 条，单题报告与批量记录的结果和位置集合一致。
+
+每题至少保留 8 份有效提交且同时存在成功和失败时，得到 184 题、2,537 份补丁。14 份提交包括同一框架的不同配置。各样本存在交集，补丁只能用于事后分析。测试行为另以 120 条轨迹为主，补充 31 对按分歧筛选的运行。各部分分母分别报告。
+
+### 4.7　参考位置覆盖率与规模控制
+
+将提交和参考补丁的实际修改位置分别记为 A 和 G。位置由基准文件路径及原始行号或插入间隙标识。删除和替换按原行计，纯插入在同一间隙连续增加多行只计一个位置。覆盖率为 |A ∩ G| / |G|。例如参考改第 10、20 行，甲改第 10、30 行，乙改第 30、40 行。两者同样改两个位置，覆盖率分别为 50% 和 0%。这一度量不涉及测试运行时执行了哪些语句。
+
+在题内枚举一成一败的组合，分别比较总增删行数相同、各参考文件修改位置数相同及二者同时满足的情形。逐文件匹配要求至少修改一个参考文件，计入未命中的位置。先对每题合格组合的覆盖率差取平均，再对有对照的任务等权平均。以题为单位重抽 10,000 次计算单项百分位区间。双侧符号检验排除平局，按九种条件和五项指标合计 45 项作 Holm 校正。
+
+另用任务与提交固定效应模型估计官方成功标签对应的覆盖率差。控制整份补丁增删行数、文件数、代码块数、新增文件数、参考文件内位置数和增删行数，均取 log(1+x)。标准误按任务聚类，每个模型的位置与测试指标分别按四项校正。逐一移除仓库或提交后重新筛题并估计。控制项本身也由修复策略决定，系数只用于描述条件关联。
 
 ## 第五章　实验结果与分析
 
@@ -308,11 +334,40 @@ OpenHands 的 1,478 次测试类动作中，151 次符合纯查询规则，分�
 
 **检验族。** 表 5-5 中，排除新增文件并未改变重叠率，但文件检验在 Holm 排序中的位置变化使重叠率的校正 p 随之变化。若将两套系统合并校正，只有 SWE-agent 的文件对齐度仍达到显著水平。因而原主分析中两项差异的显著性均有适用条件。
 
+### 5.6　从两份提交到多份提交
+
+在主样本外的 219 道非 Django 任务中，两个系统分别按成败分组时，成功组的文件和代码块对齐均较高。但在全部 256 题中只取两个系统结果相反的 38 题，原四项位置比较在校正后均未显著。跨题比较可能反映任务难度，限定同题又减少了可用对照。
+
+增加提交后，原来双方结果一致的 146 题获得了成败对照。表 5-6 使用新增的连续覆盖率指标。样本和指标均发生变化，这组结果不能替代原来的四项检验。
+
+表 5-6　同题内成功侧减失败侧的参考位置覆盖率差（百分点）
+
+| 匹配条件 | 题数 | 均值差 | 单项 95% 区间 |
+|---|---:|---:|---:|
+| 不限规模 | 184 | +27.28 | 22.86～31.88 |
+| 总增删行数相同 | 63 | +26.33 | 16.34～36.53 |
+| 逐文件位置数相同 | 122 | +16.72 | 11.46～22.32 |
+| 同时满足两项 | 24 | +7.81 | −6.46～22.29 |
+
+前三行校正 p 均小于 0.0001。逐文件匹配的 122 题中，成功侧覆盖率更高、较低和持平的分别有 62、13 和 47 题。若再要求双方都至少命中一处，65 题的差值为 4.11 个百分点，校正 p 为 0.4225。表中最后一行有 17 题持平，仅 6 题更高、1 题更低，校正 p 为 1.0000。区间衡量平均差，符号检验衡量方向。可比任务随条件改变，不能将行间差值解释为规模因素的贡献。
+
+例如 xarray 4695 中，两份提交在参考文件都改了两个位置。成功补丁总增删 4 行，命中唯一参考位置。失败补丁总增删 241 行，却没有命中。这对补丁能进入逐文件匹配，无法进入总行数匹配。两个约束针对不同问题。
+
+### 5.7　结果对仓库和提交构成的依赖
+
+在 184 题中，控制任务与提交后，成功标签对应的覆盖率差为 23.27 个百分点。加入六项规模变量后为 20.63 个百分点，单项 95% 区间为 16.17～25.09。逐一剔除 11 个仓库后，调整差值落在 18.94～21.62 个百分点。逐一剔除 14 份提交后，范围为 17.20～21.30。各轮位置组内校正 p 均小于 0.0001。各轮共用大量记录，不能视作独立重复。任务聚类也无法消除仓库和模型家族内部的全部相关性。
+
+### 5.8　运行中写入测试与最终保留测试
+
+排除仅恢复的操作后，主样本成功侧有 14/60 条轨迹写入测试目录，失败侧为 9/60。最终还保留非空行变化的分别为 10 条和 6 条。30 道成败相反的题中，仅成功侧写入的有 4 题，仅失败侧写入的有 2 题，双侧精确 McNemar 检验 p 为 0.6875。补入 31 对后，两种方向分别为 10 和 5 题，七项校正后 p 为 0.9053。
+
+多提交样本只能检查最终补丁。测试目录变化在仅含任务和提交固定效应时校正 p 为 0.1257，加入六项规模控制后差值为 2.99 个百分点，校正 p 为 0.0232。25 轮剔除中有 18 轮达到显著水平。写入测试本身会改变补丁大小，这种模型敏感性限制了行为建议。
+
 ## 第六章　轨迹复核、案例分析与讨论
 
 ### 6.1　逐步复核与测量偏差
 
-随机抽查覆盖 6 条成功轨迹和 4 条失败轨迹，共 648 步。SWE-agent 占 331 步，OpenHands 占 317 步。逐项核对原始索引、命令与反馈后，未发现漏步、重复计步或反馈错配。首轮按既定规则复核的动作标签全部与程序一致。
+本节报告 AI 辅助核查，独立人工复核尚未完成。随机抽查覆盖 6 条成功轨迹和 4 条失败轨迹，共 648 步。SWE-agent 占 331 步，OpenHands 占 317 步。逐项核对原始索引、命令与反馈后，未发现漏步、重复计步或反馈错配。首轮按既定规则复核的动作标签全部与程序一致。
 
 第二轮由 AI 模拟第三方审阅者，在查看程序标签前按操作意图记录初判，并对疑点回查原文。动作类别一致 612 步（94.44%）。36 处分歧涉及列目录或定位路径（19 步）、查询版本或帮助（16 步）和恢复暂存修改（1 步）。两轮均未取得真人独立标注。
 
@@ -409,7 +464,19 @@ P10-O（成功）第 27 步修改 numbers.py，第 47 步测试工具报告 0 pa
 
 两条轨迹长度分别为 47 和 48 步，文件对齐度均为 1，均有代码块重叠，回归均通过 105/105。单个示例的预期输出、测试工具退出和官方评测是三种不同证据。
 
-### 6.3　结果解释与效度威胁
+### 6.3　为何目标测试通过后仍会失败
+
+在 60 条失败轨迹中，9 条通过全部目标测试却有回归失败，涉及 8 题。其中 Django 11141 两侧均失败，其余 7 题有成功对照。7 题的两侧均触及参考文件并与参考代码块相交。核查 15 项失败测试后，4 道 Django 题有与补丁逻辑相符的断言或异常。其余 3 题涉及网络错误或测试跳过，无法仅凭失败标签归因于代码。
+
+以 P02 为例，参考修复把空值判断扩展至字段允许的空值集合。OpenHands 还访问了未缓存的关系，并将外键值与主键比较。两项测试要求保存后关系仍未缓存，实际却已缓存。另三项测试以名称作为关联字段，名称可以合法地不同于主键。三条异常栈均指向删除缓存时出现的键错误。额外读取与前两项现象吻合，后三项首次失效的位置仍需插桩确认。
+
+对全部 60 条失败运行核查后，5 条存在明确的测试收集中断、资源限制或网络干扰信号。整题剔除涉及的 4 题后，余下 56 题中 SWE-agent 的文件和代码块校正 p 分别为 0.0045 和 0.0334，OpenHands 分别为 0.1662 和 0.2076。保留官方原标签可避免把可能的环境影响直接改判为成功。
+
+### 6.4　测试变化如何解释
+
+主样本有 53 条运行具备具体失败证据。从中选取覆盖全部参考文件且代码块有交集的 26 条失败记录，其中 7 条涉及测试编辑。该筛选有意保留定位接近的失败案例，不能直接与未经筛选的成功组比较。第五章因此对两侧采用同样的写入判据。Sphinx 10435 的成功运行调整了预期值，与官方证据一致。Django 11141 的局部断言修改后来被恢复。仅有目录变化无法说明断言是否合理，也不能据此推断修改动机。
+
+### 6.5　结果解释与效度威胁
 
 P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功能的回归。P01 与 P08 则显示，不同文件也可能容纳满足评测条件的实现。对工具设计而言，运行记录若能明确区分测试收集、实际执行数量和验证范围，研究者就更容易判断一条“验证成功”记录究竟支持什么结论。
 
@@ -435,13 +502,13 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 
 对于 RQ4，两种系统的对齐差异方向一致。同题比较中，成功方的文件对齐度较高的任务也更多。但移除 Django 后，两套系统的两项差异均未达到显著水平。若合并校正十二项检验，仅 SWE-agent 的文件对齐度差异显著。本文未检验系统与成败状态的交互效应，不能据此对框架优劣作出排序。
 
-### 7.2　后续研究
+### 7.2　贡献及适用范围
 
-第一，在已识别纯查询的基础上，进一步区分复现脚本、局部测试和回归套件，区分测试请求与真正执行到测试用例的运行。采用双人独立标注记录分歧，在未参与规则修订的新任务上报告分类一致性，再与本文的宽口径结果比较。
+本文将位置关联的检验从是否触及文件推进到同题、逐参考文件修改数量相等时的落点比较。122 题的正向差异表明，修改位置更多这一解释不足以涵盖全部观察。联合约束下只有 7 题提供方向信息，仍须保留规模与选择偏差的可能。本文同时将测试写入、恢复和提交保留分开统计，并用目标测试、回归测试和环境信号核对失败记录。三项工作分别限定了补丁、动作与评测标签能支持的解释。
 
-第二，在区分新增文件和既有文件的基础上，逐一核对新增文件承担的功能，按源码、测试和调试脚本分别报告文件集合。对于改动位置不同却测试通过的补丁，可进一步考察不同文件是否处于同一调用路径。
+### 7.3　待完成的验证
 
-第三，扩大提交与仓库范围。收集工具、预算与模型版本更清晰的运行，保留仓库层次和同题配对关系。若要研究提前预警，应重新定义观测时点，只使用该时点以前的事件，并按任务或仓库划分评估集，避免把最终补丁与官方答案带入预测过程。
+当前优先核对 10 条抽样轨迹的 648 步及 20 个案例。人工判断应在查看程序标签前记录，区分错误标记、动作类别、漏步和反馈错配。曾用于修订规则的样本只能用于复查。若发现问题，应保留修订前后的统计和证据。现阶段缺少独立人工一致性结果，也没有通过重跑历史补丁验证因果机制。
 
 ## 参考文献
 
@@ -478,6 +545,16 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 [16] HOLM S. A simple sequentially rejective multiple test procedure[J]. Scandinavian Journal of Statistics, 1979, 6(2), 65–70. https://www.jstor.org/stable/4615733
 
 [17] OPENAI. Why we no longer evaluate SWE-bench Verified[EB/OL]. 2026-02-23. https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+
+[18] MENG X, MA Z, GAO P, et al. An Empirical Study on LLM-based Agents for Automated Bug Fixing[EB/OL]. 2024. https://arxiv.org/abs/2411.10213
+
+[19] CHEN Z, SUN Z, SHI Y, et al. Rethinking the Value of Agent-Generated Tests for LLM-Based Software Engineering Agents[EB/OL]. 2026. https://arxiv.org/abs/2602.07900
+
+[20] CEKA I, MITCHELL H, PUJAR S, et al. Understanding Automated Program Repair Agents Through the Lens of Traceability: An Empirical Study[EB/OL]. 2025. https://arxiv.org/abs/2506.08311
+
+[21] SHI X, YANG Z, CHEN AR. From Finding to Fixing: How Useful is Fault Localization for Agentic Program Repair?[EB/OL]. 2026. https://arxiv.org/abs/2610.25826
+
+[22] GOEL A, STEENHOEK B, HU Y. How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches[EB/OL]. 2026. https://arxiv.org/abs/2611.34875
 
 ## 附录 A　数据卡与复现路径
 
@@ -516,6 +593,8 @@ P02 和 P05 显示，局部验证和官方目标测试都可能遗漏已有功�
 运行 python review/check.py 可从公开表重建逐仓库分析与十二项合并校正。若要从原始补丁重建实际改动位置和排除新增文件的分析，需准备本地缓存并使用下述完整流程。
 
 从本地完整缓存复现时运行 python src/reproduce.py。首次采集需加 --download 参数。程序按 experiment.toml 读取提交与抽样设置，在独立目录重建结果并比对校验值。输入清单覆盖任务索引、汇总结果、原始轨迹、单题报告、最终补丁和参考数据共 423 份文件。早期并发采集出现超时与限流，无法定位的请求保留为未知，详见 docs/cleaning.md。
+
+扩展分析的样本与证据分别见 review/non_django.md、panel.md、symmetric.md、reliability.md 和 mechanisms.md（均位于 review 目录）。在多提交缓存齐备时，运行 python review/robust.py 生成规模、匹配和剔除表，再运行 python review/verify_robust.py 复算系数和匹配差。表 5-6 对应 robust_match.csv，逐题记录见 robust_tasks.csv。检索式和引文记录见 docs/search.tsv 与 docs/related.bib。
 
 ### A.3　审计证据的读取示例
 
