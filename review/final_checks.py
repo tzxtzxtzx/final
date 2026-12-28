@@ -125,25 +125,4 @@ def compare(rows):
 
 
 if __name__ == '__main__':
-    import argparse
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--verify', action='store_true', help='compare regenerated rows without overwriting results')
-    if parser.parse_args().verify:
-        import io
-        import csv
-
-        def verify_rows(path, rows):
-            buffer = io.StringIO()
-            writer = csv.DictWriter(buffer, fieldnames=list(rows[0]))
-            writer.writeheader()
-            writer.writerows(rows)
-            buffer.seek(0)
-            actual = list(csv.DictReader(buffer))
-            expected = read(path)
-            check(len(actual) == len(expected), f'{path}: row count mismatch')
-            for line, (a, b) in enumerate(zip(actual, expected), 2):
-                check(a == b, f'{path}: mismatch at row {line}')
-            print(f'{path.name}: {len(rows)} rows verified')
-
-        save = verify_rows
     compare(collect())
