@@ -2,6 +2,8 @@
 
 [项目进度与论文取舍](docs/status.md) · [课题三毕业设计要求清单](docs/requirements.md)
 
+**开题阶段**　[开题报告 Word](thesis/proposal.docx) · [在线阅读](thesis/proposal.md) · [陈述提纲与阶段清单](docs/opening.md)
+
 **有效试错与疑似循环**　[核心结论](cycles/conclusions.md)　[研究报告](cycles/report.md)　[离线案例核查](cycles/lab.html)　[复现与数据索引](cycles/README.md)
 
 新增 200 题的 600 条 OpenHands 轨迹和其中 40 题的 SWE-agent 快照轨迹。43 条出现已核实源码回返的运行中，29 条后来探索了新状态，28 条最终通过。源码回返适合提醒使用者复查先前证据，单凭回返无法判定运行已陷入无效循环。
