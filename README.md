@@ -2,6 +2,8 @@
 
 [项目进度与论文取舍](docs/status.md) · [课题三毕业设计要求清单](docs/requirements.md)
 
+**开题后探索**　[局部通过能否对应到提交版本？测试快照、位置演化与固定题集对照](evidence/README.md)
+
 **开题阶段**　[开题报告 Word](thesis/proposal.docx) · [在线阅读](thesis/proposal.md) · [三分钟讲稿与答辩问答](docs/opening.md) · [离线试讲与位置演示](thesis/defense.html)
 
 **末次编辑后的验证**　[182 条轨迹、部分成功候选和同名用例核查](review/final_checks.md)
