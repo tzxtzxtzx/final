@@ -50,6 +50,8 @@
 
 ## 当前进度和复现入口
 
+[开题后复现与文稿逐表核查](docs/manuscript-check.md)　无需原始缓存即可运行 `python review/verify_manuscript.py`。
+
 [人工复核指南](docs/human-review.md) · [实验环境](ENV.md) · [集中配置](experiment.toml) · [清洗与重试记录](docs/cleaning.md) · [完整复现日志](results/reproduction/run.log)
 
 [错误标记变化](results/reproduction/error_changes.csv)累计涉及 42 条轨迹的 63 步，标记总数从 607 增至 645，再增至 660。六项主指标及统计结论保持不变。[窄口径检验](results/statistics/narrow_tests.csv)剔除 151 次明确查询，OpenHands 测试频率中位数降至成功组 29.3%、失败组 30.8%，Holm 校正后 p = 1.0000。当前尚需本人完成 10 条随机复核与案例确认。原[审查报告](docs/progress-review.md)留作修订前基线。
