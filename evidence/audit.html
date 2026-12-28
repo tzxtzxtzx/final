@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测试证据审计台</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1120px;background:#f3f5f4;color:#163341;font:16px/1.6 system-ui}
+small,b{color:#176760}h1{margin:6px 0;font-size:clamp(23px,4vw,36px)}p{margin:8px 0 18px}
+article{padding:2vw;background:white;border:1px solid #d4e2e1;border-radius:14px;margin:18px 0}
+input,select,button{font:inherit;color:inherit;background:white;border:1px solid #bbcecc;border-radius:7px;padding:7px;max-width:100%}
+nav{display:flex;gap:8px;flex-wrap:wrap}select#task{flex:1;min-width:190px}button{cursor:pointer}button:hover,button.on{background:#193c50;color:white}
+#steps{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}#steps button{border-bottom:4px solid #168779}#steps .fail{border-color:#cc572d}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}td,th{padding:10px 5px;border-bottom:1px solid #dce7e8;white-space:nowrap}
+tr.mark{background:#edf5f7}.bad{color:#a13f1c}section{overflow:auto}footer{font-size:14px;color:#496069}#pairs button{margin:3px}label{display:block;margin-top:20px}
+</style>
+<small>SWE-agent　/　离线审计</small><h1>这次通过，测的是提交版本吗？</h1>
+<p>选择轨迹，对照每次调用的源码和测试目录。只展示有可读通过或失败摘要的调用。</p>
+<nav><select id="group" aria-label="样本"><option value="">全部样本</option><option value="fresh">留出验证</option><option value="prior">补充观察</option><option value="original">原始开发</option><option value="extension">扩展开发</option></select>
+<input id="search" placeholder="搜索题号或仓库" aria-label="搜索"><select id="task" aria-label="轨迹"></select></nav>
+<div style="margin-top:12px"><button onclick="demo('scikit-learn__scikit-learn-13124')">同命令反转 · 13124</button> <button onclick="demo('django__django-14089')">减少误收 · 14089</button> <button onclick="demo('pylint-dev__pylint-4970')">增加漏收 · 4970</button></div><article><b id="stats"></b><div id="pairs"></div><div id="steps"></div>
+<section><table><thead><tr><th>步骤</th><th>摘要</th><th>源码</th><th>测试目录</th><th>其他</th><th>双范围一致</th><th>规则保留</th></tr></thead><tbody></tbody></table></section>
+<p id="note" aria-live="polite"></p><p id="example"></p></article>
+<footer>版本号仅在本题同一列内可比。✓ 表示与提交相同，× 表示不同，— 表示无法判断。其他文件不参与双范围判定。规则列依次为仅查后续源码编辑、同时查后续源码与测试编辑，仅在验证组及本地的稳定通过调用展示。版本一致不能证明修复正确。<label>载入本地摘要 JSON　<input type="file" accept=".json" id="file"></label></footer>
+<script src="audit-data.js"></script><script>
+const el=id=>document.getElementById(id), task=el('task'),body=document.querySelector('tbody')
+let data=archive
+function demo(t){data=archive;el('search').value=el('group').value='';list(t)}
+function list(preferred){
+ const names=Object.keys(data).sort().filter(t=>(!el('group').value||data[t].sample===el('group').value)&&t.toLowerCase().includes(el('search').value.trim().toLowerCase()))
+ task.replaceChildren(...names.map(t=>new Option(t,t)))
+ if(names.includes(preferred))task.value=preferred
+ draw()
+}
+function button(parent,title,fn,cls=''){
+ const b=document.createElement('button');b.textContent=title;b.onclick=fn;b.className=cls;el(parent).append(b)
+}
+function sampleNote(t){if(data!==archive)return '';return ({'django__django-14089':'第 20 步修改测试。第 17、18 步通过时，源码已经一致，测试目录尚未一致。','pylint-dev__pylint-4970':'第 58 步执行恢复命令，前后差异记录相同。双编辑规则漏收第 52、53 步。','scikit-learn__scikit-learn-13124':'第 54 步恢复测试。对照第 46、56 步，检查发生变化的是哪一列。'})[t]||''}
+function draw(active=[]){
+ for(let id of ['pairs','steps','note','stats'])el(id).replaceChildren()
+ body.replaceChildren()
+ el('example').textContent=sampleNote(task.value)
+ if(!task.value){el('stats').textContent='没有匹配调用';return}
+ const {rows,pairs,sample}=data[task.value]
+ const good=rows.filter(r=>r[1]==='pass'&&r[2]==='1')
+ el('stats').textContent=sample+'　·　'+rows.length+' 次调用　·　可比通过 '+good.length+' 次　·　其中双范围一致 '+good.filter(r=>r[6]+r[7]==='11').length+' 次'
+ let flips=pairs.slice(),prev=new Map()
+ for(let r of rows)if(r[11]&&r[2]==='1'){let old=prev.get(r[11]);if(old&&old[1]!==r[1])flips.push([old[0],r[0]]);prev.set(r[11],r)}
+ if(!active.length)active=flips.at(-1)||[(rows.find(r=>r[9]!==r[10])||rows.at(-1))[0]]
+ for(let pair of flips)button('pairs','同命令反转 '+pair.join(' → '),()=>draw(pair),active===pair?'on':'')
+ const mark=x=>x==='1'?'✓':x==='0'?'×':'—'
+ for(let r of rows){
+ let [k,res,stable]=r, on=active.includes(k)
+ button('steps',k+' '+(res==='pass'?'通过':'失败'),()=>draw([k]),res+(on?' on':''))
+ let tr=body.insertRow();if(on)tr.className='mark'
+ let vals=[k,res==='pass'?'通过':'失败',...[3,4,5].map(i=>r[i]?('v'+r[i]+' '+mark(r[i+3])):'—'),stable==='1'?(r[6]+r[7]==='11'?'是':'否'):'—',res==='pass'&&stable==='1'&&r[9]?mark(r[9])+' / '+mark(r[10]):'—']
+ for(let val of vals){const c=tr.insertCell();c.textContent=val;if(/×|失败|否/.test(val))c.className='bad'}
+ }
+ let [a,b]=active.map(k=>rows.find(r=>r[0]===k))
+ let changes=['源码','测试目录','其他文件'].filter((_,i)=>b&&a[i+3]!==b[i+3])
+ el('note').textContent=b?'第 '+active.join('、')+' 步命令相同，结果反转。'+(changes.length?changes.join('、')+'的归档差异发生变化。':'三个范围记录均相同。')+'环境与随机状态未知。':'第 '+a[0]+' 步'+(a[2]!=='1'?'缺少稳定快照。':a[6]+a[7]==='11'?'与提交的两个范围一致。':'与提交存在版本差异。')
+}
+task.onchange=()=>draw();el('search').oninput=el('group').onchange=()=>list()
+el('file').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text())
+if(!Object.values(x).length||!Object.values(x).every(v=>v.sample==='local'&&Array.isArray(v.pairs)&&!v.pairs.length&&v.rows.length&&v.rows.every(r=>Array.isArray(r)&&r.length===12&&r.every(s=>typeof s==='string'))))throw Error()
+data=x;el('search').value=el('group').value='';list()}catch{alert('需要 build_view.py 导出的非空本地摘要。刷新页面恢复内置数据。')}}
+list('scikit-learn__scikit-learn-13124')
+</script></html>

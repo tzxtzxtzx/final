@@ -1,0 +1,13 @@
+sample,excluded,n,gain
+fresh,astropy__astropy,42,-0.011243386243386244
+fresh,django__django,18,-0.044444444444444446
+fresh,matplotlib__matplotlib,45,-0.0060493827160493846
+fresh,pydata__xarray,43,-0.00633074935400517
+fresh,pylint-dev__pylint,43,0.016925064599483203
+fresh,scikit-learn__scikit-learn,43,-0.00633074935400517
+fresh,sphinx-doc__sphinx,42,-0.006481481481481484
+prior,django__django,12,0.0
+prior,pydata__xarray,28,0.0746031746031746
+prior,pytest-dev__pytest,31,0.06738351254480286
+prior,scikit-learn__scikit-learn,31,0.06738351254480286
+prior,sphinx-doc__sphinx,26,0.08034188034188033
