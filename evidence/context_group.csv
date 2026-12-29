@@ -1,0 +1,9 @@
+unit,probe,old,length_only,combined
+256,old,1,1,1
+256,irrelevant,0,1,0
+256,extra_suffix,0,1,1
+256,empty,0,0,0
+262,old,1,1,1
+262,irrelevant,0,1,0
+262,extra_suffix,0,1,1
+262,empty,0,0,0

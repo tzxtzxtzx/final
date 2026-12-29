@@ -1,0 +1,15 @@
+unit,task,attribute,basis,decision,old,new
+4,django__django-10914,reference output,reference_patch,repair,"{""fault"": [false, true], ""valid"": [true, false]}","{""fault"": [false, false], ""valid"": [true, true]}"
+256,django__django-13933,message,missing_default_text_contract,insufficient,{},{}
+262,django__django-13933,message,missing_default_text_contract,insufficient,{},{}
+284,django__django-14315,reference output,reference_patch,repair,"{""fault"": [false, true], ""valid"": [true, false]}","{""fault"": [false, false], ""valid"": [true, true]}"
+286,django__django-14315,reference output,reference_patch,repair,"{""fault"": [false, true], ""valid"": [true, false]}","{""fault"": [false, false], ""valid"": [true, true]}"
+288,django__django-14315,reference output,reference_patch,repair,"{""fault"": [false, true], ""valid"": [true, false]}","{""fault"": [false, false], ""valid"": [true, true]}"
+290,django__django-14315,reference output,reference_patch,repair,"{""fault"": [false, true], ""valid"": [true, false]}","{""fault"": [false, false], ""valid"": [true, true]}"
+350,django__django-15851,reference output,reference_patch,repair,"{""fault"": [false, true], ""valid"": [true, false]}","{""fault"": [false, false], ""valid"": [true, true]}"
+351,django__django-15851,reference output,reference_patch,repair,"{""fault"": [false, true], ""valid"": [true, false]}","{""fault"": [false, false], ""valid"": [true, true]}"
+352,django__django-15851,reference output,reference_patch,new_error,"{""fault"": [false, false], ""valid"": [true, true]}","{""fault"": [false, true], ""valid"": [true, false]}"
+353,django__django-15851,reference output,reference_patch,repair,"{""fault"": [false, true], ""valid"": [true, false]}","{""fault"": [false, false], ""valid"": [true, true]}"
+354,django__django-15851,reference output,reference_patch,repair,"{""fault"": [false, true], ""valid"": [true, false]}","{""fault"": [false, false], ""valid"": [true, true]}"
+355,django__django-15851,reference output,reference_patch,repair,"{""fault"": [false, true], ""valid"": [true, false]}","{""fault"": [false, false], ""valid"": [true, true]}"
+467,django__django-17084,cumul_total,two_input_arithmetic,persistent,"{""fault"": [false, true], ""valid"": [true, false]}","{""fault"": [false, true], ""valid"": [true, false]}"
