@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代码 Agent · 测试证据审计</title>
+<style>
+*{box-sizing:border-box}body{margin:3vw auto;padding:0 4vw;max-width:1140px;background:#f3f6f4;color:#173449;font:16px/1.65 system-ui}
+header{background:#13394a;color:white;padding:clamp(18px,3vw,38px);border-radius:18px}h1{font-size:clamp(24px,4vw,40px);line-height:1.3;margin:8px 0}small{color:#8ed8bf;letter-spacing:1px}header p{margin:6px 0}
+a{color:#086458}article,section{background:white;border:1px solid #d9e2df;border-radius:12px;padding:18px}section{margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}article b{color:#117065}article p{margin:6px 0 14px}
+button,input,select{cursor:pointer;font:inherit;color:inherit;padding:7px 10px;background:white;border:1px solid #a6bbb7;border-radius:7px;max-width:100%}button:hover,a:hover{color:#b45423}input{width:230px}
+#rows{max-height:420px;overflow:auto}#rows div{border-top:1px solid #e0e6e3;display:flex;gap:10px;flex-wrap:wrap;padding:11px 0;align-items:center}#rows b{flex:1;min-width:240px;font-size:15px;overflow-wrap:anywhere}#rows a{background:#e4f3ec;padding:3px 9px;border-radius:6px;text-decoration:none}h2{margin:0 0 10px;font-size:20px}#count{margin:10px 0;color:#536e73}footer{font-size:14px;padding-bottom:32px}
+@media(max-width:710px){.grid{grid-template-columns:1fr}input{margin-bottom:6px}}
+</style>
+<header><small>软件工程 · 仓库级代码 Agent</small><h1>一次测试通过，能说明什么？</h1><p>先核对测试时的文件版本，再检查测试要求和官方评测是否一致。</p></header>
+<div class="grid">
+<article><b>01　版本归属</b><p>13124 的第 46 步与第 56 步，源码相同，测试发生了变化。</p><button onclick="pick('13124')">核对两次运行</button></article>
+<article><b>02　参考误拒</b><p>15851 两次都从通过变为失败，测试预期的变化方向却相反。</p><button onclick="pick('15851')">对照两个配置</button></article>
+<article><b>03　检查丢失</b><p>15695 的变异结果不变，原先能拦截的提交却通过了测试。</p><button onclick="pick('15695')">追溯断言变化</button></article></div>
+<section><h2>同题证据索引</h2>
+<input type="search" placeholder="题号或仓库" aria-label="题号或仓库"><select aria-label="证据范围"><option value="1">所有任务</option><option value="2">至少两类证据</option><option value="3">至少三类证据</option></select> <button onclick="pick('')">清空</button>
+<p id="count" aria-live="polite"></p><div id="rows"></div></section>
+<footer>数字分别表示调用数、轨迹对数、交叉对数、去重补丁数。缺项不显示。同题可能来自不同配置或版本，不能相加或视作同一运行。<br><a href="finite.html">独立演示 · 同分换例</a>　<a href="../thesis/defense.html">开题试讲与抽问</a></footer>
+<script src="index-data.js"></script><script>
+const input=document.querySelector('input'),level=document.querySelector('select'),rows=document.querySelector('#rows')
+const labels={audit:'版本调用',traces:'轨迹对',runs:'交叉对',field:'补丁'}
+function draw(){
+ rows.replaceChildren()
+ for(let [t,d] of Object.entries(taskIndex)){
+ if(!t.includes(input.value.trim().toLowerCase())||Object.keys(d).length<Number(level.value))continue
+ let row=document.createElement('div'),b=document.createElement('b');b.textContent=t;row.append(b)
+ for(let [k,n] of Object.entries(d)){
+ let a=document.createElement('a');a.href=(['runs','traces'].includes(k)?'review15':k)+'.html?task='+encodeURIComponent(t)+'&view='+k
+ a.textContent=labels[k]+' '+n;row.append(a)}
+ rows.append(row)}
+ rows.scrollTop=0;document.querySelector('#count').textContent=rows.children.length+' / '+Object.keys(taskIndex).length+' 道题 · 选择标签打开对应记录'
+}
+function pick(t){input.value=t;level.value='1';draw()}
+input.oninput=level.onchange=draw;pick(new URLSearchParams(location.search).get('task')||'')
+</script><script src="navigation.js"></script></html>

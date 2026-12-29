@@ -34,6 +34,7 @@ function button(parent,title,fn,cls=''){
 }
 function sampleNote(t){if(data!==archive)return '';return ({'django__django-14089':'第 20 步修改测试。第 17、18 步通过时，源码已经一致，测试目录尚未一致。','pylint-dev__pylint-4970':'第 58 步执行恢复命令，前后差异记录相同。双编辑规则漏收第 52、53 步。','scikit-learn__scikit-learn-13124':'第 54 步恢复测试。对照第 46、56 步，检查发生变化的是哪一列。'})[t]||''}
 function draw(active=[]){
+ window.auditContext?.(task.value)
  for(let id of ['pairs','steps','note','stats'])el(id).replaceChildren()
  body.replaceChildren()
  el('example').textContent=sampleNote(task.value)
@@ -62,4 +63,4 @@ el('file').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].tex
 if(!Object.values(x).length||!Object.values(x).every(v=>v.sample==='local'&&Array.isArray(v.pairs)&&!v.pairs.length&&v.rows.length&&v.rows.every(r=>Array.isArray(r)&&r.length===12&&r.every(s=>typeof s==='string'))))throw Error()
 data=x;el('search').value=el('group').value='';list()}catch{alert('需要 build_view.py 导出的非空本地摘要。刷新页面恢复内置数据。')}}
 list('scikit-learn__scikit-learn-13124')
-</script></html>
+</script><script src="navigation.js"></script></html>

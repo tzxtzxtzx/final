@@ -48,6 +48,7 @@ function filter(){
  if(task)show();else $('detail').textContent='没有匹配记录。可清除筛选后重试。'
 }
 function show(){
+ window.auditContext?.(task)
  let rs=current.filter(r=>r.task===task)
  let r=rs.find(x=>x.patch===chosen)||rs.find(x=>x.patch.startsWith('b6a8c8ca'))||rs[0];chosen=r.patch
  const d=$('detail');d.replaceChildren();add(d,'h2',task)
@@ -79,4 +80,4 @@ $('reset').onclick=()=>{clear();task='django__django-11951';chosen='';filter()}
 $('export').onclick=()=>{let keys=['task','patch','agents','status','target','regression','passed'];let a=document.createElement('a')
 a.href=URL.createObjectURL(new Blob([[keys.join(','),...current.map(r=>keys.map(k=>r[k]).join(','))].join('\r\n')],{type:'text/csv'}));a.download='audit-selection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 compare();$('reset').click()
-</script></html>
+</script><script src="navigation.js"></script></html>

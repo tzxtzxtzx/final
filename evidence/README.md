@@ -1,5 +1,9 @@
 # 一条通过记录能否对应到最终提交？
 
+[打开离线审计首页](index.html) · [开题演示](../thesis/defense.html) · [模拟追问](../docs/mock-defense.md)
+
+保留目录结构，浏览器直接打开 index.html。按题号检索后选择证据类型，左上角可返回同题索引。不同配置的证据只按题号关联。更新源表和各页面数据后，在仓库根目录运行 `python evidence/build_index.py` 重建索引。
+
 [第二次留出验证](replication.md) · [四方评审及修订](review_round.md) · [逻辑对照与穷举实验](finite.md) · [交互演示](finite.html)
 
 [论文第六章补充复核](review15.md) · [离线查看 15 对轨迹与 23 对交叉记录](review15.html)

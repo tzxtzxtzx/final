@@ -12,10 +12,17 @@ tr.focus{color:#00695b;font-weight:bold}output{display:block;margin:1rem 0;color
 @media(max-width:650px){body{font-size:16px}nav{gap:4px}button{font-size:15px;padding:4px 7px}table{font-size:14px}}
 @media print{nav,button{display:none}section[hidden]{display:block}details{break-inside:avoid}}
 </style>
-<nav><button aria-pressed="true">试讲</button><button aria-pressed="false">位置对照</button><button aria-pressed="false">抽问</button><time>00:00</time><button id="start">计时</button><button id="reset">归零</button></nav>
-<section><small>本科毕业设计开题报告　约三分钟</small><h1>基于执行轨迹的仓库级代码 Agent 成功与失败行为分析</h1>
-<p>各位老师好，我的题目是《基于执行轨迹的仓库级代码 Agent 成功与失败行为分析》。</p><p>先看一道 Django 的题。两个系统都修改了参考修复涉及的代码，也都通过了目标测试。再检查原来的 36 项功能，一个系统全部通过，另一个却失败了 5 项。这说明改到了相关位置，仍有可能破坏原有功能。那么，多看一些任务，哪些差异还能稳定地观察到？</p><p>我先从 SWE-bench Verified 选出 60 道共同任务。两个系统各有一条运行记录，共 120 条。我把一次工具调用和它的反馈配成一步，保留原文，方便核查。两个系统内，运行步数、首次编辑位置、测试频率和重复编辑率都没有检出显著差异。SWE-agent 成功组修改的文件更接近参考修复，但去掉 Django 后，证据减弱了。</p><p>已有论文比较过成败轨迹和代码块。我想再追问一步，成功补丁是不是仅仅因为改得多，才更容易碰到参考位置？</p><p>为此，我用 14 份公开提交，在 Django 以外找到了 184 道既有成功也有失败的题。我让成功和失败的补丁在每个参考文件里改动同样数量的位置。举个例子，参考改第十和第二十行，两份补丁也都改两行。一份碰到其中一行，另一份完全错开，覆盖率就是百分之五十和零。</p><p>能这样比较的有 122 题，成功侧平均多覆盖约 17 个百分点。如果连整份补丁增删的行数也要求相同，就只剩 24 题，其中 17 题打平。这时证据不足。所以我能说的是，在部分规模相近的补丁里，成功侧的修改位置更接近参考。究竟怎样改才能提高成功率，还需要另外的实验。</p><p>回到开头的例子，我也核查了测试是否被改过、是否恢复，以及评测有无环境异常。下一步将独立复核 648 步动作和 20 个案例，核对程序分类与原始证据，完成论文和复现材料。谢谢各位老师。</p>
-</section>
+<nav><button aria-pressed="true">试讲</button><button aria-pressed="false">八页演示</button><button aria-pressed="false">位置对照</button><button aria-pressed="false">抽问</button><a href="../evidence/index.html">案例索引</a><time>00:00</time><button id="start">计时</button><button id="reset">归零</button></nav>
+<section><small>本科毕业设计开题报告　约三分钟</small><h1>基于执行轨迹的仓库级代码 Agent 成功与失败行为分析</h1><p>各位老师好，我的题目是《基于执行轨迹的仓库级代码 Agent 成功与失败行为分析》。同一道题，两个系统都运行了测试，为什么最后只有一方通过评测？</p><p>我从 SWE-bench Verified 中按两方成败组合分层抽取了六十道题。把 SWE-agent 和 OpenHands 的动作与反馈逐步配对，得到一百二十条轨迹。这个设计用于组间比较，不能据此估计整体成功率。</p><p>两个系统的四项过程指标经多重校正后，都没有检出显著差异。这还不能断言过程没有影响。于是我进一步看，成功方是否改到了更多参考修复位置。</p><p>在非 Django 扩展样本中，我先在同一道题里比较，再要求双方在各参考文件改动的位置数相等。剩下一百二十二题，成功方的参考位置覆盖率平均高十六点七二个百分点。再限制增删行数，只剩二十四题，差值区间跨零。规模影响仍需保留。</p><p>位置重叠也不能保证测试有效。以 Scikit-learn 一三一二四为例，同名测试先失败，修改测试后通过，恢复后又失败。最终补丁里看不到中途的测试变化，所以我补充核查每次通过对应的版本。</p><p>我用源码和测试目录快照核对版本。留出验证里，四十九题有二百七十八次可比通过。兼查测试编辑，误收从二十八次降到两次，漏收也从五次升到二十七次。按题平均的改善并不确定，适合优先回查分歧。</p><p>进一步固定源码、切换测试。二十三对历史交叉记录中，五对提交由失败转为通过，其中四对的旧测试也拒绝参考实现。余下一对是 Django 一五六九五，恢复零查询断言后，参考仍通过，提交因执行两次查询而失败。共同变异的逐项结果没变，单看它们会漏掉这次损失。</p><p>我的贡献是把同题位置差异、通过时的版本和具体断言串起来，让结论能回查到原始记录。单例不能估计总体退化率。接下来将完成真人独立复核，按分歧复算并核对论文图表。谢谢各位老师。</p></section>
+<section hidden><div aria-live="polite"><article ><small>开题报告　1 / 8　·　建议 15 秒</small><h1>同一道题，为什么局部通过仍会失败？</h1><p style="color:#08665d;font-size:1.25em">先看通过那一刻的源码与测试，再看最终提交。</p></article>
+<article hidden><small>开题报告　2 / 8　·　建议 20 秒</small><h1>先把两种日志对齐</h1><p style="color:#08665d;font-size:1.25em">60 道共同任务 × 2 个系统　｜　8,318 步，27 步未分类</p></article>
+<article hidden><small>开题报告　3 / 8　·　建议 20 秒</small><h1>四项过程指标能区分成败吗？</h1><p style="color:#08665d;font-size:1.25em">轨迹长度、首次编辑位置、测试调用频率、重复编辑率</p></article>
+<article hidden><small>开题报告　4 / 8　·　建议 25 秒</small><h1>同题、同文件、同样多的改动位置</h1><p style="color:#08665d;font-size:1.25em">122 题　｜　成功侧平均多覆盖 16.72 个百分点</p></article>
+<article hidden><small>开题报告　5 / 8　·　建议 25 秒</small><h1>补充问题 RQ5　通过的是哪个版本？</h1><p style="color:#08665d;font-size:1.25em">第 26 步失败 → 第 37 步通过 → 恢复测试后第 56 步失败</p><a href="../evidence/index.html?task=scikit-learn__scikit-learn-13124">查看同题证据 ↗</a></article>
+<article hidden><small>开题报告　6 / 8　·　建议 25 秒</small><h1>兼查测试编辑有什么代价？</h1><p style="color:#08665d;font-size:1.25em">49 题，278 次可比通过　｜　误收 28 → 2，漏收 5 → 27</p></article>
+<article hidden><small>开题报告　7 / 8　·　建议 30 秒</small><h1>拿掉哪条检查会改变判断？</h1><p style="color:#08665d;font-size:1.25em">Django 15695　｜　预期零次查询，提交执行两次</p><a href="../evidence/index.html?task=django__django-15695">查看同题证据 ↗</a></article>
+<article hidden><small>开题报告　8 / 8　·　建议 20 秒</small><h1>能解释到哪一步？</h1><p style="color:#08665d;font-size:1.25em">同题比较 → 版本核对 → 断言复查</p></article>
+</div><p><button id="back">← 上一页</button> <button id="next">下一页 →</button></p></section>
 <section hidden><small>方法演示　以下行号为假设示例</small><h1>同样改两处，能覆盖多少参考位置？</h1>
 <p>参考补丁改第 10、20 行。请任选两行模拟提交。再次点击可取消选择。</p>
 <div id="lines"></div><output aria-live="polite"></output>
@@ -29,8 +36,15 @@ tr.focus{color:#00695b;font-weight:bold}output{display:block;margin:1rem 0;color
 <small>论文表 5-6。区间为按题重抽样的单项区间。这里的覆盖率衡量修改位置重叠。</small></section>
 <section hidden><small>模拟答辩　先口答，再展开核对</small><h1>老师可能会追问什么？</h1>
 <button id="draw">随机抽一题</button> <button id="all">查看全部</button>
+<details><summary>1　四个过程指标都不显著，课题还剩什么？</summary><p>没有检出稳定差异，不能说它们没有作用。我的工作把一次测试通过追溯到具体版本。表 5-7 中 SWE-agent 末次明确通过的 14 条记录都与提交版本一致，但有 5 条仍未通过官方评测。局部覆盖范围仍需核查。</p><p>追问：能代表 OpenHands 吗？不能。其余 17 条没有同口径的调用快照。只对 SWE-agent 作版本判断。</p></details>
+<details><summary>2　成功方只是改得更多吗？</summary><p>逐文件匹配后 122 题仍相差 16.72 个百分点。固定联合匹配的 24 题，追加总行数约束后差值从 13.60 降至 7.81 个百分点，变化区间跨零。证据不足以完全排除规模影响。</p><p>追问：命中后一定更精细吗？双方至少命中一处时剩 65 题，差值 4.11 个百分点，校正 p 为 0.4225。不能这样推断。见<a href="../evidence/paired_budget.csv">配对复算</a>。</p></details>
+<details><summary>3　误收从 28 降到 2，为什么不直接采用双规则？</summary><p>这会把漏收从 5 增至 27。两种规则只在 48 次通过上分歧，26 次原来误收，22 次本来判断正确。按题等权的误判率改善 0.38 个百分点，95% 区间为 −2.88 至 3.41。可先让复核者查看分歧记录。</p><p>追问：为什么系统里有 51 题？60 题中 51 题有可读通过或失败摘要，49 题有 278 次可比通过。20 题曾用于另一项位置分析，独立性限于版本规则。见<a href="../evidence/replication.md">验证报告</a>。</p></details>
+<details><summary>4　同样从通过变成失败，怎么知道是哪一方错了？</summary><p>先看参考实现。15851 的 Kimi 配置把预期改到官方要求的顺序，旧实现因此暴露问题。SWE-agent 恢复旧预期后拒绝参考，反而放过原缺陷。前者是轨迹观察，后者有固定输入的局部运行。</p><p>追问：三个变异全失败算 100% 吗？不计分。参考本身也失败。第三个变异反转只有一个元素的列表，输出在该输入上没有变化。见<a href="../evidence/oracle.md">顺序核查</a>。</p></details>
+<details><summary>5　15695 能证明 Agent 有意放宽测试吗？</summary><p>不能推断动机。测试原本限制反向迁移执行零次查询。恢复该断言后，参考仍通过，提交执行两次查询并失败。四个变异中有一个异常，因此应报告逐项结果。</p><p>追问：两组轨迹冲突是两次独立验证吗？同一题同一方法的两个中间步骤不能重复计数。其他三份补丁只有官方断言证据，未完成新交叉执行。见<a href="../evidence/ast_probe.csv">恢复实验</a>。</p></details>
+<details><summary>6　自编开关模型是不是人为制造退化？</summary><p>它检查有限观察能遗漏什么。210 对中有 160 对失去至少一种检出能力，其中 110 对还增加了其他能力。覆盖所有错误实现时必然达到 100%，因为判定参照就是这个全集。</p><p>追问：能把 61.25% 当真实系统准确率吗？不能。它是固定三个探针对这个模型中 160 对损失的检出比例。见<a href="../evidence/finite.html">交互演示</a>。</p></details>
+<details><summary>7　你的创新点与已有轨迹研究有何区别？</summary><p>我在同一任务内逐文件控制改动机会，核查通过记录是否对应提交版本，并把异常结果追溯到具体断言。这些比较可由同题索引回查。已有研究已经比较过成败轨迹，本文不主张首创变异测试或跨系统预测算法。</p><p>追问：是否做完真人复核？尚未完成。648 步和 20 个案例的 AI 辅助检查不能作为真人一致率，调规则用过的样本只能用于复查。</p></details>
 <details><summary>16.72 是成功率提高了多少吗？</summary><p>它是参考位置覆盖率的平均差，单位是百分点。结果来自已知成败的历史补丁，没有改变策略再测成功率。</p></details><details><summary>为什么不把 2,537 个补丁当独立样本？</summary><p>同题共享题目和参考答案，同一提交也可能参与多对。先在题内平均，再让每题占同样权重。模型另控制提交差异，按题聚类。</p></details><details><summary>38 题不显著，184 题显著，是否挑选了结果？</summary><p>两份提交只有 38 题成败相反。增加提交后另有 146 题能形成对照，还新增了连续覆盖率。保留两组结果，扩展标为事后分析。</p></details><details><summary>同样改两个位置，补丁能差多大？</summary><p>xarray 4695 中，两边在参考文件各改两处。成功侧总增删 4 行，失败侧 241 行。逐文件位置数相同仍需再查整份规模。</p></details><details><summary>怎样理解 24 题不显著？</summary><p>6 题成功侧更高、1 题更低、17 题持平。均差 7.81 个百分点，区间从负 6.46 到正 22.29。无法断言等效，也不能声称完全排除规模影响。</p></details><details><summary>Django 13964 的五项失败能具体解释吗？</summary><p>两项原本要求关系保持未缓存，额外访问后实际已缓存。另三项使用名称关联，却遇到删除缓存的键错误。异常栈支持这一线索，首次失效位置未经插桩确认。</p></details><details><summary>环境异常为什么不直接算成功？</summary><p>不能知道正常环境下会不会通过。保留标签，再移除相关 4 题，56 题上的显著性判断保持不变。</p></details><details><summary>如果多给两分钟，最值得补充什么？</summary><p>用一分钟复述 13964 的两类失败。再用一分钟区分测试调用、写入与保留，说明 14 比 9 是轨迹计数，成败分歧题内真正提供方向的只有 4 比 2。</p></details><details><summary>已有 822 条轨迹，为什么主样本只用 120 条？</summary><p>120 条来自同题、同模型系列的两个指定提交。其余 62 条按成败分歧筛选，640 条用于拓展验证，合并会混入不同抽样机制。</p></details><details><summary>过程指标不显著，研究还有意义吗？</summary><p>报告效应与不确定性。检验未发现稳定差异，仍需说明样本大小、指标粒度和分类误差的影响。</p></details><details><summary>如何证明日志解析可信？</summary><p>总计 8,318 步中 27 步未分类。低未分类率不代表标签正确。下一步独立检查 10 条轨迹，并保留与程序不一致的判断。</p></details><details><summary>与参考补丁不一致就算错吗？</summary><p>官方评测决定成败。位置重叠只描述修复路径，多种实现可能同时正确。</p></details><details><summary>位置关系只存在于 Django 吗？</summary><p>在主样本外 219 道非 Django 题上，两套系统的成功组都更接近参考位置。但固定同一道题后，原两套系统的 38 对分歧任务按原四项检验未显著。另扩展到 14 份提交后，184 题可比，成功侧参考修改位置覆盖率平均高 27.3 个百分点。推广到其他系统仍需验证。</p></details><details><summary>修改测试就更容易成功吗？</summary><p>主样本的 30 对中只有 6 对恰好一边写测试，未检出显著差异。多提交比较也发现，不同系统保留测试的习惯差别很大。可用成功侧案例说明修改断言的不同原因。</p></details><details><summary>特色在哪里？</summary><p>已有研究比较过轨迹和代码块。本研究进一步按参考文件匹配修改位置数量，并逐仓库、逐提交检查关联是否依赖个别样本。见文献对照。</p></details><details><summary>前期工作做完了，开题后还做什么？</summary><p>完成人工复核，根据分歧修正规则，检查跨系统解释，按最终图表核验复现结果并按学院模板定稿。</p></details>
-<p>核查依据见论文第 4.6～4.7、5.6～5.8 和 6.3～6.5 节。</p></section>
+<p>前七题为模拟答辩，展开后可核查追问与证据。</p></section>
 <script>
 const $=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s))
 const tabs=list('nav [aria-pressed]'),panes=list('section')
@@ -50,4 +64,20 @@ let last=-1;const questions=list('details')
 function show(i){questions.forEach((q,j)=>{q.open=false;q.hidden=i>=0&&i!==j});last=i}
 $('#draw').onclick=()=>{let i;do{i=Math.floor(Math.random()*questions.length)}while(i===last);show(i)}
 $('#all').onclick=()=>show(-1)
+const pages=list('article')
+let pos=0
+function slide(n){
+ pos=Math.max(0,Math.min(n,pages.length-1))
+ pages.forEach((p,i)=>p.hidden=i!==pos)
+ $('#back').disabled=pos===0
+ $('#next').disabled=pos===pages.length-1
+}
+$('#back').onclick=()=>slide(pos-1)
+$('#next').onclick=()=>slide(pos+1)
+document.addEventListener('keydown',e=>{
+ if(panes[1].hidden||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowRight')slide(pos+1)
+ if(e.key==='ArrowLeft')slide(pos-1)
+})
+slide(0)
 </script></html>

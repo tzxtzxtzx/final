@@ -16,6 +16,7 @@ let mode='traces'
 const labels={reference_review:'参考不兼容',reference_rejected:'参考误拒',base_missed:'原缺陷漏检',submission_signal_lost:'提交失败信号丢失',execution_review:'执行异常',skip_change:'跳过变化',mutant_lost:'变异漏检',no_mutants:'缺少变异',none:'未触发警示'}
 const desc=r=>r.group?[r.group]:r.flags.split('|').map(k=>labels[k])
 function show(r,button){
+ window.auditContext?.(r.task)
  for(let b of list.children)b.setAttribute('aria-pressed',b===button)
  a.replaceChildren();put(a,'h2',r.task);put(a,'b',desc(r).join(' · '))
  if(r.group){
@@ -51,4 +52,4 @@ function switchTo(m){
 }
 $('#trace').onclick=()=>switchTo('traces');$('#run').onclick=()=>switchTo('runs');$('#find').oninput=filter;$('#group').onchange=filter
 $('#reset').onclick=()=>{$('#find').value='';switchTo('traces')};switchTo(mode)
-</script></html>
+</script><script src="navigation.js"></script></html>
