@@ -1,0 +1,4 @@
+task,patch,match,flag,A,B,observed,G
+django__django-11820,ae31f09f583b9c059dd53e3491df3058a5c343d4fc1ad1a053fe8ccb3dec74af,patch_sha256,insufficient,,,P>P,F
+django__django-15695,b6d9a063249ba2926b934d7571d61eef525b6b4f1a6eff297df941aa85cf9605,patch_sha256,same_vector_loss,F|F|P|E,F|F|P|E,F>P,F
+scikit-learn__scikit-learn-13124,c6aba7d0c479ca2aaed6239c4afe9bf1430e2eda45022251d6a4e4733adf452f,blob_prefix,no_loss_seen,P|P|F,F|F|F,P>F,P

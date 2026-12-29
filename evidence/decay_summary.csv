@@ -1,0 +1,7 @@
+scope,condition,trials,losses,exposed,patches,tasks,configs,supported,tp,fp,fn
+all,any,656,10,562,10,5,6,585,7,14,3
+all,positive,568,10,558,10,5,6,497,7,14,3
+all,outside,559,1,549,1,1,1,488,0,14,1
+role,any,612,5,252,5,4,5,545,0,16,5
+role,positive,464,4,240,4,4,4,425,0,13,4
+role,outside,463,3,239,3,3,3,424,0,13,3
