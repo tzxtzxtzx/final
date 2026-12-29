@@ -55,6 +55,14 @@ class TransferSolver(unittest.TestCase):
         self.assertEqual([r['status'] for r in data],['complete','partial','complete','escape',
                           'complete','partial','complete','empty','changed'])
 
+    def test_exact_oracle_can_block_a_stratified_alternative(self):
+        from transfer_real import accepts_extra
+        labels=[1,1,1,0,0]
+        expected=[[1,4],[2,3]]
+        other=[[0,4],[1,3]]
+        self.assertTrue(accepts_extra(labels,other,expected,False))
+        self.assertFalse(accepts_extra(labels,other,expected,True))
+
     def test_projected(self):
         from transfer_real import pattern_model,split_model
         self.assertEqual(pattern_model(['abc','xyz'])['status'],'complete')

@@ -68,6 +68,10 @@ def split_spec(x,y):
     return labels,[expected[0],expected[4]]
 
 
+def accepts_extra(labels,chosen,expected,independent):
+    return stratified(labels,chosen) and (not independent or chosen==expected)
+
+
 def split_model(labels,expected,independent=False):
     # Two repeats, each with a size-two train subset and the complementary fold.
     # Both repeat runs and the computed baseline see the same deterministic partition.
@@ -84,7 +88,7 @@ def split_model(labels,expected,independent=False):
         model=models[field]
         if model is not None:
             chosen=[[i for i,v in enumerate(row) if z.is_true(model.eval(v))] for row in rows]
-            if chosen==expected or not all(len(r)==2 for r in chosen) or stratified(labels,chosen)!=(field=='escape'):
+            if chosen==expected or not all(len(r)==2 for r in chosen) or accepts_extra(labels,chosen,expected,independent)!=(field=='escape'):
                 raise ValueError('invalid SMT witness')
             witnesses[field]=chosen
     return result,witnesses
