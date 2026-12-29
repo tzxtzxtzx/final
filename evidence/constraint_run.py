@@ -17,7 +17,7 @@ def hunks(patch):
         if not name.startswith('tests/') or not name.endswith('.py'):
             continue
         for j,h in enumerate(re.split('^@@ ',file,flags=re.M)[1:],1):
-            yield name,j,[s[1:] for s in h.splitlines() if s.startswith('-')],[s[1:] for s in h.splitlines() if s.startswith('+')]
+            yield name,j,[s[1:] for s in h.splitlines()[1:] if s.startswith('-')],[s[1:] for s in h.splitlines()[1:] if s.startswith('+')]
 
 
 def process(a,raw):

@@ -70,6 +70,7 @@ def parse(line):
             if isinstance(expr,ast.Compare):
                 opnode,=expr.ops
                 op=type(opnode).__name__.lower()
+                op={'gte':'ge','lte':'le','noteq':'ne'}.get(op,op)
                 target=expr.left
                 if op in ('in','notin'):
                     val=literal(target)
@@ -186,4 +187,3 @@ def compare(a,b):
         if before!=after:
             found.setdefault('gain' if after else 'loss',y)
     return ('both' if len(found)==2 else next(iter(found),'same_sample' if valid else 'unknown')),found
-

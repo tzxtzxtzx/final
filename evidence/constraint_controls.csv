@@ -1,0 +1,19 @@
+kind,before,after,expected,direction,gain,loss
+number,assert x == 4,assert x >= 4,gain,gain,5,
+float,assert x == 1.25,assert x < 1.25,both,both,0.25,1.25
+boolean,assert x is True,self.assertTrue(x),gain,gain,1,
+nullable,assert x is None,assert not x,gain,gain,False,
+string,assert x == 'ab',assert 'ab' in x,gain,gain,'ab!',
+list,"assert x == [1,2]",assert len(x) == 2,gain,gain,"[2, 1]",
+tuple,"assert x == (1,2)","self.assertEqual(len(x), 2)",gain,gain,"(2, 1)",
+set,"assert x == {1,2}",assert 1 in x,gain,gain,"set(['#', 1, 2])",
+dictionary,assert x == {'a': 1},assert 'a' in x,gain,gain,"{'a': 1, 'extra': True}",
+attribute,assert obj.flag is False,assert obj.flag is True,both,both,True,False
+exception,"self.assertRaises(KeyError, f, 2)","self.assertRaises(LookupError, f, 2)",gain,gain,'LookupError',
+tighten,assert x >= 2,assert x == 2,loss,loss,,3
+same_integer,assert x == 3,"self.assertEqual(x, 3)",same_sample,same_sample,,
+same_set,"assert x == {1,2}","assert x == {2,1}",same_sample,same_sample,,
+same_none,assert x is None,self.assertIsNone(x),same_sample,same_sample,,
+same_bool,assert x is False,"self.assertIs(x, False)",same_sample,same_sample,,
+same_length,assert len(x) == 2,"self.assertEqual(len(x),2)",same_sample,same_sample,,
+same_exception,"self.assertRaises(KeyError,f)","self.assertRaises(KeyError, f)",same_sample,same_sample,,

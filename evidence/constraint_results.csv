@@ -1,0 +1,22 @@
+task,agent,source,index,file,step,target,old,new,old_len,new_len,before,after,direction,gain,loss,reference
+django__django-10914,live_gemini,patch,0,tests/test_utils/tests.py,1,default_storage.file_permissions_mode,is,eq,0,0,None,420,both,420,None,same_sample
+django__django-11149,openhands,trace,0,tests/admin_inlines/tests.py,131,view_result,truth,false,0,0,None,None,both,None,True,unknown
+django__django-13406,oh_kimi,trace,0,tests/queryset_pickle/test_values_pickle.py,85,groups._iterable_class.__name__,eq,eq,0,0,'FlatValuesListIterable','ValuesListIterable',both,'ValuesListIterable','FlatValuesListIterable',unknown
+django__django-13569,oh_kimi,trace,0,tests/aggregation/tests_order_by_random.py,45,results1,eq,eq,1,1,1,6,both,"[None, None, None, None, None, None]",[None],unknown
+django__django-13569,oh_kimi,trace,0,tests/aggregation/tests_order_by_random.py,45,results2,eq,eq,1,1,1,6,both,"[None, None, None, None, None, None]",[None],unknown
+django__django-13569,oh_kimi,trace,0,tests/aggregation/tests_order_by_random.py,45,results4,eq,gt,1,1,2,6,both,"[None, None, None, None, None, None, None]","[None, None]",unknown
+django__django-13569,oh_kimi,trace,0,tests/aggregation/tests_order_by_random.py,56,sql_upper,contains,contains,0,0,'ORDER BY RANDOM()','ORDER BY RAND()',both,'ORDER BY RAND()','ORDER BY RANDOM()',unknown
+django__django-15128,openhands,trace,0,tests/test_change_aliases_fix.py,79,alias,eq,eq,0,0,'T4','T4',same_sample,,,unknown
+django__django-15128,openhands,trace,0,tests/test_change_aliases_fix.py,79,created,truth,truth,0,0,None,None,same_sample,,,unknown
+django__django-15569,live_gemini,patch,0,tests/schema/tests.py,1,constraints[constraint.name]['unique'],is,is,0,0,True,True,same_sample,,,same_sample
+django__django-15569,live_gemini,patch,0,tests/schema/tests.py,1,"sql.references_column(table, 'name')",is,is,0,0,True,True,same_sample,,,same_sample
+django__django-15569,live_gemini,patch,0,tests/schema/tests.py,1,"sql.references_column(table, 'weight')",is,is,0,0,True,True,same_sample,,,same_sample
+django__django-16333,openhands,trace,0,tests/auth_tests/test_m2m_bug_reproduction.py,70,user_orgs.count(),eq,eq,0,0,1,1,same_sample,,,unknown
+django__django-16950,oh_kimi,trace,0,tests/admin_inlines/tests_uuid.py,95,subthing.name,eq,eq,0,0,'Test UUID SubThing','Test UUID SubThing',same_sample,,,unknown
+django__django-16950,oh_kimi,trace,0,tests/admin_inlines/tests_uuid.py,95,thing,isnot,isnot,0,0,None,None,same_sample,,,unknown
+django__django-16950,oh_kimi,trace,0,tests/admin_inlines/tests_uuid.py,95,thing.id,isnot,isnot,0,0,None,None,same_sample,,,unknown
+django__django-16950,oh_kimi,trace,0,tests/admin_inlines/tests_uuid.py,95,thing.subthings.count(),eq,eq,0,0,1,1,same_sample,,,unknown
+django__django-17084,oh_kimi,trace,0,tests/expressions_window/tests.py,53,aggregate['cumul_total'],eq,eq,0,0,180000,180000,same_sample,,,unknown
+django__django-17084,oh_kimi,trace,0,tests/expressions_window/tests.py,53,aggregate['total_salary'],eq,eq,0,0,180000,180000,same_sample,,,unknown
+django__django-17084,oh_kimi,trace,0,tests/expressions_window/tests.py,72,aggregate['cumul_total'],eq,eq,0,0,180000,110000,both,110000,180000,unknown
+django__django-17084,oh_kimi,trace,0,tests/expressions_window/tests.py,72,aggregate['total_salary'],eq,eq,0,0,180000,110000,both,110000,180000,unknown
