@@ -1,0 +1,5 @@
+task,unit,fine,coarse,issue,kind
+sphinx-doc__sphinx-7374,4556,11/12,0,8b8765f778c4c98785e44574d61a68da7188cf975dcbe782c5337257e1a11722,different_target
+sphinx-doc__sphinx-7923,4603,19/21,0,9cb834de6537809d2c4444ce0f4b4347a9b8552c50a61d78b1595226a68a448a,source_reference_repaired
+sphinx-doc__sphinx-7923,4604,19/21,0,9cb834de6537809d2c4444ce0f4b4347a9b8552c50a61d78b1595226a68a448a,source_reference_repaired
+sphinx-doc__sphinx-7975,4611,20/21,0,48d441d80889121bc2d717aec3f1ee17d3e5475d438329d7ff8bd29d9455b15d,input_changed

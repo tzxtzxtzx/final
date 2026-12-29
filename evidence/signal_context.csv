@@ -1,0 +1,6 @@
+row,task,unit,agent,verdict,original_score
+213,pydata__xarray-5126,3067,gold,fragment,1
+447,sympy__sympy-14166,5072,gold,adjacent_duplicate,0
+479,sympy__sympy-15970,5217,gold,adjacent_duplicate,0
+646,django__django-15161,1,oh_kimi,separate_functions,0
+659,django__django-15161,1,live_gemini,separate_functions,0
