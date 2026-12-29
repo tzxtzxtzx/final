@@ -1,0 +1,300 @@
+extras,bounded,shortest,states,unrestricted,example,full_states
+,escape,,1,escape,,1
+has=a,escape,a,3,escape,a,4
+has=b,escape,b,5,escape,b,5
+has=ab,escape,aab,10,escape, ab,7
+has=ba,escape,ba,10,escape,ba,6
+absent=a,escape,,1,escape,,1
+absent=b,escape,,1,escape,,1
+absent=ab,escape,,1,escape,,1
+absent=ba,escape,,1,escape,,1
+length=1,escape,a,3,escape, ,3
+length=2,escape,aa,5,escape,  ,5
+length=3,escape,aaa,6,escape,   ,6
+eq=ab,complete,,1,complete,,1
+has=a|has=b,escape,ba,9,escape,ba,7
+has=a|has=ab,escape,aab,10,escape, ab,8
+has=a|has=ba,escape,ba,10,escape,ba,8
+has=a|absent=a,empty,,4,empty,,2
+has=a|absent=b,escape,a,2,escape,a,4
+has=a|absent=ab,escape,a,3,escape,a,4
+has=a|absent=ba,escape,a,3,escape,a,5
+has=a|length=1,escape,a,3,escape,a,3
+has=a|length=2,escape,aa,6,escape, a,6
+has=a|length=3,escape,aaa,8,escape,  a,8
+has=a|eq=ab,complete,,1,complete,,1
+has=b|has=ab,escape,aab,12,escape, ab,9
+has=b|has=ba,escape,ba,10,escape,ba,7
+has=b|absent=a,escape,b,2,escape,b,3
+has=b|absent=b,empty,,4,empty,,3
+has=b|absent=ab,escape,b,4,escape,b,5
+has=b|absent=ba,escape,b,5,escape,b,5
+has=b|length=1,escape,b,3,escape,b,4
+has=b|length=2,escape,ba,6,escape, b,7
+has=b|length=3,escape,aab,8,escape,  b,9
+has=b|eq=ab,complete,,1,complete,,1
+has=ab|has=ba,escape,aba,13,escape,aba,13
+has=ab|absent=a,empty,,4,empty,,2
+has=ab|absent=b,empty,,4,empty,,4
+has=ab|absent=ab,empty,,7,empty,,4
+has=ab|absent=ba,escape,aab,9,escape, ab,8
+has=ab|length=1,empty,,3,empty,,3
+has=ab|length=2,complete,,6,complete,,6
+has=ab|length=3,escape,aab,10,escape, ab,10
+has=ab|eq=ab,complete,,1,complete,,1
+has=ba|absent=a,empty,,4,empty,,3
+has=ba|absent=b,empty,,4,empty,,3
+has=ba|absent=ab,escape,ba,7,escape,ba,6
+has=ba|absent=ba,empty,,8,empty,,5
+has=ba|length=1,empty,,3,empty,,4
+has=ba|length=2,escape,ba,7,escape,ba,8
+has=ba|length=3,escape,aba,11,escape, ba,12
+has=ba|eq=ab,empty,,1,empty,,1
+absent=a|absent=b,escape,,1,escape,,1
+absent=a|absent=ab,escape,,1,escape,,1
+absent=a|absent=ba,escape,,1,escape,,1
+absent=a|length=1,escape,b,2,escape, ,2
+absent=a|length=2,escape,bb,3,escape,  ,3
+absent=a|length=3,escape,bbb,4,escape,   ,4
+absent=a|eq=ab,empty,,1,empty,,1
+absent=b|absent=ab,escape,,1,escape,,1
+absent=b|absent=ba,escape,,1,escape,,1
+absent=b|length=1,escape,a,2,escape, ,3
+absent=b|length=2,escape,aa,3,escape,  ,4
+absent=b|length=3,escape,aaa,4,escape,   ,5
+absent=b|eq=ab,empty,,1,empty,,1
+absent=ab|absent=ba,escape,,1,escape,,1
+absent=ab|length=1,escape,a,3,escape, ,3
+absent=ab|length=2,escape,aa,5,escape,  ,5
+absent=ab|length=3,escape,aaa,7,escape,   ,7
+absent=ab|eq=ab,empty,,1,empty,,1
+absent=ba|length=1,escape,a,3,escape, ,4
+absent=ba|length=2,escape,aa,6,escape,  ,7
+absent=ba|length=3,escape,aaa,8,escape,   ,9
+absent=ba|eq=ab,complete,,1,complete,,1
+length=1|length=2,empty,,0,empty,,0
+length=1|length=3,empty,,0,empty,,0
+length=1|eq=ab,empty,,1,empty,,1
+length=2|length=3,empty,,0,empty,,0
+length=2|eq=ab,complete,,1,complete,,1
+length=3|eq=ab,empty,,1,empty,,1
+has=a|has=b|has=ab,escape,aab,12,escape, ab,11
+has=a|has=b|has=ba,escape,ba,10,escape,ba,10
+has=a|has=b|absent=a,empty,,4,empty,,3
+has=a|has=b|absent=b,empty,,4,empty,,4
+has=a|has=b|absent=ab,escape,ba,7,escape,ba,8
+has=a|has=b|absent=ba,escape,aab,9,escape, ab,9
+has=a|has=b|length=1,empty,,3,empty,,4
+has=a|has=b|length=2,escape,ba,7,escape,ba,9
+has=a|has=b|length=3,escape,aab,10,escape, ab,13
+has=a|has=b|eq=ab,complete,,1,complete,,1
+has=a|has=ab|has=ba,escape,aba,13,escape,aba,15
+has=a|has=ab|absent=a,empty,,4,empty,,2
+has=a|has=ab|absent=b,empty,,4,empty,,5
+has=a|has=ab|absent=ab,empty,,7,empty,,5
+has=a|has=ab|absent=ba,escape,aab,9,escape, ab,10
+has=a|has=ab|length=1,empty,,3,empty,,3
+has=a|has=ab|length=2,complete,,6,complete,,7
+has=a|has=ab|length=3,escape,aab,10,escape, ab,12
+has=a|has=ab|eq=ab,complete,,1,complete,,1
+has=a|has=ba|absent=a,empty,,4,empty,,3
+has=a|has=ba|absent=b,empty,,4,empty,,4
+has=a|has=ba|absent=ab,escape,ba,7,escape,ba,8
+has=a|has=ba|absent=ba,empty,,9,empty,,7
+has=a|has=ba|length=1,empty,,3,empty,,4
+has=a|has=ba|length=2,escape,ba,7,escape,ba,9
+has=a|has=ba|length=3,escape,aba,12,escape, ba,15
+has=a|has=ba|eq=ab,empty,,1,empty,,1
+has=a|absent=a|absent=b,empty,,1,empty,,2
+has=a|absent=a|absent=ab,empty,,4,empty,,2
+has=a|absent=a|absent=ba,empty,,4,empty,,3
+has=a|absent=a|length=1,empty,,2,empty,,2
+has=a|absent=a|length=2,empty,,3,empty,,3
+has=a|absent=a|length=3,empty,,4,empty,,4
+has=a|absent=a|eq=ab,empty,,1,empty,,1
+has=a|absent=b|absent=ab,escape,a,2,escape,a,4
+has=a|absent=b|absent=ba,escape,a,2,escape,a,4
+has=a|absent=b|length=1,escape,a,2,escape,a,3
+has=a|absent=b|length=2,escape,aa,3,escape, a,5
+has=a|absent=b|length=3,escape,aaa,4,escape,  a,7
+has=a|absent=b|eq=ab,empty,,1,empty,,1
+has=a|absent=ab|absent=ba,escape,a,3,escape,a,5
+has=a|absent=ab|length=1,escape,a,3,escape,a,3
+has=a|absent=ab|length=2,escape,aa,5,escape, a,6
+has=a|absent=ab|length=3,escape,aaa,7,escape,  a,9
+has=a|absent=ab|eq=ab,empty,,1,empty,,1
+has=a|absent=ba|length=1,escape,a,3,escape,a,4
+has=a|absent=ba|length=2,escape,aa,6,escape, a,8
+has=a|absent=ba|length=3,escape,aaa,9,escape,  a,12
+has=a|absent=ba|eq=ab,complete,,1,complete,,1
+has=a|length=1|length=2,empty,,0,empty,,0
+has=a|length=1|length=3,empty,,0,empty,,0
+has=a|length=1|eq=ab,empty,,1,empty,,1
+has=a|length=2|length=3,empty,,0,empty,,0
+has=a|length=2|eq=ab,complete,,1,complete,,1
+has=a|length=3|eq=ab,empty,,1,empty,,1
+has=b|has=ab|has=ba,escape,aba,13,escape,aba,15
+has=b|has=ab|absent=a,empty,,4,empty,,3
+has=b|has=ab|absent=b,empty,,4,empty,,4
+has=b|has=ab|absent=ab,empty,,9,empty,,6
+has=b|has=ab|absent=ba,escape,aab,9,escape, ab,10
+has=b|has=ab|length=1,empty,,3,empty,,4
+has=b|has=ab|length=2,complete,,7,complete,,9
+has=b|has=ab|length=3,escape,aab,12,escape, ab,15
+has=b|has=ab|eq=ab,complete,,1,complete,,1
+has=b|has=ba|absent=a,empty,,4,empty,,4
+has=b|has=ba|absent=b,empty,,4,empty,,3
+has=b|has=ba|absent=ab,escape,ba,7,escape,ba,8
+has=b|has=ba|absent=ba,empty,,8,empty,,6
+has=b|has=ba|length=1,empty,,3,empty,,4
+has=b|has=ba|length=2,escape,ba,7,escape,ba,9
+has=b|has=ba|length=3,escape,aba,11,escape, ba,14
+has=b|has=ba|eq=ab,empty,,1,empty,,1
+has=b|absent=a|absent=b,empty,,1,empty,,2
+has=b|absent=a|absent=ab,escape,b,2,escape,b,3
+has=b|absent=a|absent=ba,escape,b,2,escape,b,3
+has=b|absent=a|length=1,escape,b,2,escape,b,3
+has=b|absent=a|length=2,escape,bb,3,escape, b,5
+has=b|absent=a|length=3,escape,bbb,4,escape,  b,7
+has=b|absent=a|eq=ab,empty,,1,empty,,1
+has=b|absent=b|absent=ab,empty,,4,empty,,4
+has=b|absent=b|absent=ba,empty,,4,empty,,3
+has=b|absent=b|length=1,empty,,2,empty,,3
+has=b|absent=b|length=2,empty,,3,empty,,4
+has=b|absent=b|length=3,empty,,4,empty,,5
+has=b|absent=b|eq=ab,empty,,1,empty,,1
+has=b|absent=ab|absent=ba,escape,b,4,escape,b,5
+has=b|absent=ab|length=1,escape,b,3,escape,b,4
+has=b|absent=ab|length=2,escape,ba,6,escape, b,8
+has=b|absent=ab|length=3,escape,baa,9,escape,  b,12
+has=b|absent=ab|eq=ab,empty,,1,empty,,1
+has=b|absent=ba|length=1,escape,b,3,escape,b,4
+has=b|absent=ba|length=2,escape,bb,6,escape, b,8
+has=b|absent=ba|length=3,escape,aab,8,escape,  b,11
+has=b|absent=ba|eq=ab,complete,,1,complete,,1
+has=b|length=1|length=2,empty,,0,empty,,0
+has=b|length=1|length=3,empty,,0,empty,,0
+has=b|length=1|eq=ab,empty,,1,empty,,1
+has=b|length=2|length=3,empty,,0,empty,,0
+has=b|length=2|eq=ab,complete,,1,complete,,1
+has=b|length=3|eq=ab,empty,,1,empty,,1
+has=ab|has=ba|absent=a,empty,,4,empty,,3
+has=ab|has=ba|absent=b,empty,,4,empty,,4
+has=ab|has=ba|absent=ab,empty,,9,empty,,8
+has=ab|has=ba|absent=ba,empty,,9,empty,,9
+has=ab|has=ba|length=1,empty,,3,empty,,4
+has=ab|has=ba|length=2,empty,,7,empty,,9
+has=ab|has=ba|length=3,escape,aba,13,escape,aba,18
+has=ab|has=ba|eq=ab,empty,,1,empty,,1
+has=ab|absent=a|absent=b,empty,,1,empty,,2
+has=ab|absent=a|absent=ab,empty,,4,empty,,2
+has=ab|absent=a|absent=ba,empty,,4,empty,,3
+has=ab|absent=a|length=1,empty,,2,empty,,2
+has=ab|absent=a|length=2,empty,,3,empty,,3
+has=ab|absent=a|length=3,empty,,4,empty,,4
+has=ab|absent=a|eq=ab,empty,,1,empty,,1
+has=ab|absent=b|absent=ab,empty,,4,empty,,4
+has=ab|absent=b|absent=ba,empty,,4,empty,,4
+has=ab|absent=b|length=1,empty,,2,empty,,3
+has=ab|absent=b|length=2,empty,,3,empty,,5
+has=ab|absent=b|length=3,empty,,4,empty,,7
+has=ab|absent=b|eq=ab,empty,,1,empty,,1
+has=ab|absent=ab|absent=ba,empty,,7,empty,,5
+has=ab|absent=ab|length=1,empty,,3,empty,,3
+has=ab|absent=ab|length=2,empty,,5,empty,,5
+has=ab|absent=ab|length=3,empty,,7,empty,,7
+has=ab|absent=ab|eq=ab,empty,,1,empty,,1
+has=ab|absent=ba|length=1,empty,,3,empty,,4
+has=ab|absent=ba|length=2,complete,,6,complete,,8
+has=ab|absent=ba|length=3,escape,aab,9,escape, ab,13
+has=ab|absent=ba|eq=ab,complete,,1,complete,,1
+has=ab|length=1|length=2,empty,,0,empty,,0
+has=ab|length=1|length=3,empty,,0,empty,,0
+has=ab|length=1|eq=ab,empty,,1,empty,,1
+has=ab|length=2|length=3,empty,,0,empty,,0
+has=ab|length=2|eq=ab,complete,,1,complete,,1
+has=ab|length=3|eq=ab,empty,,1,empty,,1
+has=ba|absent=a|absent=b,empty,,1,empty,,2
+has=ba|absent=a|absent=ab,empty,,4,empty,,3
+has=ba|absent=a|absent=ba,empty,,4,empty,,3
+has=ba|absent=a|length=1,empty,,2,empty,,3
+has=ba|absent=a|length=2,empty,,3,empty,,5
+has=ba|absent=a|length=3,empty,,4,empty,,7
+has=ba|absent=a|eq=ab,empty,,1,empty,,1
+has=ba|absent=b|absent=ab,empty,,4,empty,,4
+has=ba|absent=b|absent=ba,empty,,4,empty,,3
+has=ba|absent=b|length=1,empty,,2,empty,,3
+has=ba|absent=b|length=2,empty,,3,empty,,4
+has=ba|absent=b|length=3,empty,,4,empty,,5
+has=ba|absent=b|eq=ab,empty,,1,empty,,1
+has=ba|absent=ab|absent=ba,empty,,7,empty,,5
+has=ba|absent=ab|length=1,empty,,3,empty,,4
+has=ba|absent=ab|length=2,escape,ba,6,escape,ba,8
+has=ba|absent=ab|length=3,escape,baa,9,escape, ba,13
+has=ba|absent=ab|eq=ab,empty,,1,empty,,1
+has=ba|absent=ba|length=1,empty,,3,empty,,4
+has=ba|absent=ba|length=2,empty,,6,empty,,7
+has=ba|absent=ba|length=3,empty,,8,empty,,9
+has=ba|absent=ba|eq=ab,empty,,1,empty,,1
+has=ba|length=1|length=2,empty,,0,empty,,0
+has=ba|length=1|length=3,empty,,0,empty,,0
+has=ba|length=1|eq=ab,empty,,1,empty,,1
+has=ba|length=2|length=3,empty,,0,empty,,0
+has=ba|length=2|eq=ab,empty,,1,empty,,1
+has=ba|length=3|eq=ab,empty,,1,empty,,1
+absent=a|absent=b|absent=ab,escape,,1,escape,,1
+absent=a|absent=b|absent=ba,escape,,1,escape,,1
+absent=a|absent=b|length=1,empty,,1,escape, ,2
+absent=a|absent=b|length=2,empty,,1,escape,  ,3
+absent=a|absent=b|length=3,empty,,1,escape,   ,4
+absent=a|absent=b|eq=ab,empty,,1,empty,,1
+absent=a|absent=ab|absent=ba,escape,,1,escape,,1
+absent=a|absent=ab|length=1,escape,b,2,escape, ,2
+absent=a|absent=ab|length=2,escape,bb,3,escape,  ,3
+absent=a|absent=ab|length=3,escape,bbb,4,escape,   ,4
+absent=a|absent=ab|eq=ab,empty,,1,empty,,1
+absent=a|absent=ba|length=1,escape,b,2,escape, ,3
+absent=a|absent=ba|length=2,escape,bb,3,escape,  ,5
+absent=a|absent=ba|length=3,escape,bbb,4,escape,   ,7
+absent=a|absent=ba|eq=ab,empty,,1,empty,,1
+absent=a|length=1|length=2,empty,,0,empty,,0
+absent=a|length=1|length=3,empty,,0,empty,,0
+absent=a|length=1|eq=ab,empty,,1,empty,,1
+absent=a|length=2|length=3,empty,,0,empty,,0
+absent=a|length=2|eq=ab,empty,,1,empty,,1
+absent=a|length=3|eq=ab,empty,,1,empty,,1
+absent=b|absent=ab|absent=ba,escape,,1,escape,,1
+absent=b|absent=ab|length=1,escape,a,2,escape, ,3
+absent=b|absent=ab|length=2,escape,aa,3,escape,  ,5
+absent=b|absent=ab|length=3,escape,aaa,4,escape,   ,7
+absent=b|absent=ab|eq=ab,empty,,1,empty,,1
+absent=b|absent=ba|length=1,escape,a,2,escape, ,3
+absent=b|absent=ba|length=2,escape,aa,3,escape,  ,4
+absent=b|absent=ba|length=3,escape,aaa,4,escape,   ,5
+absent=b|absent=ba|eq=ab,empty,,1,empty,,1
+absent=b|length=1|length=2,empty,,0,empty,,0
+absent=b|length=1|length=3,empty,,0,empty,,0
+absent=b|length=1|eq=ab,empty,,1,empty,,1
+absent=b|length=2|length=3,empty,,0,empty,,0
+absent=b|length=2|eq=ab,empty,,1,empty,,1
+absent=b|length=3|eq=ab,empty,,1,empty,,1
+absent=ab|absent=ba|length=1,escape,a,3,escape, ,4
+absent=ab|absent=ba|length=2,escape,aa,5,escape,  ,7
+absent=ab|absent=ba|length=3,escape,aaa,7,escape,   ,10
+absent=ab|absent=ba|eq=ab,empty,,1,empty,,1
+absent=ab|length=1|length=2,empty,,0,empty,,0
+absent=ab|length=1|length=3,empty,,0,empty,,0
+absent=ab|length=1|eq=ab,empty,,1,empty,,1
+absent=ab|length=2|length=3,empty,,0,empty,,0
+absent=ab|length=2|eq=ab,empty,,1,empty,,1
+absent=ab|length=3|eq=ab,empty,,1,empty,,1
+absent=ba|length=1|length=2,empty,,0,empty,,0
+absent=ba|length=1|length=3,empty,,0,empty,,0
+absent=ba|length=1|eq=ab,empty,,1,empty,,1
+absent=ba|length=2|length=3,empty,,0,empty,,0
+absent=ba|length=2|eq=ab,complete,,1,complete,,1
+absent=ba|length=3|eq=ab,empty,,1,empty,,1
+length=1|length=2|length=3,empty,,0,empty,,0
+length=1|length=2|eq=ab,empty,,0,empty,,0
+length=1|length=3|eq=ab,empty,,0,empty,,0
+length=2|length=3|eq=ab,empty,,0,empty,,0

@@ -1,0 +1,6 @@
+control,status,proof,domain,escapes,accepts
+length,escape,,259,5,6
+parts,partial,,259,2,3
+exact,complete,fixed_shape,259,0,1
+unrelated,escape,,259,5,6
+contradiction,unknown,,259,0,0

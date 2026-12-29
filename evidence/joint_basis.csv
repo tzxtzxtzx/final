@@ -1,0 +1,6 @@
+task,unit,source,basis,requirement,before,after,exact,transfer
+django__django-13933,0,reference,custom_template,339db02391e80cceafa13631760953227db866ecaeb623de3454ce79700f654e,,,,same_template_only
+django__django-16899,420,trace,diagnostic_field,84e827cc5270c41c1b12d1032316be7b24455eb3108c702e3932b9a2ea39f845,0,1,1,same_field
+django__django-16899,421,trace,diagnostic_field,f2fd74b37e2e5ec6ef34e123fb1b57af5d7206741fd5db202af59a52eb6ff534,0,1,1,same_field
+django__django-16899,423,trace,diagnostic_field,84e827cc5270c41c1b12d1032316be7b24455eb3108c702e3932b9a2ea39f845,0,1,1,same_field
+django__django-16899,424,trace,diagnostic_field,f2fd74b37e2e5ec6ef34e123fb1b57af5d7206741fd5db202af59a52eb6ff534,0,1,1,same_field
