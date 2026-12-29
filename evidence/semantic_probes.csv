@@ -1,0 +1,17 @@
+case,state,old,new,requirement
+9982,"messages=False,levels=False,color=False",0,0,0
+9982,"messages=False,levels=False,color=True",0,0,1
+9982,"messages=True,levels=False,color=False",1,0,0
+9982,"messages=True,levels=False,color=True",1,0,1
+9982,"messages=True,levels=True,color=False",1,1,0
+9982,"messages=True,levels=True,color=True",1,1,1
+2931,"no_exception=False,bytes=False",,0,0
+2931,"no_exception=False,bytes=True",,0,0
+2931,"no_exception=True,bytes=False",,1,0
+2931,"no_exception=True,bytes=True",,1,1
+12671,"prefix=,extra=False",1,0,0
+12671,"prefix=,extra=True",1,0,0
+12671,"prefix=newline,extra=False",1,1,1
+12671,"prefix=newline,extra=True",1,0,1
+12671,"prefix=other,extra=False",1,0,0
+12671,"prefix=other,extra=True",1,0,0
