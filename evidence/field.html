@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测试有效性审计 · 真实补丁</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1250px;padding:3.5vw;background:#f3f6f7;color:#172f41;font:15px/1.65 system-ui}h1{font-size:clamp(25px,4vw,39px);letter-spacing:-1px;margin:5px 0}h2{font-size:19px;margin:5px 0 12px}small,footer{color:#4d6371}b{color:#00675a}article,aside{padding:18px;background:white;border-radius:12px;border:1px solid #d9e4e6;min-width:0}article{margin:16px 0}nav,.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button,input,select{font:inherit;max-width:100%;padding:6px 11px;color:inherit;border:1px solid #b9cbcf;border-radius:6px;background:white}button{cursor:pointer}button:hover,.on{color:white;background:#16435a}.grid{display:grid;grid-template-columns:30% minmax(0,1fr);gap:12px}.num{font-size:25px;font-weight:650}#list{max-height:540px;overflow:auto}#list button{width:100%;text-align:left;margin:3px 0;overflow-wrap:anywhere}#list span{float:right}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:8px;border-bottom:1px solid #e3ecee}td:first-child{overflow-wrap:anywhere;min-width:180px}td:not(:first-child),th{white-space:nowrap}section{overflow:auto}#detail{overflow-wrap:anywhere}.warn{color:#ab421c}.strip{display:flex;gap:5px;flex-wrap:wrap}.strip button{font-variant-numeric:tabular-nums;font-size:13px}#bars{display:flex;flex-wrap:wrap;gap:8px}#bars button{flex:1;min-width:84px;padding:5px;font-size:14px}#bars i{display:block;margin:3px auto;height:6px;border-radius:5px;background:#14a58b}.dot{color:#6e8190}a{color:#06665f}details{margin:10px 0}summary{cursor:pointer}#stats{margin-bottom:8px}#scope{margin-bottom:10px}p{margin:8px 0}#methods{max-height:390px}footer{margin-top:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}#list{max-height:170px}article,aside{padding:12px}}
+</style>
+<small>软件修复实验室　/　归档证据　·　离线版</small>
+<h1>变异得分高，能发现更多失败补丁吗？</h1>
+<p>对照已有变异日志与官方逐用例报告。点击题号查看支撑结论的补丁和方法。</p>
+<article>
+<h2>同题方法比较　<select id="scope" aria-label="比较口径"><option value="same_role">相同测试职责</option><option value="all">全部可比方法</option><option value="same_ast">同职责 · AST</option><option value="same_manual">同职责 · 手工变异</option><option value="regression">仅回归测试</option><option value="target">仅目标测试</option></select></h2>
+<div id="headline"></div><div id="bars"></div>
+<details><summary>怎么算？为什么只有部分题目？</summary><p>同一题的两个官方测试方法只在共同变异与共同有报告的失败补丁上比较。用变异分较高者的失败标记率减去较低者的标记率，逐方法对、再逐题平均。只保留分数有差异的对。横条长度为差值绝对值，橙色表示反向。区间为按题重抽的描述区间。此区域独立于下方筛选。</p>本批可比较方法对均来自 Django。SymPy 只有官方报告，Scikit-learn 缺少同题可比方法对。方法缺失不能按通过计算。</details></article>
+<h2>补丁核查</h2>
+<div class="filters"><select id="repo" aria-label="仓库"><option value="">全部仓库</option></select><select id="agent" aria-label="提交配置"><option value="">全部配置</option></select><select id="kind" aria-label="评测结果"><option value="failure">失败补丁</option><option value="target">仅目标失败</option><option value="regression">仅回归失败</option><option value="both">两类失败</option><option value="success">成功对照</option><option value="">全部补丁</option></select><input id="search" type="search" placeholder="题号或补丁哈希" aria-label="搜索"><button id="reset">重置</button><button id="export">导出筛选 CSV</button></div>
+<div id="stats"></div><div class="grid"><aside id="list"></aside><aside id="detail" aria-live="polite"></aside></div>
+<footer>这里只读归档，不执行补丁。失败标记不一定是断言失败，评测未执行或环境问题也可能导致记录失败。完整方法名可追溯的条目才显示在用例明细中。<a href="audit.html">打开历史版本审计</a></footer>
+<script src="field-data.js"></script><script>
+const $=id=>document.getElementById(id),repo=r=>r.task.split('__')[0],key=r=>r.task+'|'+r.patch
+const add=(p,tag,s,cls='')=>{const x=document.createElement(tag);x.textContent=s;x.className=cls;p.append(x);return x}
+const button=(p,s,fn,on=false)=>{const b=add(p,'button',s,on?'on':'');b.onclick=fn;return b}
+const pct=x=>(x>0?'+':'')+(100*x).toFixed(1)
+const uniq=a=>[...new Set(a)].sort()
+let current=[],task='',chosen=''
+for(let r of uniq(db.patches.map(repo)))$('repo').add(new Option(r,r))
+for(let r of db.configs)$('agent').add(new Option(r.agent,r.agent))
+function clear(){for(let n of ['repo','agent','search'])$(n).value='';$('kind').value='failure'}
+function compare(){
+ const scope=$('scope').value,r=db.summary.find(x=>x.scope===scope)
+ $('headline').replaceChildren();$('bars').replaceChildren()
+ add($('headline'),'b',pct(r.gap)+' 个百分点','num')
+ add($('headline'),'p',r.tasks+' 题 · '+r.pairs+' 对方法　高分方法标记率更高 '+r.better+' 题，持平 '+r.tie+' 题，更低 '+r.worse+' 题。95% 区间 ['+pct(r.low)+', '+pct(r.high)+']。')
+ for(let t of db.tasks.filter(x=>x.scope===scope).sort((a,b)=>a.gap-b.gap)){
+ let b=button($('bars'),t.task.split('-').pop(),()=>{clear();task=t.task;chosen='';filter();$('stats').scrollIntoView()})
+ let i=add(b,'i','');i.style.width=Math.abs(t.gap)*100+'%';if(t.gap<0)i.style.background='#dd7632'
+ add(b,'span',pct(t.gap))
+ }}
+function filter(){
+ let q=$('search').value.toLowerCase().trim(),k=$('kind').value
+ current=db.patches.filter(r=>(!$('repo').value||repo(r)===$('repo').value)&&(!$('agent').value||r.agents.split('|').includes($('agent').value))&&(!k||r.status===k||k===(+r.target&&+r.regression?'both':+r.target?'target':+r.regression?'regression':'none'))&&key(r).toLowerCase().includes(q))
+ let tasks=uniq(current.map(r=>r.task));if(!tasks.includes(task))task=tasks[0]
+ $('stats').textContent=tasks.length+' 道题 · '+current.length+' 份去重补丁 · '+current.filter(r=>r.status==='failure').length+' 份失败'
+ $('list').replaceChildren()
+ for(let t of tasks){
+ let b=button($('list'),t.split('__')[1],()=>{task=t;chosen='';filter()},t===task)
+ add(b,'span',current.filter(r=>r.task===t).length)}
+ if(task)show();else $('detail').textContent='没有匹配记录。可清除筛选后重试。'
+}
+function show(){
+ let rs=current.filter(r=>r.task===task)
+ let r=rs.find(x=>x.patch===chosen)||rs.find(x=>x.patch.startsWith('b6a8c8ca'))||rs[0];chosen=r.patch
+ const d=$('detail');d.replaceChildren();add(d,'h2',task)
+ const strip=add(d,'div','','strip')
+ for(let z of rs)button(strip,z.agents.split('|')[0]+(z.agents.includes('|')?' 等':''),()=>{chosen=z.patch;show()},z===r)
+ add(d,'p',r.status==='success'?'成功对照':'归档失败',r.status==='success'?'':'warn')
+ add(d,'p','目标失败 '+r.target+'　回归失败 '+r.regression+'　报告通过 '+r.passed)
+ let meta=add(d,'details','');add(meta,'summary','提交来源与完整哈希')
+ for(let a of r.agents.split('|'))add(meta,'p',db.configs.find(x=>x.agent===a).submission)
+ add(meta,'small',r.patch)
+ let matched=db.matched.filter(x=>key(x)===key(r)),fails=db.failures.filter(x=>key(x)===key(r))
+ let methods=db.mutations.filter(x=>x.task===task)
+ add(d,'h2','方法级证据')
+ add(d,'small','变异列为该方法检出数 / 有效变异数。只在共同变异上比较方法。')
+ let sec=add(d,'section','');sec.id='methods';let table=add(sec,'table',''),tr=table.insertRow()
+ for(let x of ['测试方法','职责','变异','报告'])add(tr,'th',x)
+ for(let x of [...fails,...matched.filter(x=>x.failed==='0')]){
+ let m=methods.find(z=>z.method===x.method),row=table.insertRow()
+ add(row,'td',x.method);add(row,'td',x.kind==='target'?'目标':'回归');let cell=add(row,'td',m?m.hits+'/'+m.total:'—')
+ if(m)cell.title='检出 '+(m.killed||'无')+' / '+m.modes
+ add(row,'td',x.failed==='1'?'失败':'通过',x.failed==='1'?'warn':'')}
+ if(!matched.length)add(d,'p','无可对齐的变异记录，仅列可识别的归档失败方法。','dot')
+ if(fails.length<Number(r.target)+Number(r.regression))add(d,'small','部分报告条目未提供可唯一识别的方法名，未逐条列出。')
+ if(r.patch.startsWith('b6a8c8ca'))add(d,'p','反例 · test_large_batch 未检出两个变异却标记了该补丁。检出一个变异的效率测试反而通过。')
+}
+$('scope').onchange=compare
+for(let x of ['repo','agent','kind','search'])$(x).oninput=filter
+$('reset').onclick=()=>{clear();task='django__django-11951';chosen='';filter()}
+$('export').onclick=()=>{let keys=['task','patch','agents','status','target','regression','passed'];let a=document.createElement('a')
+a.href=URL.createObjectURL(new Blob([[keys.join(','),...current.map(r=>keys.map(k=>r[k]).join(','))].join('\r\n')],{type:'text/csv'}));a.download='audit-selection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+compare();$('reset').click()
+</script></html>

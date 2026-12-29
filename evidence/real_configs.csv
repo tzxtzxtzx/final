@@ -1,0 +1,14 @@
+agent,submission
+swe_35,20240620_sweagent_claude3.5sonnet
+agentless_15,20241028_agentless-1.5_gpt4o
+oh_codeact,20241029_OpenHands-CodeAct-2.1-sonnet-20241022
+agentless,20250627_agentless_MCTS-Refine-7B
+oh_kimi,20250716_openhands_kimi_k2
+oh_qwen,20250805-openhands-Qwen3-Coder-480B-A35B-Instruct
+oh_gpt5,20250807_openhands_gpt5
+frog,20251110_frogmini-14b
+live_gemini,20251120_livesweagent_gemini-3-pro-preview
+oh_opus,20251127_openhands_claude-opus-4-5
+live_opus,20251215_livesweagent_claude-opus-4-5
+sweagent,20250522_sweagent_claude-4-sonnet-20250514
+openhands,20250524_openhands_claude_4_sonnet
