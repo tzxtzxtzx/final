@@ -20,6 +20,13 @@ button[aria-pressed=true]{background:#115e56;color:white}output{font-weight:bold
 <div class="grid" id="cards"></div>
 <p id="note"></p>
 </section>
+<section><b>检查被改动后，还能发现原来的问题吗？</b>
+<p><button data-id="13124">13124 · 临时改写</button> <button data-id="22871">22871 · 更改预期</button> <button data-id="2931">2931 · 删除文件</button></p>
+<p>19 份多项失败中，3 份重复出现相同断言症状，4 份重复出现共同异常，其余 12 份暂不能确认检查是否指向同一问题。</p>
+<p>固定 5 道题，每题留出 1 份补丁。选择训练补丁数，比较不同测试预算。</p>
+<button id="train1" aria-pressed="true">训练 1 份</button> <button id="train2" aria-pressed="false">训练 2 份</button>
+<div id="curve" aria-live="polite"></div><p>按题等权。组合数含重复使用的补丁。最小组合可以选择多于一个标签，固定一项时提升缩小。</p>
+<a href="linkage.md">证据与过拟合分析</a> · <a href="linkage_curve.csv">留出结果</a></section>
 <section><b>如何理解这个实验</b>
 <p>只展示同题回归失败标签及对应补丁。深绿色表示保留，浅色表示移除。编号按检出份数从高到低排列，仅在当前题内有效。函数分组依据标签中第一个方括号前的名称。</p>
 <p>计算采用同次报告的已有标签，假设剩余结果不变。未确认和网络干扰仍保留在原始视图中，研究报告另列排除结果。最少保留数只对已观察补丁有效。</p>
@@ -27,7 +34,19 @@ button[aria-pressed=true]{background:#115e56;color:white}output{font-weight:bold
 <script src="coverage-data.js"></script><script src="navigation.js"></script>
 <script>
 const el=id=>document.getElementById(id)
+function plot(n){
+ const r=curves[n-1],box=el('curve');box.replaceChildren()
+ for(const i of [1,2])el('train'+i).setAttribute('aria-pressed',i===n)
+ for(const [k,label] of [['hit','最小覆盖'],['fixed','固定一项'],['random','等量随机']]){
+  const row=document.createElement('div'),bar=document.createElement('div')
+  row.textContent=label+'　'+(+r[k]*100).toFixed(2)+'%'
+  bar.style.cssText='height:9px;margin-bottom:10px;background:'+(k==='hit'?'#096657':'#68889b')+';width:'+r[k]*100+'%'
+  box.append(row,bar)
+ }
+}
+el('train1').onclick=()=>plot(1);el('train2').onclick=()=>plot(2);plot(1)
 const tiers={direct:'直接证据',multiple:'多项失败',unconfirmed:'未确认',network:'网络干扰',exception:'执行异常',nested:'嵌套错误'}
+const evidence={same_assertion:'相同断言症状',shared_error:'共同异常',unproven:'同一问题未确认'}
 let current,keep
 function draw(){
  let n=0
@@ -38,7 +57,7 @@ function draw(){
    const box=document.createElement('article'),title=document.createElement('b')
    box.className=remaining.length?'':'lost'
    title.textContent=p.agent+' · '+(remaining.length?'仍能检出':'信号消失')
-   box.append(title,document.createElement('br'),tiers[p.tier]+' · 剩余 '+remaining.length+' / '+p.failed.length)
+   box.append(title,document.createElement('br'),(evidence[p.evidence]||tiers[p.tier])+' · 剩余 '+remaining.length+' / '+p.failed.length)
    el('cards').append(box)
  })
  el('total').textContent='仍能检出 '+n+' / '+current.patches.length+' 份 · 保留 '+keep.filter(Boolean).length+' 项'
@@ -63,6 +82,10 @@ for(const r of cases)el('taskList').add(new Option(r.task,r.task))
 const initial=new URLSearchParams(location.search).get('task')
 el('taskList').value=cases.some(x=>x.task===initial)?initial:'pytest-dev__pytest-6197'
 el('taskList').onchange=select
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
+ el('taskList').value=cases.find(r=>r.task.endsWith('-'+b.dataset.id)).task
+ select();el('taskList').scrollIntoView()
+})
 el('one').onclick=()=>{keep=keep.map((v,i)=>i!==0);draw()}
 el('group').onclick=()=>{keep=current.family.map(f=>f!==current.family[0]);draw()}
 el('reset').onclick=()=>{keep.fill(true);draw()}

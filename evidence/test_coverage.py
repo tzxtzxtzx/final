@@ -69,7 +69,7 @@ class CoverageTests(unittest.TestCase):
                          {'all':24,'some':2,'none':1,'no_peer':19})
 
     def test_view(self):
-        data=json.loads((OUT/'coverage-data.js').read_text(encoding='utf8').split('=',1)[1].strip()[:-1])
+        data=json.loads((OUT/'coverage-data.js').read_text(encoding='utf8').splitlines()[0].split('=',1)[1].strip()[:-1])
         self.assertEqual(data,build())
         self.assertEqual(len(data),34)
         self.assertEqual(sum(r['minimum'] for r in data),38)

@@ -1,6 +1,6 @@
 # 一项回归检查在什么条件下不可替代？
 
-[逐项切换演示](coverage.html) · [上一轮的断言与范围研究](scope.md) · [逐题结果](coverage_tasks.csv) · [敏感性表](coverage_sensitivity.csv)
+[后续研究 · 真实修改和留出验证](linkage.md) · [逐项切换演示](coverage.html) · [上一轮的断言与范围研究](scope.md) · [逐题结果](coverage_tasks.csv) · [敏感性表](coverage_sensitivity.csv)
 
 最能说明问题的是 pytest 6197。五份补丁都在同一处把应当是 Package 的父节点识别成 Session。只去掉这个检查，三份补丁失去最后的失败信号，两份仍会触发其他检查。**不可替代性取决于具体补丁、当前测试集合和需要保持的判断。**
 
