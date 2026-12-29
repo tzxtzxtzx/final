@@ -1,6 +1,6 @@
 # 一条通过记录能否对应到最终提交？
 
-[测试预期独立性](independence.md) · [负对照实验](independence.html) · [实际测试改动与过拟合核查](linkage.md) · [关键回归用例与补偿机制](coverage.md) · [逐项移除实验](coverage.html)
+[属性核查与反例实验](probes.md) · [测试预期独立性](independence.md) · [负对照实验](independence.html) · [实际测试改动与过拟合核查](linkage.md) · [关键回归用例与补偿机制](coverage.md) · [逐项移除实验](coverage.html)
 
 [非 Django 测试退化研究](scope.md) · [交互式用例删除与预期切换](scope.html)
 
