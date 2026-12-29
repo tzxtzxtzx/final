@@ -1,5 +1,7 @@
 # 基于执行轨迹的仓库级代码 Agent 成功与失败行为分析
 
+**[毕设全程梳理](docs/overview.md)** · 从两种 Agent 的修复行为比较读起，查看五个研究问题、主要结果、探索边界与收尾清单。
+
 [关键职责、等价归并与失败信号](evidence/signal.md) · [整体职责保留与贡献](evidence/whole.md) · [断言交互演示](evidence/whole.html) · [结构化职责与删除核查](evidence/duty.md) · [补偿、收紧与独立需求](evidence/semantic.md) · [AST 自动建模与补偿量化](evidence/autosmt.md) · [跨仓库求解与证据分层](evidence/transfer.md) · [划分演示](evidence/transfer.html) · [关联断言与补偿反例](evidence/joint.md) · [上下文与语义核查](evidence/context.md) · [多类型断言与真实修改](evidence/constraints.md) · [属性核查与反例实验](evidence/probes.md) · [测试预期独立性](evidence/independence.md) · [负对照实验](evidence/independence.html) · [实际测试改动与过拟合核查](evidence/linkage.md) · [关键回归用例与补偿机制](evidence/coverage.md) · [用例替代实验](evidence/coverage.html)
 
 [测试退化跨仓库核查](evidence/scope.md) · [回归检查交互对照](evidence/scope.html)
