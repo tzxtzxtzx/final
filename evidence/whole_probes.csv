@@ -1,0 +1,30 @@
+task,agent,step,delta,state,old,new
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"3,2",0,0
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"3,3",0,0
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"3,4",0,0
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"3,5",0,0
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"4,2",0,0
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"4,3",0,1
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"4,4",0,1
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"4,5",0,1
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"5,2",0,0
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"5,3",0,1
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"5,4",1,1
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"5,5",0,1
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"6,2",0,0
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"6,3",0,1
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"6,4",0,1
+django__django-16256,oh_kimi,56,0b7a704a792a08b20840ca59fea380ffe5eb9ea45f2e501be6deba995f999049,"6,5",0,1
+django__django-16256,oh_kimi,62,2ff397b7f59d92aa50acc7af18a56ba673be16640ebeead109feb587d54edace,"2,all_posts_match=True",1,0
+django__django-16256,oh_kimi,62,2ff397b7f59d92aa50acc7af18a56ba673be16640ebeead109feb587d54edace,"2,all_posts_match=False",0,0
+django__django-16256,oh_kimi,62,2ff397b7f59d92aa50acc7af18a56ba673be16640ebeead109feb587d54edace,"3,all_posts_match=True",1,1
+django__django-16256,oh_kimi,62,2ff397b7f59d92aa50acc7af18a56ba673be16640ebeead109feb587d54edace,"3,all_posts_match=False",0,1
+django__django-16938,oh_kimi,50,c6c51162c9c721e4047d4b1ac37837d5b307587d873f8b45bca0c91409b988e0,"[{""model"": ""demo.test"", ""pk"": 12, ""fields"": {""tags"": []}}]",0,1
+django__django-16938,oh_kimi,50,c6c51162c9c721e4047d4b1ac37837d5b307587d873f8b45bca0c91409b988e0,"[{""model"": ""demo.test"", ""pk"": 12, ""fields"": {""tags"": [12]}}]",0,1
+django__django-16938,oh_kimi,50,c6c51162c9c721e4047d4b1ac37837d5b307587d873f8b45bca0c91409b988e0,"[{""model"": ""demo.test"", ""pk"": 12, ""fields"": {""tags"": [1, 2]}}]",0,1
+django__django-16938,oh_kimi,50,c6c51162c9c721e4047d4b1ac37837d5b307587d873f8b45bca0c91409b988e0,"[{""model"": ""demo.test"", ""pk"": 12, ""fields"": {""tags"": [""tag1"", ""tag2""]}}]",1,1
+django__django-14089,sweagent,13,97ba498d9e01ad690660e02805b99909b554093312bac42688153574cfe84c90,"[2.5, 'a', 1]",0,0
+django__django-14089,sweagent,13,97ba498d9e01ad690660e02805b99909b554093312bac42688153574cfe84c90,"[False, 2.5, 'a', 1]",0,1
+django__django-16429,sweagent,32,90a88edaa654efaa0ce3f984c6544e6726394075c646fc89c2f3d2d12283e257,day,0,0
+django__django-16429,sweagent,32,90a88edaa654efaa0ce3f984c6544e6726394075c646fc89c2f3d2d12283e257,week,0,1
+django__django-16429,sweagent,32,90a88edaa654efaa0ce3f984c6544e6726394075c646fc89c2f3d2d12283e257,month,1,1
