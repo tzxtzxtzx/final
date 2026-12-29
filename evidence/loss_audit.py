@@ -3,7 +3,18 @@ from collections import defaultdict
 from benchmark import load,write
 
 
-def audit(a,b):
+def support_checks(a,b):
+    keys={k for k in set(a)|set(b) if k.startswith('m')}
+    valid=[{k for k in keys if x.get(k) in {'F','P','E'}} for x in (a,b)]
+    reasons=[]
+    if valid[0]!=valid[1]:
+        reasons.append('different_support')
+    if not any(a[k] in {'P','F'} and b[k] in {'P','F'} for k in valid[0]&valid[1]):
+        reasons.append('no_completed_pair')
+    return reasons
+
+
+def audit(a,b,*,legacy=False):
     valid={'F','P','E'}
     common=sorted(k for k in a.keys() & b.keys() if k.startswith('m') and a[k] in valid and b[k] in valid)
     flags=[]
@@ -28,6 +39,11 @@ def audit(a,b):
         flags.append('mutant_lost')
     strict=(same and 'submission_signal_lost' in flags and
             not set(flags).intersection({'reference_review','skip_change','execution_review'}))
+    if not legacy:
+        reasons=support_checks(a,b)
+        strict=strict and not reasons
+        if common:
+            flags.extend(reasons)
     return dict(ref=a['ref']+b['ref'],base=a['base']+b['base'],submission=a['agent']+b['agent'],
                 sizes=a['tests']+'>'+b['tests'],skips=a['skipped']+'>'+b['skipped'],
                 modes='|'.join(common),A=''.join(a[k] for k in common),B=''.join(b[k] for k in common),

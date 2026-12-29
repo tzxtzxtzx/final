@@ -25,7 +25,7 @@ if __name__=='__main__':
         with open(out,'x',encoding='utf8') as f:
             json.dump(data,f)
     else:
-        data = compact(load('snapshots')+load('check_calls'))
+        data = compact(load('snapshots')+load('check_calls')+load('replicate_calls'))
         for r in load('switches'):
             data[r['task']]['pairs'].append([r['prior'],r['step']])
         (OUT/'audit-data.js').write_text('const archive='+json.dumps(data,separators=(',',':'))+';\n',encoding='utf8')

@@ -1,5 +1,7 @@
 # 一条通过记录能否对应到最终提交？
 
+[第二次留出验证](replication.md) · [四方评审及修订](review_round.md) · [逻辑对照与穷举实验](finite.md) · [交互演示](finite.html)
+
 [论文第六章补充复核](review15.md) · [离线查看 15 对轨迹与 23 对交叉记录](review15.html)
 
 [15851 的参数顺序反转与变异计分核查](oracle.md)

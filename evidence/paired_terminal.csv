@@ -1,0 +1,15 @@
+task,step,status,summary,stable,source,tests,both
+django__django-11149,100,success,pass,1,1,1,1
+django__django-11433,51,target_only,pass,1,1,1,1
+django__django-12143,38,success,pass,1,1,1,1
+django__django-13343,60,success,pass,1,1,1,1
+django__django-13512,53,target_only,pass,1,1,1,1
+django__django-13568,54,success,pass,1,1,1,1
+django__django-13794,54,target_only,pass,1,1,1,1
+django__django-14434,40,success,pass,1,1,1,1
+django__django-14539,69,success,pass,1,1,1,1
+django__django-15563,96,success,pass,1,1,1,1
+pytest-dev__pytest-5840,68,target_only,pass,1,1,1,1
+scikit-learn__scikit-learn-25102,62,target_only,pass,1,1,1,1
+sphinx-doc__sphinx-7910,71,success,pass,1,1,1,1
+sphinx-doc__sphinx-9658,120,success,pass,1,1,1,1

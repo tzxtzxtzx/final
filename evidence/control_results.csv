@@ -1,0 +1,17 @@
+case,expected,original,guarded,checks
+C01,1,1,1,
+C02,0,0,0,
+C03,0,0,0,
+C04,0,0,0,
+C05,0,0,0,
+C06,0,0,0,
+C07,0,0,0,no_completed_pair
+C08,0,1,0,different_support
+C09,0,1,0,no_completed_pair
+C10,0,0,0,
+C11,0,0,0,
+C12,1,1,1,
+C13,1,1,1,
+C14,0,0,0,
+C15,0,0,0,
+C16,0,0,0,

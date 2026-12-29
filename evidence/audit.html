@@ -13,7 +13,7 @@ tr.mark{background:#edf5f7}.bad{color:#a13f1c}section{overflow:auto}footer{font-
 <small>SWE-agent　/　离线审计</small><h1>这次通过，测的是提交版本吗？</h1>
 <a href="review15.html">查看第六章测试变化复核</a>
 <p>选择轨迹，对照每次调用的源码和测试目录。只展示有可读通过或失败摘要的调用。</p>
-<nav><select id="group" aria-label="样本"><option value="">全部样本</option><option value="fresh">留出验证</option><option value="prior">补充观察</option><option value="original">原始开发</option><option value="extension">扩展开发</option></select>
+<nav><select id="group" aria-label="样本"><option value="">全部样本</option><option value="replication">第二次留出</option><option value="fresh">首次留出</option><option value="prior">补充观察</option><option value="original">原始开发</option><option value="extension">扩展开发</option></select>
 <input id="search" placeholder="搜索题号或仓库" aria-label="搜索"><select id="task" aria-label="轨迹"></select></nav>
 <div style="margin-top:12px"><button onclick="demo('scikit-learn__scikit-learn-13124')">同命令反转 · 13124</button> <button onclick="demo('django__django-14089')">减少误收 · 14089</button> <button onclick="demo('pylint-dev__pylint-4970')">增加漏收 · 4970</button></div><article><b id="stats"></b><div id="pairs"></div><div id="steps"></div>
 <section><table><thead><tr><th>步骤</th><th>摘要</th><th>源码</th><th>测试目录</th><th>其他</th><th>双范围一致</th><th>规则保留</th></tr></thead><tbody></tbody></table></section>

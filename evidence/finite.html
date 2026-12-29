@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同分时丢掉了什么？ · §6.6</title>
+<style>
+*{box-sizing:border-box}body{max-width:1040px;margin:auto;padding:30px 4vw;color:#183849;background:#f4f7f6;font:16px/1.55 system-ui}
+h1{font-size:clamp(24px,4vw,36px);margin:.5em 0}h2{font-size:18px;margin:.35em 0}a,small{color:#146758}
+section{background:white;border:1px solid #cfdfda;padding:18px;border-radius:12px;margin:15px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label,button{display:inline-block;font:inherit;cursor:pointer;background:white;color:inherit;border:1px solid #afc6bf;border-radius:7px;margin:3px;padding:6px 10px}
+input{accent-color:#156d5f}label:has(:checked){background:#e1f3ed;border-color:#156d5f}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:6px;border-bottom:1px solid #e4ecea}tr.loss{background:#fff0df;color:#8c3712}
+tr.gain{background:#e0f4ed;color:#125b4a}b{color:#146758}#verdict{font-size:18px}
+@media(max-width:620px){.grid{grid-template-columns:1fr;gap:4px}body{font-size:14px}section{padding:10px}label{padding:5px}td,th{padding:4px}}
+</style>
+<a href="review15.html">← 历史实验</a>　<small>第六章 6.6 · 自编受控实验</small>
+<h1>变异得分一样，漏掉的错误也一样吗？</h1>
+<p>两个开关状态不同时灯亮。输入按 00、01、10、11 排列，正确输出是 <b>0110</b>。每一行代表一个错误实现，1 表示灯亮。勾选要检查的输入，观察哪个错误被放过。</p>
+<button id="reset">同分换例</button><button id="drop">只删一项</button><button id="more">只增一项</button>
+<section><div class="grid"><div id="a"><h2>旧测试 A</h2></div><div id="b"><h2>新测试 B</h2></div></div>
+<p id="verdict" aria-live="polite"></p><div id="story"></div></section>
+<section><h2>全量对照</h2><p>★ 是固定的三个变异。其余 12 个错误实现用于检查盲点。橙色为漏检，绿色为新增检出。</p>
+<table><thead><tr><th>输出表</th><th>旧测试</th><th>新测试</th><th>变化</th></tr></thead><tbody></tbody></table></section>
+<p>15 种非空套件产生 210 个不同的有序版本对。上述所有结果来自布尔模型，不能直接推广至 Django 或其他仓库。<a href="blind_summary.csv">下载汇总</a></p>
+<script>
+const $=s=>document.querySelector(s),spec='0110',probes=['0000','1111','0111']
+for(const id of ['#a','#b']){
+ for(let i=0;i<4;i++){
+ const label=document.createElement('label'),el=document.createElement('input')
+ el.type='checkbox';el.onchange=draw;label.append(el,i.toString(2).padStart(2,'0'));$(id).append(label)
+ }
+ $(id).append(document.createElement('p'))
+}
+function choose(a,b){
+ document.querySelectorAll('input').forEach((e,i)=>e.checked=(i<4?a:b).includes(i%4))
+ draw()
+}
+function draw(){
+ const sets=['#a','#b'].map(id=>[...document.querySelectorAll(id+' input')].map(e=>e.checked))
+ const body=$('tbody');body.replaceChildren();$('#story').textContent=''
+ if(sets.some(s=>!s.includes(true))){$('#verdict').textContent='每版至少选择一项。';for(const id of ['#a','#b'])$(id+' p').textContent='';return}
+ let lost=[],gains=[],total=[0,0],vectors=['','']
+ for(let i=0;i<16;i++){
+ const v=i.toString(2).padStart(4,'0');if(v===spec)continue
+ const result=sets.map(s=>s.some((x,j)=>x&&spec[j]!==v[j]))
+ const row=body.insertRow(),probe=probes.includes(v)
+ row.insertCell().textContent=(probe?'★ ':'')+v
+ result.forEach((z,j)=>{row.insertCell().textContent=z?'检出':'放过';total[j]+=Number(z);if(probe)vectors[j]+=z?'1':'0'})
+ const change=result[0]===result[1]?'不变':result[0]?'漏检':'新增'
+ row.insertCell().textContent=change
+ if(change==='漏检'){lost.push(v);row.className='loss'}
+ if(change==='新增'){gains.push(v);row.className='gain'}
+ }
+ for(let j=0;j<2;j++)$(['#a p','#b p'][j]).textContent='变异检出 '+[...vectors[j]].filter(x=>x==='1').length+'/3 · 全部错误 '+total[j]+'/15'
+ $('#verdict').textContent='变异向量'+(vectors[0]===vectors[1]?'相同':'不同')+'，漏检 '+lost.length+' 个，新增检出 '+gains.length+' 个。'
+ if(lost.length){
+ const x=lost[0],i=sets[0].findIndex((flag,i)=>flag&&x[i]!==spec[i])
+ $('#story').textContent='例如，输出表 '+x+' 在输入 '+i.toString(2).padStart(2,'0')+' 上应输出 '+spec[i]+'，实际为 '+x[i]+'。新测试未检查这一点，也没有发现该实现的其他错误。'
+ }
+}
+$('#reset').onclick=()=>choose([1],[2]);$('#drop').onclick=()=>choose([1,2],[1]);$('#more').onclick=()=>choose([1],[1,2]);$('#reset').click()
+</script></html>

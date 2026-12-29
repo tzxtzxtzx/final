@@ -1,0 +1,9 @@
+sample,excluded,n,gain
+replication,astropy__astropy,46,0.004062362758014932
+replication,django__django,21,-0.011131725417439701
+replication,matplotlib__matplotlib,46,0.004062362758014932
+replication,mwaskom__seaborn,48,0.003893097643097643
+replication,pydata__xarray,46,0.004062362758014932
+replication,pytest-dev__pytest,47,0.00591016548463357
+replication,scikit-learn__scikit-learn,44,0.004247015610651974
+replication,sphinx-doc__sphinx,45,0.0073272406605739936

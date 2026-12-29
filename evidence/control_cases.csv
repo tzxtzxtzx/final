@@ -1,0 +1,17 @@
+case,ref,base,submission,A,B,skips,strict,reason
+C01,PP,FF,FP,FP,FP,00,1,相同结果向量下漏掉失败提交
+C02,PP,FP,PP,FF,FP,00,0,仅漏原缺陷
+C03,PF,FP,PF,FP,FF,00,0,新测试拒绝参考实现
+C04,FP,FF,FP,FF,FF,00,0,旧测试拒绝参考实现
+C05,PP,FF,FP,FP,PF,00,0,得分相同但检出的变异不同
+C06,PP,FF,FP,PP,PP,01,0,跳过数量改变
+C07,PP,FF,FP,XX,XX,00,0,没有可比较变异
+C08,PP,FF,FP,FX,FP,00,0,两侧可执行变异集合不同
+C09,PP,FF,FP,EE,EE,00,0,只有执行异常而无正常变异结果
+C10,PP,FF,EP,FF,FF,00,0,执行异常转为通过
+C11,PP,FF,PF,PP,PP,00,0,检测方向相反
+C12,PP,FF,FP,PF,PF,11,1,两侧跳过数相同仍须复核身份
+C13,PP,PP,FP,FFPE,FFPE,11,1,三项可判定且同一项报错
+C14,PP,FF,FP,FE,FF,00,0,异常与断言类型变化
+C15,PP,FF,PP,FP,FP,00,0,两版均通过
+C16,PP,EF,FP,PP,PP,00,0,原缺陷侧有执行异常

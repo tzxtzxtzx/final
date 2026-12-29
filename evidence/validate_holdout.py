@@ -51,14 +51,14 @@ def evaluate(t, rows):
     return out
 
 
-def main():
+def main(groups=GROUPS, prefix='check', inputs=files):
     manifest, calls, tasks, results, drops = [], [], [], [], []
     used = {r['instance_id'] for r in LEGACY}
-    for group, ids in GROUPS.items():
+    for group, ids in groups.items():
         for t in ids:
             assert t not in used
             used.add(t)
-            (p,_),(q,_) = files(t)
+            (p,_),(q,_) = inputs(t)
             hashes = [digest(f.read_bytes()) if f.exists() else '' for f in (p,q)]
             status = 'missing'
             rows = []
@@ -95,7 +95,7 @@ def main():
             drops.append(dict(sample=group,excluded=repo,n=len(rem),gain=mean(rem) if rem else ''))
     for name, data in zip(('inputs','calls','tasks','metrics','omit'),(manifest,calls,tasks,results,drops)):
         if data:
-            write('check_'+name+'.csv',data)
+            write(prefix+'_'+name+'.csv',data)
 
 
 if __name__=='__main__':
