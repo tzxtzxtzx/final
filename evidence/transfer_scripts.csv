@@ -1,0 +1,8 @@
+task,agent,step,projection,status,feasible,blocked,escape,reject
+matplotlib__matplotlib-22719,sweagent,32,type_omitted,escape,sat,unsat,sat,unsat
+matplotlib__matplotlib-24149,openhands,50,bar_positions,partial,sat,sat,sat,unsat
+matplotlib__matplotlib-24870,sweagent,29,level_count,escape,sat,unsat,sat,unsat
+pydata__xarray-6599,sweagent,42,dtype_unit,escape,sat,unsat,sat,unsat
+sphinx-doc__sphinx-8595,sweagent,57,output_text,unknown,sat,sat,unknown,sat
+sphinx-doc__sphinx-8595,sweagent,58,output_text,changed,sat,sat,sat,sat
+sympy__sympy-22456,openhands,77,rendered_tuple,complete,sat,sat,unsat,unsat

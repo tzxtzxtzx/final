@@ -1,0 +1,14 @@
+task,source,agent,step,projection,solver,decision,level,scope
+pylint-dev__pylint-8898,trace,oh_kimi,47,test_csv_regex_multiple_with_commas,complete,complete_projected,E2,正则文本和顺序，未证明编译对象等价
+pylint-dev__pylint-8898,trace,oh_kimi,47,test_csv_regex_with_commas_quoted,complete,complete_projected,E2,正则文本和顺序，未证明编译对象等价
+scikit-learn__scikit-learn-13124,trace,sweagent,36,folds,partial,partial,E5,历史同源码恢复检查后失败，见 linkage 与 loss_audit，未提交测试编辑
+sphinx-doc__sphinx-7440,trace,openhands,87,tuple_membership,changed,changed,E3,两个术语对象投影要求互换，未证明哪个投影可达
+sympy__sympy-16597,log_patch,openhands,1,oo.is_irrational,changed,changed,E4,参考要求 irrational=False，向量满足改后检查但违背参考，属性可达性未知
+sympy__sympy-16597,log_patch,openhands,2,mm.is_irrational,changed,changed,E4,参考要求 irrational=False，向量满足改后检查但违背参考，属性可达性未知
+matplotlib__matplotlib-22719,outside,sweagent,32,type_omitted,escape,escape,E3,空元组通过长度检查，旧检查要求列表
+matplotlib__matplotlib-24149,outside,openhands,50,bar_positions,partial,partial,E3,固定首项非数值，后两项均有限仍可能不同于旧坐标
+matplotlib__matplotlib-24870,outside,sweagent,29,level_count,escape,escape,E3,三个等高线级别满足新检查，旧检查要求五个
+pydata__xarray-6599,outside,sweagent,42,dtype_unit,escape,escape,E3,同为时间间隔类型，毫秒与秒不同
+sphinx-doc__sphinx-8595,outside,sweagent,57,output_text,unknown,stronger,E2,子串传递性证明无遗漏，但仅含短名称的输出被误拒的可能性增加
+sphinx-doc__sphinx-8595,outside,sweagent,58,output_text,changed,changed,E3,example.foo() bar() 满足新条件但违反原禁止项
+sympy__sympy-22456,outside,openhands,77,rendered_tuple,complete,complete_projected,E2,长度和渲染文本，元素原始类型与对象相等性未知

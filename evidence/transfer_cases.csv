@@ -1,0 +1,13 @@
+unit,task,source,agent,step,projection,kind,status,feasible,blocked,escape,reject,detail
+138,pylint-dev__pylint-8898,trace,oh_kimi,47,test_csv_regex_multiple_with_commas,normalized_text,complete,sat,sat,unsat,unsat,2
+138,pylint-dev__pylint-8898,trace,oh_kimi,47,test_csv_regex_multiple_with_commas,drop_index,partial,sat,sat,sat,unsat,0
+138,pylint-dev__pylint-8898,trace,oh_kimi,47,test_csv_regex_multiple_with_commas,drop_index,partial,sat,sat,sat,unsat,1
+138,pylint-dev__pylint-8898,trace,oh_kimi,47,test_csv_regex_multiple_with_commas,stronger_contract,partial,sat,sat,sat,unsat,
+138,pylint-dev__pylint-8898,trace,oh_kimi,47,test_csv_regex_with_commas_quoted,normalized_text,complete,sat,sat,unsat,unsat,1
+138,pylint-dev__pylint-8898,trace,oh_kimi,47,test_csv_regex_with_commas_quoted,drop_index,escape,sat,unsat,sat,unsat,0
+138,pylint-dev__pylint-8898,trace,oh_kimi,47,test_csv_regex_with_commas_quoted,stronger_contract,partial,sat,sat,sat,unsat,
+146,scikit-learn__scikit-learn-13124,trace,sweagent,36,folds,stable_output,partial,sat,sat,sat,unsat,"{""blocked"": [[3, 4], [3, 4]], ""escape"": [[2, 4], [2, 3]]}"
+146,scikit-learn__scikit-learn-13124,trace,sweagent,36,folds,independent_baseline,complete,sat,sat,unsat,unsat,
+163,sphinx-doc__sphinx-7440,trace,openhands,87,tuple_membership,replacement,changed,sat,sat,sat,sat,
+258,sympy__sympy-16597,log_patch,openhands,1,oo.is_irrational,attribute_vector,changed,sat,sat,sat,sat,22
+259,sympy__sympy-16597,log_patch,openhands,2,mm.is_irrational,attribute_vector,changed,sat,sat,sat,sat,19

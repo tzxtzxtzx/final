@@ -1,0 +1,5 @@
+extras,smt,reason,secondary
+has=a|has=ab|absent=b,unknown,ab contains b,empty
+has=a|has=ba|absent=b,unknown,ba contains b,empty
+has=b|has=ab|absent=a,unknown,ab contains a,empty
+has=b|has=ba|absent=a,unknown,ba contains a,empty

@@ -1,0 +1,10 @@
+case,status,feasible,blocked,escape,reject
+integer_bounds,complete,sat,sat,unsat,unsat
+integer_gap,partial,sat,sat,sat,unsat
+bool_fields,complete,sat,sat,unsat,unsat
+bool_missing,escape,sat,unsat,sat,unsat
+list_shape,complete,sat,sat,unsat,unsat
+dict_key_missing,partial,sat,sat,sat,unsat
+dict_key_count,complete,sat,sat,unsat,unsat
+conflict,empty,unsat,sat,unsat,sat
+swap,changed,sat,unsat,sat,sat

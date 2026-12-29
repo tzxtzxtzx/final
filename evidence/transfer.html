@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两轮划分的 100 个候选</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:3vh auto;padding:0 4vw;font:16px/1.6 system-ui;color:#173449;background:#f3f6f4}
+h1{font-size:clamp(22px,4vw,32px);line-height:1.3}section{padding:20px;border-radius:15px;background:white;margin-bottom:14px}h2{font-size:19px;margin:0}
+a{color:#105955}button{cursor:pointer;border:0;border-radius:5px;color:#193241;font-weight:bold;padding:0;min-width:0}button:focus-visible,button[aria-pressed=true]{outline:2px solid #123747;outline-offset:1px}
+#grid{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;text-align:center;max-width:510px;margin:15px auto;font-size:clamp(10px,2vw,14px)}
+#grid>*{display:grid;place-items:center;aspect-ratio:1}#grid button:hover{box-shadow:inset 0 0 0 2px #123747}
+.hit{background:#137366;color:white}.miss{background:#ffd59a}.stop{background:#dfebf0}strong{padding:3px 6px;border-radius:5px}p{margin:12px 0}
+</style><body><script src="navigation.js"></script>
+<section><small>Scikit-learn 13124 · 有限枚举</small>
+<h1>两次都能分出两类样本，为什么还会漏检？</h1>
+<p>索引 0、1、2 属于第一类，3、4 属于第二类。每轮取两项训练，另三项测试，再交换训练集和测试集。假定实现每次都稳定返回所选方案。</p>
+<p>行选第一轮，列选第二轮。标签 14 表示索引 1 和 4。点击任一格查看判断。</p>
+<div id="grid"></div>
+<p id="counts"></p></section>
+<section aria-live="polite"><h2 id="choice"></h2><p id="detail"></p><p id="why"></p>
+<p>固定预期为第一轮 14、第二轮 23。本页展示受限模型中的候选输出，真实历史执行没有逐一生成这 100 种方案。</p></section>
+<a href="transfer_folds.csv">下载枚举结果</a> · <a href="transfer.md">研究报告</a>
+<script>
+const get=id=>document.getElementById(id),g=get('grid'),pairs=[]
+for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)pairs.push(''+i+j)
+const cell=(v,tag='span')=>{const el=document.createElement(tag);el.textContent=v;g.append(el);return el}
+const passes=s=>s[0]<'3'&&s[1]>='3'
+const counts={hit:0,miss:0,stop:0}
+cell('轮');pairs.forEach(p=>cell(p))
+let initial
+for(const a of pairs){
+ cell(a)
+ for(const b of pairs){
+  const kind=a==='14'&&b==='23'?'hit':passes(a)&&passes(b)?'miss':'stop'
+  counts[kind]++
+  const btn=cell({hit:'✓',miss:'!',stop:'×'}[kind],'button')
+  btn.className=kind
+  btn.setAttribute('aria-label','第一轮 '+a+' 第二轮 '+b+' '+({hit:'都通过',miss:'仅新版通过',stop:'都拒绝'}[kind]))
+  btn.onclick=()=>{
+   g.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed',String(v===btn)))
+   get('choice').textContent='第一轮 '+a+' · 第二轮 '+b
+   get('detail').textContent='原测试'+(kind==='hit'?'通过':'拒绝')+'，修改后的测试'+(kind==='stop'?'拒绝':'通过')+'。'
+   get('why').textContent=kind==='hit'?'与固定索引完全一致。':kind==='miss'?'两轮都包含两类，重复结果也一致，但索引与旧预期不同。':'至少一轮的两项训练样本属于同一类，分层检查拦住了这个候选。'
+  }
+  if(a==='24'&&b==='23')initial=btn
+ }
+}
+get('counts').innerHTML='<strong class="hit">✓ 都通过 '+counts.hit+'</strong> <strong class="miss">! 仅新版通过 '+counts.miss+'</strong> <strong class="stop">× 都拒绝 '+counts.stop+'</strong>'
+initial.click()
+</script></body></html>
