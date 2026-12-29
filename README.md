@@ -54,7 +54,7 @@
 
 [毕业论文初稿（Word）](thesis/draft.docx) · [在线阅读（Markdown）](thesis/draft.md)
 
-初稿含中英文摘要、七章正文、参考文献和三个附录。首轮分析对应提交 0878e64。现已根据[模拟复核](docs/simulated-review.md)修正 6 处漏报和 1 处误报，重跑全部 120 条轨迹。封面未写入个人信息，版式待与学校模板核对。第六章分析定位接近却仍然失败的原因，并核对测试版本与断言恢复证据。附录 C 保留十组同题案例。已有 AI 辅助复核，真人独立审计尚未完成。
+初稿含中英文摘要、七章正文、参考文献和四个附录。首轮分析对应提交 0878e64。现已根据[模拟复核](docs/simulated-review.md)修正 6 处漏报和 1 处误报，重跑全部 120 条轨迹。封面未写入个人信息，版式待与学校模板核对。第六章分析定位接近却仍然失败的原因，并核对测试版本与断言恢复证据。表 5-3 和表 5-6 分别比较首次编辑时点与新增文件对同题排序的影响。附录 C 保留十组同题案例，附录 D 收录构造实验。已有 AI 辅助复核，真人独立审计尚未完成。
 
 本项目分析 SWE-agent 与 OpenHands 在 SWE-bench Verified 上的公开执行轨迹。研究重点是统一事件格式、比较成功与失败轨迹的行为特征、核对修复位置，并检查两种 Agent 的表现是否一致。
 
@@ -90,7 +90,7 @@
 
 ## 论文统计结果
 
-[研究贡献与答辩准备](docs/innovation.md)另附[同题指标口径对照](review/paired_definitions.csv)，属论文 edebd02 之后的探索性分析。在根目录运行 `python review/paired_definitions.py` 可单独复算。
+[研究贡献与答辩准备](docs/innovation.md)另附[同题指标口径对照](review/paired_definitions.csv)，其中两种文件口径的配对结果已收入论文表 5-6。在根目录运行 `python review/paired_definitions.py` 可单独复算。
 
 [分析报告与四幅论文图](docs/statistics.md) · [300 dpi PNG 和矢量 PDF](results/statistics/figures) · [分组描述统计](results/statistics/descriptive.csv) · [主检验及稳健性检验](results/statistics/tests.csv) · [同题配对检验](results/statistics/paired.csv)
 
