@@ -1,0 +1,16 @@
+agent,task,first,second,old,new,failures
+openhands,django__django-13346,105,115,74,75,test_key_transform_in_lookup
+openhands,django__django-11999,32,52,4,5,test_get_display_override
+openhands,django__django-15695,51,61,1,1,test_rename_index_unnamed_index
+openhands,django__django-15695,84,86,1,1,test_rename_index_unnamed_index
+openhands,django__django-12039,46,54,28,38,test_str_with_suffixes|test_str_with_suffixes|test_str_with_suffixes|test_str_with_multiple_columns_mixed_suffixes|test_str_with_opclasses_no_suffix
+openhands,django__django-12276,36,44,2,3,test_use_required_attribute
+openhands,django__django-11239,36,38,5,8,test_ssl_certificate|test_ssl_certificate_partial
+openhands,django__django-14140,29,45,15,17,test_deconstruct_with_exists_object|test_deconstruct_with_non_subscriptable_object
+oh_kimi,django__django-16333,60,65,1,1,test_save_m2m_fields
+oh_kimi,django__django-15851,31,34,10,10,test_parameters
+oh_kimi,django__django-14315,36,42,10,10,test_nopass|test_parameters
+oh_kimi,django__django-16899,22,26,56,56,test_nonexistent_field|test_nonexistent_field_on_inline
+oh_kimi,django__django-13933,32,41,23,23,test_basics|test_clean_model_instance
+oh_kimi,django__django-16032,76,87,81,82,test_annotation_and_alias_filter_in_subquery_variations
+oh_kimi,django__django-10973,20,28,6,6,test_accent|test_basic|test_column|test_escape_characters|test_nopass|test_sigint_handler
