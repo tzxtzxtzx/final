@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>测试预期独立性实验</title>
+<style>
+*{box-sizing:border-box}body{max-width:1050px;margin:3vh auto;padding:0 4vw;color:#173449;background:#f3f6f4;font:16px/1.65 system-ui}
+section{padding:clamp(12px,3vw,30px);background:white;border-radius:16px;margin-bottom:20px}h1,h2{line-height:1.35;margin-top:0}
+a{color:#125958}select{padding:8px;max-width:100%;border-radius:6px;color:inherit;font:inherit}table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid #dfe6eb;padding:9px}td:last-child{font-weight:bold}
+.bad{background:#fff1e4;color:#913300}.good{color:#006353}small{color:#536573}#summary{font-weight:600}
+</style><body>
+<section><small>历史记录 · Sphinx</small><h1>两条测试都转绿，哪条还认得错误？</h1>
+<label>同题对照 <select id="task"><option>10435</option><option>10449</option></select></label>
+<p id="explain"></p>
+<table><thead><tr><th>断言版本</th><th>参考输出</th><th>偏差输出</th><th>官方整题</th></tr></thead>
+<tbody><tr><td>原版</td><td>拒绝</td><td>拒绝</td><td>—</td></tr>
+<tr><td>OpenHands</td><td class="good">接受</td><td class="good">拒绝</td><td>通过</td></tr>
+<tr><td>oh_kimi</td><td class="bad">拒绝</td><td class="bad">接受</td><td>失败</td></tr></tbody></table>
+<p>两题的判定模式相同。前两列来自断言的静态比较，整题来自历史评测，两个 Agent 的源码有差异。</p>
+<a href="independence_pairs.csv">下载四种输出的完整比较</a></section>
+<section><small>构造实验 · 独立数学判据</small><h2>切换生成预期的基线，保持候选输出不变</h2>
+<p>要求返回方程 n² = 1 的全部整数根，每个恰好一次，顺序不限。试试“基线直接作预期”，再试“只检查长度和零和”。</p>
+<label>判定方式 <select id="rule"></select></label><p><label>基线输出 <select id="base"><option value="b0">−1, 1（正确）</option><option value="b1">−1, 2（错误）</option></select></label></p>
+<table><thead><tr><th>候选输出</th><th>数学要求</th><th>测试判断</th><th>结果</th></tr></thead><tbody id="matrix"></tbody></table>
+<p id="summary" aria-live="polite"></p><small>橙色表示本次判断与数学要求冲突。五项都符合仅代表本组未发现反例。</small></section>
+<a href="independence.md">研究说明</a> · <a href="independence_cases.csv">真实修改核查表</a> · <a href="independence_controls.csv">构造实验数据</a>
+<script src="navigation.js"></script><script src="independence_data.js"></script>
+<script>
+const get=id=>document.getElementById(id)
+const probes=[['roots','−1, 1',1],['empty','空序列',0],['near','−1, 2',0],['reverse','1, −1',1],['symmetric','−2, 2',0]]
+controls.forEach(r=>get('rule').add(new Option(r.label,r.rule)))
+get('rule').value='recompute'
+function draw(){
+ get('explain').textContent=get('task').value==='10435'?'参考输出将 % 放在换行之前，偏差输出将它放在换行之后。两次编辑分别在第 51、36 步。':'参考输出删除类的返回类型并保留参数说明，偏差输出连参数说明一起删除。两次编辑分别在第 62、55 步。'
+ const row=controls.find(r=>r.rule===get('rule').value)
+ get('matrix').replaceChildren()
+ let errors=0
+ for(const [key,text,expected] of probes){
+  const a=row[get('base').value+'_'+key],tr=get('matrix').insertRow()
+  if(a!==expected) errors++
+  tr.className=a===expected?'good':'bad'
+  for(const s of [text,expected?'接受':'拒绝',a?'接受':'拒绝',a===expected?'符合':a?'漏检':'误拒'])tr.insertCell().textContent=s
+ }
+ get('summary').textContent='两种基线下的判断'+(row.dependent?'会变化':'相同')+'。当前有 '+errors+' 项冲突。'
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw)
+draw()
+</script></body></html>

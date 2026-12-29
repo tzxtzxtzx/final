@@ -1,7 +1,7 @@
 (()=>{
 const nav=document.createElement('div')
 nav.style.cssText='display:flex;flex-wrap:wrap;gap:6px;padding-bottom:16px;border-bottom:1px solid #cedcdb;margin-bottom:18px'
-const links=[['index','审计首页'],['audit','版本归属'],['review15','测试变化'],['field','真实补丁'],['scope','范围与断言'],['coverage','用例替代'],['finite','同分实验'],['../thesis/defense','开题答辩']]
+const links=[['index','审计首页'],['audit','版本归属'],['review15','测试变化'],['field','真实补丁'],['scope','范围与断言'],['coverage','用例替代'],['independence','预期核查'],['finite','同分实验'],['../thesis/defense','开题答辩']]
 const here=location.pathname.split('/').pop().replace('.html','')
 for(const [page,name] of links){
  const a=document.createElement('a');a.textContent=name;a.href=page+'.html';a.dataset.page=page
