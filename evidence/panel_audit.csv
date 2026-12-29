@@ -1,0 +1,13 @@
+task,patch,match,status,decision,A_agent,A_base,A_ref,A_skipped,A_detected,A_eligible,A_rate,B_agent,B_base,B_ref,B_skipped,B_detected,B_eligible,B_rate,G_agent,G_base,G_ref,G_skipped,G_detected,G_eligible,G_rate
+django__django-11239,869c569dc75589dceb1a8a608b91ec5b6a3a01a4bde3955e9757821735f741bd,patch_sha256,success,success_control,P,P,P,0,0,4,0.0,P,F,P,0,4,4,1.0,P,F,P,0,4,4,1.0
+django__django-11820,ae31f09f583b9c059dd53e3491df3058a5c343d4fc1ad1a053fe8ccb3dec74af,patch_sha256,failure,both_pass,P,P,P,0,0,0,,P,F,P,0,0,0,,F,F,P,0,0,0,
+django__django-11951,882c781d6f77f69f119e9abd9ea4186816f396c182d14dbd926491ed95b51040,patch_sha256,success,success_control,P,P,P,1,1,2,0.5,P,P,P,1,1,2,0.5,P,F,P,1,1,2,0.5
+django__django-12713,28870bb0cfb6052d6d57f177efa6a2284cb637590c59abafe3323b2e2b258d0d,patch_sha256,success,success_control,P,P,P,2,0,4,0.0,P,F,P,2,2,4,0.5,P,F,P,2,2,4,0.5
+django__django-13012,58d7e99d757626b661094404c8846c83a02c3f0fe571581e27054541aef24c58,patch_sha256,success,success_control,P,P,P,0,0,3,0.0,P,F,P,0,1,3,0.3333333333333333,P,F,P,0,1,3,0.3333333333333333
+django__django-13417,f2f21cf299d13d828a517a58ef241c81bca6af933e6d39777c598179a0d6d87e,patch_sha256,success,success_control,P,P,P,0,0,4,0.0,P,F,P,0,3,4,0.75,P,F,P,0,3,4,0.75
+django__django-14915,43076f42921c121fc53cea20e15f9b30050e38cb03c21aef3743c4f9bc58530f,patch_sha256,success,success_control,P,P,P,0,2,4,0.5,P,E,P,0,3,4,0.75,P,E,P,0,3,4,0.75
+django__django-15499,d22864c0530936db126b6799a1dbcf3d3211c17e8a6e861b77548924ed05862a,patch_sha256,success,success_control,P,P,P,0,1,4,0.25,P,F,P,0,3,4,0.75,P,F,P,0,3,4,0.75
+django__django-15572,00be18002fd0f20aa180d9e3369af0bc6993e4dc11ed5709a4b45d3e1d82c85c,patch_sha256,success,success_control,P,P,P,3,2,4,0.5,P,F,P,3,3,4,0.75,P,F,P,3,3,4,0.75
+django__django-15695,b6d9a063249ba2926b934d7571d61eef525b6b4f1a6eff297df941aa85cf9605,patch_sha256,failure,lost,F,P,P,1,3,4,0.75,P,P,P,1,3,4,0.75,F,E,P,1,3,4,0.75
+django__django-16145,a8f73578e39feb6a70e57c292efafc95eef5aead1da313e60b5b48cdadb2642c,patch_sha256,success,success_control,P,P,P,0,0,4,0.0,P,P,P,0,0,4,0.0,P,F,P,0,3,4,0.75
+scikit-learn__scikit-learn-13124,c6aba7d0c479ca2aaed6239c4afe9bf1430e2eda45022251d6a4e4733adf452f,blob_prefix,failure,gained,P,P,P,0,1,3,0.3333333333333333,F,P,P,0,3,3,1.0,P,F,P,0,2,3,0.6666666666666666
