@@ -20,7 +20,7 @@ def locate(a,t,f):
     return ROOT/a/t/f
 
 
-def get(job):
+def get(job, timeout=18):
     a,t,f=job
     p=ROOT/('kimi22871.json' if t.endswith('22871') else t+'.json') if f=='trajectory' else locate(a,t,f)
     if f=='console':
@@ -36,7 +36,7 @@ def get(job):
         url=S3+SUB[a]+'/logs/'+t+'/test_output.txt'
     import os
     code=subprocess.run(['curl.exe' if os.name=='nt' else 'curl','--fail','--silent','--proto','=https','--connect-timeout','6',
-                         '--max-time','18','-o',str(tmp),url]).returncode
+                         '--max-time',str(timeout),'-o',str(tmp),url]).returncode
     if not code:
         tmp.replace(p)
     return not code

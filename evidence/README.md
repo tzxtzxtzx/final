@@ -1,5 +1,7 @@
 # 一条通过记录能否对应到最终提交？
 
+[关键回归用例与补偿机制](coverage.md) · [逐项移除实验](coverage.html)
+
 [非 Django 测试退化研究](scope.md) · [交互式用例删除与预期切换](scope.html)
 
 [打开离线审计首页](index.html) · [开题演示](../thesis/defense.html) · [模拟追问](../docs/mock-defense.md)

@@ -1,5 +1,7 @@
 # 基于执行轨迹的仓库级代码 Agent 成功与失败行为分析
 
+[关键回归用例与补偿机制](evidence/coverage.md) · [用例替代实验](evidence/coverage.html)
+
 [测试退化跨仓库核查](evidence/scope.md) · [回归检查交互对照](evidence/scope.html)
 
 [同题审计首页](evidence/index.html) · [模拟答辩记录](docs/mock-defense.md)

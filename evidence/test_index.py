@@ -21,6 +21,7 @@ class TestIndex(unittest.TestCase):
         pages['field'] = Counter(r['task'] for r in payload('field-data.js')['patches'])
         pages['audit'] = {t: len(d['rows']) for t, d in payload('audit-data.js').items()}
         pages['scope'] = Counter(r['task'] for r in payload('scope-data.js'))
+        pages['coverage'] = {r['task']:len(r['patches']) for r in payload('coverage-data.js')}
         links = payload('index-data.js')
         for key, counts in pages.items():
             with self.subTest(page=key):

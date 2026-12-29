@@ -10,6 +10,9 @@ def index():
         for r in load(name):
             row=result.setdefault(r['task'],{})
             row[column]=row.get(column,0)+1
+    for row in load('coverage_tasks'):
+        if row['mode']=='all' and int(row['reg_only']):
+            result.setdefault(row['task'],{})['coverage']=int(row['reg_only'])
     return dict(sorted(result.items()))
 
 
