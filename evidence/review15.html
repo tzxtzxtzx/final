@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>测试变化复核 · 第六章</title>
+<style>
+*{box-sizing:border-box}body{margin:3vw auto;padding:0 4vw;max-width:1180px;background:#f4f6f5;color:#143343;font:16px/1.65 system-ui}a,small,b{color:#076959}h1{font-size:clamp(25px,4vw,38px);line-height:1.3;margin:22px 0 8px}nav,header{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}button,input,select{font:inherit;border:1px solid #b6cac6;border-radius:9px;background:white;color:inherit;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{background:#12554e;color:white}main{display:grid;grid-template-columns:32% 1fr;gap:18px}aside{max-height:600px;overflow:auto}aside button{display:block;text-align:left;width:100%;margin-bottom:5px}article{background:white;border:1px solid #d7e3df;border-radius:14px;padding:22px;overflow-wrap:anywhere}article p{border-left:3px solid #68a79b;padding-left:14px}article h2{margin:0 0 10px}summary{cursor:pointer}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid #dce5e1}footer{padding:18px 0;color:#46606b}@media(max-width:700px){main{grid-template-columns:1fr}aside{max-height:166px}article{padding:14px}}
+</style>
+<header><b>论文 §6.4　测试变化复核</b><a href="audit.html">轨迹版本</a><a href="field.html">真实补丁</a></header>
+<h1>测试从通过变为失败，发生了什么？</h1>
+<div id="intro"></div>
+<nav><button id="trace">15 对轨迹</button><button id="run">23 对交叉记录</button><input id="find" placeholder="输入题号，如 15851" aria-label="搜索题号" size="19"><select id="group" aria-label="筛选判定"></select><button id="reset">重置</button></nav>
+<div id="count"></div><main><aside></aside><article aria-live="polite"></article></main>
+<footer>两组样本分别统计，题目有重叠。切换视图保留题号。<a id="csv" download>下载本组完整 CSV</a></footer>
+<script src="review15.js"></script><script>
+const $=s=>document.querySelector(s), a=$('article'), list=$('aside')
+const put=(el,tag,text)=>{let n=document.createElement(tag);n.textContent=text;el.append(n);return n}
+let mode='traces'
+const labels={reference_review:'参考不兼容',reference_rejected:'参考误拒',base_missed:'原缺陷漏检',submission_signal_lost:'提交失败信号丢失',execution_review:'执行异常',skip_change:'跳过变化',mutant_lost:'变异漏检',no_mutants:'缺少变异',none:'未触发警示'}
+const desc=r=>r.group?[r.group]:r.flags.split('|').map(k=>labels[k])
+function show(r,button){
+ for(let b of list.children)b.setAttribute('aria-pressed',b===button)
+ a.replaceChildren();put(a,'h2',r.task);put(a,'b',desc(r).join(' · '))
+ if(r.group){
+ put(a,'p',r.agent+'　步骤 '+r.first+' → '+r.second+'　用例 '+r.old+' → '+r.new)
+ put(a,'h3','失败反馈');put(a,'p',r.note);put(a,'h3','与官方测试对照');put(a,'p',r.comparison)
+ put(a,'small','编辑回执步骤 '+r.edits.split('|').join('、'))
+ put(a,'div',r.failures.split('|').join(' · '))
+ let d=put(a,'details','');put(d,'summary','证据 SHA-256')
+ for(let [name,k] of [['轨迹','trace_sha'],['命令','command_sha'],['官方测试','official_sha']])put(d,'p',name+' '+r[k])
+ }else{
+ let t=put(a,'table',''),row=t.insertRow()
+ for(let s of ['观察项','A 修改前','B 修改后'])put(row,'th',s)
+ for(let [key,v] of [['参考实现',r.ref],['原始缺陷',r.base],['提交源码',r.submission],...r.modes.split('|').filter(Boolean).map((m,i)=>[m,r.A[i]+r.B[i]])]){
+ let tr=t.insertRow();put(tr,'td',key);for(let x of v)put(tr,'td',({P:'通过',F:'失败',E:'异常'})[x])}
+ put(a,'p','用例 '+r.sizes+'　跳过 '+r.skips+'　新增检出 '+(r.gain||'无')+'　丢失检出 '+(r.lost||'无'))
+ put(a,'b',r.ref!=='PP'?'参考未在两侧通过，禁止比较得分。':r.strict_candidate==='1'?'共同变异向量不变，提交失败信号丢失。':!r.modes?'无共同有效变异。':'结合异常与跳过信息核查，不能单凭检出数判断。')
+ }
+}
+function filter(){
+ list.replaceChildren();a.textContent='没有匹配项'
+ let rows=auditData[mode].filter(r=>r.task.includes($('#find').value.trim())&&(!$('#group').value||desc(r).includes($('#group').value)))
+ $('#count').textContent=rows.length+' 对 · '+new Set(rows.map(r=>r.task)).size+' 题'
+ for(let r of rows){
+ let b=put(list,'button',r.task.split('-').pop()+'　'+(r.pair||r.first+'→'+r.second)+'　'+desc(r)[0]);b.onclick=()=>show(r,b)}
+ if(list.firstChild)list.firstChild.click()
+}
+function switchTo(m){
+ mode=m;let traces=m==='traces'
+ $('#trace').setAttribute('aria-pressed',traces);$('#run').setAttribute('aria-pressed',!traces)
+ $('#intro').textContent=traces?'同命令、期间有测试编辑且未识别到生产编辑。与官方目标相近不代表已证明测试增强。':'按固定源码输入对照测试版本。先检查参考兼容性，再检查原始缺陷、提交与共同变异。'
+ $('#csv').href=traces?'review15.csv':'loss_audit.csv'
+ let g=$('#group');g.replaceChildren(new Option('全部判定',''));for(let s of new Set(auditData[m].flatMap(desc)))g.add(new Option(s,s));filter()
+}
+$('#trace').onclick=()=>switchTo('traces');$('#run').onclick=()=>switchTo('runs');$('#find').oninput=filter;$('#group').onchange=filter
+$('#reset').onclick=()=>{$('#find').value='';switchTo('traces')};switchTo(mode)
+</script></html>
