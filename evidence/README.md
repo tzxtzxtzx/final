@@ -1,5 +1,7 @@
 # 一条通过记录能否对应到最终提交？
 
+[非 Django 测试退化研究](scope.md) · [交互式用例删除与预期切换](scope.html)
+
 [打开离线审计首页](index.html) · [开题演示](../thesis/defense.html) · [模拟追问](../docs/mock-defense.md)
 
 保留目录结构，浏览器直接打开 index.html。按题号检索后选择证据类型，左上角可返回同题索引。不同配置的证据只按题号关联。更新源表和各页面数据后，在仓库根目录运行 `python evidence/build_index.py` 重建索引。

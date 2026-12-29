@@ -1,5 +1,7 @@
 # 基于执行轨迹的仓库级代码 Agent 成功与失败行为分析
 
+[测试退化跨仓库核查](evidence/scope.md) · [回归检查交互对照](evidence/scope.html)
+
 [同题审计首页](evidence/index.html) · [模拟答辩记录](docs/mock-defense.md)
 
 [项目进度与论文取舍](docs/status.md) · [课题三毕业设计要求清单](docs/requirements.md)

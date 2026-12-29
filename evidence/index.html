@@ -17,10 +17,10 @@ button,input,select{cursor:pointer;font:inherit;color:inherit;padding:7px 10px;b
 <section><h2>同题证据索引</h2>
 <input type="search" placeholder="题号或仓库" aria-label="题号或仓库"><select aria-label="证据范围"><option value="1">所有任务</option><option value="2">至少两类证据</option><option value="3">至少三类证据</option></select> <button onclick="pick('')">清空</button>
 <p id="count" aria-live="polite"></p><div id="rows"></div></section>
-<footer>数字分别表示调用数、轨迹对数、交叉对数、去重补丁数。缺项不显示。同题可能来自不同配置或版本，不能相加或视作同一运行。<br><a href="finite.html">独立演示 · 同分换例</a>　<a href="../thesis/defense.html">开题试讲与抽问</a></footer>
+<footer>数字分别表示调用数、轨迹对数、交叉对数、去重补丁数、范围核查配置数（含缺项）。缺项不显示。同题可能来自不同配置或版本，不能相加或视作同一运行。<br><a href="finite.html">独立演示 · 同分换例</a>　<a href="../thesis/defense.html">开题试讲与抽问</a></footer>
 <script src="index-data.js"></script><script>
 const input=document.querySelector('input'),level=document.querySelector('select'),rows=document.querySelector('#rows')
-const labels={audit:'版本调用',traces:'轨迹对',runs:'交叉对',field:'补丁'}
+const labels={audit:'版本调用',traces:'轨迹对',runs:'交叉对',field:'补丁',scope:'范围核查'}
 function draw(){
  rows.replaceChildren()
  for(let [t,d] of Object.entries(taskIndex)){

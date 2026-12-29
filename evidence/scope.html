@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回归用例选择与预期变化</title>
+<style>
+*{box-sizing:border-box}body{margin:3vw auto;padding:0 4vw;max-width:1050px;background:#f3f6f4;color:#173449;font:16px/1.65 system-ui}
+header{background:#13394a;color:white;padding:clamp(18px,3vw,38px);border-radius:18px}h1,h2{line-height:1.35;margin:8px 0}h1{font-size:clamp(23px,4vw,36px)}small{color:#8ed8bf}a{color:#086458}
+section{background:white;padding:18px;border:1px solid #dae3e1;border-radius:12px;margin:16px 0}
+select{font:inherit;max-width:100%;padding:7px;color:inherit}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+td,th{border-bottom:1px solid #dee7e4;padding:7px;white-space:nowrap}.scroll{overflow:auto}b{color:#a34017}output{color:#126455;display:block;font-size:20px;font-weight:bold;margin:12px 0}p{margin:10px 0}
+</style><header><small>测试范围与断言 · 非 Django 样本</small><h1>只换一个回归用例，会漏掉哪些错误？</h1>
+Matplotlib 22871 的 13 份官方评测日志。下表重组同一次运行的结果，不执行补丁。</header>
+<section><h2>固定目标测试，再选一个回归用例</h2>
+<p>目标测试检查日期偏移。普通用例检查一般格式，边界用例检查横跨 26 周时是否多显示年份。</p>
+<select aria-label="选择回归用例" id="choice"><option value="day182">26 周 · 官方预期为空</option><option value="ordinary">普通格式 · 同题同文件</option><option value="projected">26 周 · 假设预期改为 1997</option></select>
+<output id="score" aria-live="polite"></output>
+<div class="scroll"><table><thead><tr><th>配置</th><th>官方整题</th><th>目标</th><th>所选回归</th><th>两项合判</th></tr></thead><tbody id="results"></tbody></table></div>
+<p id="explain"></p>
+<p>OpenHands Kimi 第 53 步有 1 项失败。第 56 步改动生产文件注释，第 57 步把预期改为 1997，第 58 步同一命令 18 项全过。官方恢复测试后，该用例再次失败。</p>
+<p>固定目标测试，遍历 18 个回归标签。17 种组合仅检出 3 份，只有 26 周用例能补齐其余 4 份。保留 89 项中的另外 88 项，也只检出 3 份。</p><a href="scope_choices.csv">18 种组合</a> · <a href="scope_drop.csv">单项删除</a> · <a href="scope_budget.csv">查看等量对照</a> · <a href="scope_oracle.csv">查看断言推算</a></section>
+<section><h2>单独删除一项回归检查会怎样？</h2>
+<p>对 66 道题的 800 份去重补丁，保留全部目标测试。在每份归档中逐项移除一个回归标签，查看是否还剩失败信号。没有重新运行测试。</p>
+<label><input type="checkbox" id="omit"> 排除 Matplotlib 22871</label>
+<label><input type="checkbox" id="full"> 仅含 13 份可比报告的题</label>
+<output id="total" aria-live="polite"></output>
+<div class="scroll"><table><thead><tr><th>有单项信号的任务</th><th>全部失败</th><th>只败在回归</th><th>只败一项</th><th>直接证据</th></tr></thead><tbody id="sites"></tbody></table></div>
+<p>直接证据要求日志可定位到具体输出、断言或预期异常。其余单列，包含网络、嵌套测试、执行异常和未确认记录。各题被移除的标签可以不同。</p>
+<a href="scope_sites.csv">逐份日志复核</a> · <a href="scope_tasks.csv">分母与敏感性</a></section>
+<section><h2>从局部通过追查到评测失败</h2>
+<details open><summary>Matplotlib 22871 · 测试预期改变</summary><p>26 周横跨 182 天。旧测试要求年份偏移为空，修改后要求 1997。官方评测恢复了原预期。若固定字符串输出，两种预期不可能同时满足。缺少两版均接受参考实现的证据。</p></details>
+<details><summary>Sphinx 10435 · 百分号放在哪一行？</summary><p>第 31 步失败，中间四次查看文件，第 36 步修改测试，第 37 步同一命令通过。局部断言要求先换行再写 %，官方要求先写 % 再换行。两者的输出约定不同，局部测试通过掩盖了官方仍检出的差异。</p></details>
+<details><summary>pytest 7324 · 删除参数与官方新增参数</summary><p>Frog 从原测试移除了 True 和 False，随后 19 例通过。官方保留两者并加入 None。13 份报告中有 5 份在旧参数中失败，5 份也都在 None 上失败。只删除旧参数，保留官方新增项时，仍能检出全部 5 份。中途生产代码有改动。</p></details>
+<details><summary>SymPy 23950 · 两次都通过仍漏检</summary><p>第 58、68 步本地脚本都报告通过。原测试要求抛出异常，后续测试把表达式改成另一种多符号输入。官方要求原表达式返回有限集合，实际仍抛异常。没有观察到能力下降，暴露的是持续存在的覆盖缺口。</p></details>
+<details><summary>Requests 2931 · 为什么排除整文件删除？</summary><p>清理操作删除了测试文件，官方失败用例由评测补丁新增。轨迹没有删除后的通过记录，不能算一次退化。</p></details>
+<p><a href="scope_edits.csv">步骤与文件指纹</a> · <a href="scope_controls.csv">跨配置核对</a></p></section>
+<section><h2>按题核查范围缩小的影响</h2><select id="taskChoice" aria-label="选择任务"></select>
+<p id="counts"></p><div class="scroll"><table><thead><tr><th>配置</th><th>补丁指纹</th><th>宽 / 窄标签数</th><th>信号</th><th>原始日志复查</th></tr></thead><tbody id="panel"></tbody></table></div>
+<p>每行来自一份归档评测。范围内未见失败，仍可能在其他地方失败。数量按配置统计，相似补丁和同题结果相互关联。</p>
+<a href="scope_field.csv">完整报告索引</a> · <a href="scope_logs.csv">日志核对</a> · <a href="scope.md">研究说明</a></section>
+<script src="scope-data.js"></script><script>
+const el=id=>document.getElementById(id)
+function add(id,values){
+ let row=el(id).insertRow()
+ for(let value of values){let cell=row.insertCell();cell.textContent=value;if(['漏检','误拒','信号消失'].includes(value))cell.style.color='#ad4014'}
+}
+function distribution(){
+ const rows=removalData.filter(r=>(!el('omit').checked||!r.task.endsWith('22871'))&&(!el('full').checked||+r.records===13))
+ const sum=k=>rows.reduce((n,r)=>n+Number(r[k]),0)
+ el('sites').replaceChildren()
+ for(const r of rows)if(+r.sole)add('sites',[r.task,r.failed,r.regression_only,r.sole,r.direct])
+ el('total').textContent=rows.length+' 题 · '+sum('failed')+' 份失败 · '+sum('sole')+' 份只败一项 · '+sum('direct')+' 份有直接证据'
+}
+el('omit').onchange=el('full').onchange=distribution
+distribution()
+function render(){
+ const mode=el('choice').value
+ el('results').replaceChildren()
+ let hits=0,miss=0,wrong=0
+ for(let r of scopeData.filter(x=>x.day182!==undefined)){
+   let bad=r.target||r.day182,flag=r.target||r[mode]
+   hits+=Number(bad&&flag);miss+=Number(bad&&!flag);wrong+=Number(!bad&&flag)
+   add('results',[r.agent,bad?'失败':'成功',r.target?'失败':'通过',r[mode]?'失败':'通过',bad?(flag?'检出':'漏检'):(flag?'误拒':'通过')])
+ }
+ el('score').textContent='检出 '+hits+' / 7　漏检 '+miss+'　误拒 '+wrong+' / 6'
+ el('explain').textContent=mode==='projected'?'条件推算。固定原输出，按字符串相等重新判断。仅 Kimi 有改后轨迹记录，其他配置没有改后实跑。':'两项标签取自官方报告。边界用例依据已观察的失败选出，结果仅描述本题。'
+}
+const labels={lost:'信号消失',clean:'宽范围未见失败',retained:'保留失败',unknown:'标签不足'}
+const notes={image:'图像差异',image_and_limits:'图像及坐标范围',attribute_message:'异常信息不符',offset182:'26 周多显示年份',other_offset:'其他时间跨度'}
+function panel(){
+ let t=el('taskChoice').value,rows=scopeData.filter(x=>x.task===t)
+ el('panel').replaceChildren()
+ el('counts').textContent=Object.keys(labels).map(k=>labels[k]+' '+rows.filter(x=>x.status===k).length).join(' · ')
+ for(let r of rows)add('panel',[r.agent,r.patch,r.wide+' / '+r.narrow,labels[r.status],notes[r.signal]||'—'])
+ window.auditContext?.(t)
+}
+for(let t of new Set(scopeData.map(x=>x.task)))el('taskChoice').add(new Option(t,t))
+let focusTask=new URLSearchParams(location.search).get('task')
+if(scopeData.some(r=>r.task===focusTask))el('taskChoice').value=focusTask
+el('choice').onchange=render;el('taskChoice').onchange=panel;render()
+</script><script src="navigation.js"></script><script>panel();if(focusTask)el('taskChoice').scrollIntoView()</script></html>
