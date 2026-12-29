@@ -1,6 +1,6 @@
 # 基于执行轨迹的仓库级代码 Agent 成功与失败行为分析
 
-[跨仓库求解与证据分层](evidence/transfer.md) · [划分演示](evidence/transfer.html) · [关联断言与补偿反例](evidence/joint.md) · [上下文与语义核查](evidence/context.md) · [多类型断言与真实修改](evidence/constraints.md) · [属性核查与反例实验](evidence/probes.md) · [测试预期独立性](evidence/independence.md) · [负对照实验](evidence/independence.html) · [实际测试改动与过拟合核查](evidence/linkage.md) · [关键回归用例与补偿机制](evidence/coverage.md) · [用例替代实验](evidence/coverage.html)
+[AST 自动建模与补偿量化](evidence/autosmt.md) · [跨仓库求解与证据分层](evidence/transfer.md) · [划分演示](evidence/transfer.html) · [关联断言与补偿反例](evidence/joint.md) · [上下文与语义核查](evidence/context.md) · [多类型断言与真实修改](evidence/constraints.md) · [属性核查与反例实验](evidence/probes.md) · [测试预期独立性](evidence/independence.md) · [负对照实验](evidence/independence.html) · [实际测试改动与过拟合核查](evidence/linkage.md) · [关键回归用例与补偿机制](evidence/coverage.md) · [用例替代实验](evidence/coverage.html)
 
 [测试退化跨仓库核查](evidence/scope.md) · [回归检查交互对照](evidence/scope.html)
 

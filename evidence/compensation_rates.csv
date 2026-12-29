@@ -1,0 +1,9 @@
+case,policy,old_reject_mass,old_accept_mass,compensation,residual,false_reject,min_size,min_sets
+13124,uniform,99,1,0.64646465,0.35353535,0.0,2,fold1+fold2
+13124,near,153,16,0.5751634,0.4248366,0.0,2,fold1+fold2
+13124,far,1368,1,0.67836257,0.32163743,0.0,2,fold1+fold2
+13124,independent_draw,9900,100,0.99646465,0.00353535,0.99,3,repeat+fold1+fold2
+13124,trusted,99,1,1.0,0.0,0.0,1,repeat
+13933_constructed,uniform,15,1,0.8,0.2,0.0,2,prefix_token+second_token
+13933_constructed,near,369,256,0.6097561,0.3902439,0.0,2,prefix_token+second_token
+13933_constructed,far,624,1,0.96153846,0.03846154,0.0,2,prefix_token+second_token

@@ -1,5 +1,8 @@
 """Static, typed Python assertion subset. Opaque observations are never evaluated."""
 import ast
+from contextvars import ContextVar
+
+TEXT_LIMIT=ContextVar("text_limit", default=300)
 from collections import defaultdict
 import copy
 from context_ast import blocks, changes, norm
@@ -22,7 +25,7 @@ def literal(n):
             return len(x)<=40 and all(ok(v) for v in x)
         if type(x)==dict:
             return len(x)<=40 and all(type(k)==str and ok(v) for k,v in x.items())
-        return type(x) in (int,bool,str,type(None)) and len(str(x))<300 and (
+        return type(x) in (int,bool,str,type(None)) and len(str(x))<(TEXT_LIMIT.get() if type(x)==str else 300) and (
             type(x)!=str or ('\\u{' not in x and all(ord(c)<0x20000 for c in x)))
     if not ok(obj):
         raise Skip()

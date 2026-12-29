@@ -54,11 +54,14 @@ def main():
             path=DIR/a/(t+'.diff')
             layers['agent'].append((t,a,path.read_text(encoding='utf8') if path.is_file() else None))
     for a,ext in [('sonar','jsonl'),('sage','json')]:
-        file=DATA/f'full_{a}.{ext}'
-        if file.is_file() and file.stat().st_size=={'sonar':5823906,'sage':47152971}[a]:
-            d=predictions(file)
-            for t in sorted(set(pool)-set(candidates)):
-                layers['agent'].append((t,a,d.get(t)))
+        file=DATA/('sage_valid.json' if a=='sage' else f'full_{a}.{ext}')
+        expected={'sonar':'6621c38ed12f247e56a6281ce21c0dcc834491e3f7f5af96d8c7cc4141ba5e3c',
+                  'sage':'0a94c4f09b8a4b0314bde5345bac3e964490b25d9c6eb5afad52cf44e87f5718'}
+        if digest(file.read_bytes())!=expected[a]:
+            raise ValueError('check prediction archive '+a)
+        d=predictions(file)
+        for t in sorted(set(pool)-set(candidates)):
+            layers['agent'].append((t,a,d.get(t)))
     inventory,units,results=[],[],[]
     for layer,rows in layers.items():
         seen=set()
