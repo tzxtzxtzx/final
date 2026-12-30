@@ -2,13 +2,13 @@
 
 ## 摘要
 
-仓库级代码 Agent 在成功与失败的修复中有哪些可观察的行为差异？为区分系统操作习惯与修复结果的关系，本文按 SWE-agent 和 OpenHands 的成败组合，从 SWE-bench Verified 分层抽取 60 道共同任务。将 120 条轨迹统一为 8,318 步动作，分别在系统内比较成败组、在同题内比较两套配置，并沿测试记录追查局部通过的依据。
+本文考察仓库级代码 Agent 的执行行为和修改位置与修复成败的关系。按 SWE-agent 与 OpenHands 的成败组合，从 SWE-bench Verified 分层抽取 60 道共同任务，将 120 条轨迹统一为 8,318 步可回查动作，分别比较同一系统内的成败组和同一任务上的两套配置。
 
-各系统内六项比较经 Holm 校正后，轨迹长度、首次编辑相对位置、测试频率和重复编辑率均未检出显著成败差异。SWE-agent 在 56 题中相对更早开始编辑。两个系统的成功组与参考补丁的文件和代码块重合程度均较高，仅 SWE-agent 的两项差异达到校正后的显著水平。在成败不同的 30 题中，成功方文件对齐度较高的题数从计入全部文件时的 18 题降至排除新增文件后的 8 题。
+SWE-agent 在 56 题中相对更早开始编辑，但两个系统内部的四项过程指标均未检出校正后的显著成败差异。各系统分别对六项检验作 Holm 校正时，SWE-agent 成功组的文件对齐度和代码块重叠比例均显著较高。合并校正十二项检验后，仅文件对齐度仍显著。
 
-为进一步区分改动规模与具体落点，本文从 14 份公开提交中选取 184 道成败有分歧的非 Django 任务，按题比较实际修改位置。逐参考文件匹配修改位置数后，122 题中成功侧的平均参考位置覆盖率高出 16.72 个百分点，单项 95% 置信区间为 11.46～22.32。再匹配补丁总增删行数时仅余 24 题，区间跨零。
+在 30 道成败分歧题中，排除新增文件后，成功方文件对齐度较高的题数从 18 降至 8。多提交扩展分析中，逐参考文件匹配修改位置数后，122 题中成功侧平均多覆盖 16.72 个百分点的参考位置。再匹配总增删行数后仅余 24 题，差值区间跨零，难以单独确定规模的影响。
 
-主样本中，60 条失败运行有 9 条通过全部官方目标测试却未通过回归评测。在版本归属规则的第二次留出中，60 题中有 49 题提供 278 次可比的通过调用。相较于仅查后续源码编辑，兼查测试编辑使误收的版本不一致记录从 28 次降至 2 次，漏收的版本一致记录从 5 次增至 27 次，按题平均误判率差的区间跨零。Django 15695 的断言对照进一步表明，解释局部通过还需核实用例实际检查的行为。
+为解释局部测试通过与官方失败并存的现象，本文追查调用时的文件版本和测试断言。在第二次留出的 278 次可比通过中，兼查后续测试编辑减少了版本不符记录的误收，却增加了版本相符记录的漏收，按题未见稳定改善。案例表明，即使版本相符，仍需核对断言实际检查的行为。
 
 关键词　代码智能体；执行轨迹；测试版本；补丁定位；SWE-bench
 
@@ -16,13 +16,13 @@
 
 A Trajectory-Based Analysis of Successful and Failed Repository-Level Coding Agent Runs
 
-How do successful and failed repository-level repairs differ in observable agent behavior? We sampled 60 SWE-bench Verified tasks stratified by the joint outcomes of SWE-agent and OpenHands. We mapped 120 trajectories to 8,318 actions, compared outcomes within each system and configurations on the same tasks, and traced the evidence behind local test passes.
+We examined how agent behavior and patch locations relate to the outcomes of repository-level repairs. We sampled 60 SWE-bench Verified tasks stratified by the joint outcomes of SWE-agent and OpenHands. We mapped 120 trajectories to 8,318 actions and compared outcomes within systems and configurations within tasks.
 
-After Holm correction for six comparisons per system, we found no significant outcome differences in trajectory length, relative first-edit position, test frequency or repeated editing. SWE-agent edited relatively earlier on 56 tasks. Successful patches in both systems showed greater file and hunk overlap with the reference, but only SWE-agent showed significant differences on both measures. Among 30 tasks with discordant outcomes, excluding new files reduced the number favoring the successful patch in file-set similarity from 18 to eight.
+SWE-agent edited relatively earlier on 56 tasks. Within each system, none of the four process measures differed significantly by outcome after correction. With Holm correction for six tests per system, successful SWE-agent runs showed significantly greater file and hunk overlap with the reference. Only file overlap remained significant after correction across all twelve tests.
 
-An exploratory analysis of 14 submissions covered 184 non-Django tasks with mixed outcomes. Matching the number of modified positions in each reference file left 122 tasks. Successful patches covered an additional 16.72 percentage points of reference positions on average (95% confidence interval, 11.46 to 22.32). Further matching total lines added and deleted left 24 tasks and an interval spanning zero.
+Among 30 tasks with discordant outcomes, excluding new files reduced the number favoring the successful patch in file-set similarity from 18 to eight. In a broader analysis of multiple submissions, matching modified position counts per reference file left 122 tasks. Successful patches covered an additional 16.72 percentage points of reference positions on average. Further matching total lines added and deleted left 24 tasks and an interval spanning zero, limiting inference about patch size alone.
 
-Nine of 60 failed runs passed all official target tests but failed regression checks. In a second holdout for version attribution, 49 of 60 tasks yielded 278 comparable passing calls. Checking subsequent test edits as well as source edits reduced retained version mismatches from 28 to two but increased discarded matches from five to 27. The confidence interval for the task-averaged difference in error rates included zero. An assertion comparison on Django 15695 illustrates why interpreting a local pass also requires identifying the behavior checked.
+To explain local passes followed by official failures, we traced file versions and assertions. Across 278 comparable passing calls in a second holdout, checking subsequent test edits alongside source edits retained fewer version mismatches but discarded more matches, with no consistent improvement across tasks. Even when versions match, reviewers need to identify the behavior that the assertions checked.
 
 Keywords　coding agents, execution trajectories, test versions, patch localization, SWE-bench
 
@@ -62,9 +62,9 @@ Keywords　coding agents, execution trajectories, test versions, patch localizat
 
 **区分系统习惯与成败差异。** 将两种日志转换为可回查的动作序列，用人工复核检查分类，再将系统内成败比较与同题系统比较并列，检验较早编辑等现象在两种比较中是否具有相同含义。
 
-**检查修改范围与规模对位置指标的影响。** 分别改变新增文件的纳入条件和各参考文件内的修改位置数匹配条件，考察成功侧的位置优势在何种条件下仍可观察。
+**检查修改范围与规模对位置指标的影响。** 在同一批补丁上改变新增文件的纳入条件，观察文件对齐度的排序变化。再按题匹配每个参考文件内的修改位置数，区分补丁总行数相同与相关文件内修改机会相同两种条件。
 
-**追溯局部验证的依据。** 连接测试反馈、调用时的文件差异与最终提交，核查通过记录的版本归属，并用固定源码下的断言对照说明某项行为要求如何影响测试结果。
+**追溯局部验证的依据。** 已有研究检查补丁与完成声明的对应关系[26]。本文逐次核对通过调用与提交时记录的文件差异，比较两种归属规则的误收与漏收，再固定源码，检查恢复一条断言如何改变同一用例的结果。
 
 第二章梳理相关研究，第三章定义事件与指标，第四章说明抽样和比较方法。第五章比较执行过程和补丁位置，并分析文件范围与规模的影响。第六章通过同题案例、版本追溯与断言对照，讨论局部验证的适用范围。第七章总结结论及适用范围。附录 A 至 C 提供复现路径、分组统计和案例索引，附录 D 收录测试判据的构造实验。
 
@@ -511,7 +511,7 @@ OpenHands 的 1,478 次测试类动作中，151 次符合纯查询规则，分�
 
 ### 5.7　本章小结
 
-首次编辑先后更多地体现了两套配置的操作习惯。四项过程指标均未检出校正显著的组内成败差异。两套配置的成功组位置对齐度均较高，但差异受文件范围、仓库构成和规模匹配条件影响。第六章进一步检查位置相近的补丁为何得到不同评测结果。
+同题比较中，SWE-agent 通常相对更早编辑。系统内四项过程指标均未检出校正后的显著成败差异，现有样本仍不能排除较小差异。两套配置的成功组位置对齐度均较高，差异的大小或显著性随文件范围、仓库构成和匹配条件变化。第六章进一步检查位置相近的补丁为何得到不同评测结果。
 
 ## 第六章　典型成败案例与局部验证的证据边界
 
@@ -601,7 +601,7 @@ OpenHands 的 1,478 次测试类动作中，151 次符合纯查询规则，分�
 | 仅查源码编辑 | 28 | 5 | 9.16% |
 | 兼查测试编辑 | 2 | 27 | 8.78% |
 
-两种规则对 48 次调用作出了不同判断，涉及 12 题。双规则避免 26 次误收，代价是新增 22 次漏收。按题看，5 题改善、4 题恶化、40 题持平。误判率差为 0.38 个百分点，95% 重抽区间为 −2.88 至 3.41。排除 Django 后只余 21 题，差值为 −1.11 个百分点。两轮留出的平均变化方向不同，不能认定双规则普遍降低误判。若用于审计，可先复查有分歧的记录，同时保留快照证据。
+两种规则对 48 次调用作出了不同判断，涉及 12 题。双规则避免 26 次误收，代价是新增 22 次漏收。按题看，5 题改善、4 题恶化、40 题持平。以仅查源码减去兼查测试编辑，按题平均误判率差为 0.38 个百分点，95% 重抽区间为 −2.88 至 3.41。排除 Django 后只余 21 题，差值为 −1.11 个百分点。两轮留出的平均变化方向不同，不能认定双规则普遍降低误判。若用于审计，可先复查有分歧的记录，同时保留快照证据。
 
 以表 6-3 中的 28 次误收为例，这些调用当时确实通过了测试，但所记录的文件版本与最终提交不符。28 次误收不能换算成 28 份错误补丁，也不能说明 Agent 曾宣称任务成功。
 
@@ -649,9 +649,9 @@ Django 15695 是唯一同时满足两版均接受参考实现、提交失败信�
 
 **动作可追溯，分类仍需核查（RQ1）。** 120 条轨迹共提取 8,318 步动作。抽查 10 条轨迹时，程序逐项比对的 648 步均能对应到原始记录。排除 2 步存疑动作后，人工与程序的类别判断在 646 步中有 612 步一致。阅读与检索、测试与辅助命令之间的分歧表明，保留原始调用与反馈有助于复查指标含义。
 
-**较早编辑主要表现为配置间差异（RQ2、RQ4）。** 在各系统内，四项过程指标经校正后均未检出显著成败差异。按同题比较，SWE-agent 在 60 题中有 56 题首次编辑相对位置更早。即使只看 OpenHands 成功而 SWE-agent 失败的 15 题，这一方向仍见于 13 题。由此不能推断要求 Agent 提前编辑会改善修复结果。
+**较早编辑主要表现为配置间差异（RQ2、RQ4）。** 在各系统内，四项过程指标经校正后均未检出显著成败差异，不能排除较小差异。按同题比较，SWE-agent 在 60 题中有 56 题首次编辑相对位置更早。即使只看 OpenHands 成功而 SWE-agent 失败的 15 题，这一方向仍见于 13 题。由此不能推断要求 Agent 提前编辑会改善修复结果。
 
-**最终位置的成败差异对文件范围敏感（RQ3、RQ4）。** 两套配置中，成功组的文件对齐度和代码块重叠比例均较高，仅 SWE-agent 的两项差异达到校正后的显著水平。30 道成败分歧题中，排除新增文件后，成功方文件对齐度较高的题数从 18 降至 8。两系统的显著性结果不同，也不足以证明系统间存在效应差异。
+**最终位置的成败差异对文件范围敏感（RQ3、RQ4）。** 两套配置中，成功组的文件对齐度和代码块重叠比例均较高，按系统分别校正六项检验时，仅 SWE-agent 的两项差异显著。合并校正十二项后，文件对齐度仍显著（p = 0.0211），代码块重叠未达显著水平（p = 0.0815）。30 道成败分歧题中，排除新增文件后，成功方文件对齐度较高的题数从 18 降至 8。两系统的显著性结果不同，也不足以证明系统间存在效应差异。
 
 **相同修改机会下仍可观察到位置差异，但更严格的匹配证据有限（RQ4）。** 在 14 份公开提交覆盖的 184 道非 Django 分歧题中，逐参考文件匹配修改位置数后有 122 题可比，成功侧平均多覆盖 16.72 个百分点的参考位置。再要求总增删行数相同，仅余 24 题，差值的单项 95% 置信区间为 −6.46 至 22.29 个百分点。样本随条件改变，无法分离规模本身的影响。
 
@@ -769,7 +769,7 @@ Django 15695 是唯一同时满足两版均接受参考实现、提交失败信�
 
 表 6-2 与同名用例证据可在缓存齐备时用 python review/final_checks.py 重建。运行 python review/test_final_checks.py 检查反馈缺失、重试及同名判据。逐步索引见 review/final_mentions.csv。
 
-补充分析的调用与题级结果见 evidence/replicate_calls.csv 和 evidence/replicate_tasks.csv。同题规模变化与表 6-2 回查由 evidence/paired_review.py 生成。浏览 evidence/review15.html 可按题号切换轨迹观察与历史实跑。两者不能合并计数。表 6-3 的汇总见 evidence/replicate_metrics.csv。图 5-5、5-6、6-1 和 6-2 可用 python src/core_figures.py 生成。匿名复核结果见 docs/review-results.md。
+补充分析的调用与题级结果见 evidence/replicate_calls.csv 和 evidence/replicate_tasks.csv。同题规模变化与表 6-2 回查由 evidence/paired_review.py 生成。浏览 evidence/review15.html 可按题号切换轨迹观察与历史实跑。两者不能合并计数。表 6-3 的汇总见 evidence/replicate_metrics.csv。图 1-1、3-1、3-2、4-1、5-5、5-6、6-1 和 6-2 可用 python src/core_figures.py 生成。匿名复核结果见 docs/review-results.md。
 
 ### A.3　审计证据的读取示例
 
