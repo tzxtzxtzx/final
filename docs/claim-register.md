@@ -2,7 +2,7 @@
 
 [按论文表号查证据](evidence-map.md) · [课题要求](requirements.md) · [复现说明](reproduction.md) · [人工复核指南](human-review.md)
 
-论文材料基线为 `f41f4bc`，整理时的仓库基线为 `7b435de`。C01–C12 随结论保留，章节移动时只改定位。下表用现稿编号，原 §5.8–5.10 的验证材料在拟定框架中归入第六章。[八张配套图表](core-figures.md)按拟定目录编号，尚未插入正文。
+论文材料基线为 `f41f4bc`，整理时的仓库基线为 `7b435de`。C01–C12 随结论保留，章节移动时只改定位。下表按修订后的第五、六章编号。验证材料集中在 §6.4–6.5。[配套图表](core-figures.md)中图 5-5、5-6、6-1、6-2 已插入正文。
 
 ## 如何检查
 
@@ -27,7 +27,7 @@
 | 编号与现稿 | 数据、代码和核对办法 | 结论与限制 |
 |---|---|---|
 | C01 表4-1、5-1 | [清洗](../results/paired_60/cleaning.csv)与[特征](../results/paired_60/features.csv)按运行一一连接。[适配器](../src/events.py)输出后由[分析程序](../src/analyze.py)校验并连接评测标签 | 入组 120 条均可解析，动作序号连续。两题标签冲突发生在筛选阶段。过程指标不使用参考补丁、隐藏测试和官方结果 |
-| C02 表5-1、§6.1 | [动作](../results/paired_60/actions.csv)按 `event` 计数，另汇总 `has_error`。[审计程序](../src/audit.py)生成抽查材料 | other 为 27/8,318（0.32%），660 个错误标记不重复计步。低未分类率只说明规则覆盖。现稿 94.44% 来自 AI 辅助审阅，[本次复核](review-results.md)单独报告 |
+| C02 表5-1、§5.1 | [动作](../results/paired_60/actions.csv)按 `event` 计数，另汇总 `has_error`。[审计程序](../src/audit.py)生成抽查材料 | other 为 27/8,318（0.32%），660 个错误标记不重复计步。低未分类率只说明规则覆盖。早期 94.44% 来自 AI 辅助审阅，[本次复核](review-results.md)单独报告 |
 | C03 表5-2、5-4、5-5，图5-1、5-3 | [检验表](../results/statistics/tests.csv)取 `scenario=main` 的 n_steps、first_edit、test_rate、repeat_rate。[统计代码](../src/study.py)按系统各六项 Holm 校正。[查询敏感性](../results/statistics/narrow_tests.csv)取 narrow | 8 项过程比较均未检出校正显著差异。排除 151 步纯查询后测试频率仍未显著。区间为单项区间，仍允许存在实际差异。仅 SWE-agent 可识别 3 条费用截断，OpenHands 未知 |
 | C04 表5-3 | [首次编辑代码](../review/first_edits.py)取首个 edit 的步号除以本条总步数，再固定任务比较。按双方均成功、仅 SWE-agent 成功、仅 OpenHands 成功、双方均失败顺序核对 | SWE-agent 相对位置更早分别为 14、15、13、14 题，每层 15 题，合计 56/60。绝对步号更早为 58/60。仅描述两套配置的习惯，不能作框架排名 |
 | C05 §5.2 | [运行检查](../review/run_checks.csv)取 `first_edit_type`，由[核查代码](../review/check.py)提取。唯一 redirect 为 OpenHands 的 pylint-dev__pylint-6386 | 119 次 create、1 次重定向。首次写文件可能是创建复现脚本，不能用来判定首次定位缺陷或首次有效修复 |
@@ -37,9 +37,9 @@
 | 编号与现稿 | 数据、代码和核对办法 | 结论与限制 |
 |---|---|---|
 | C06 表5-4，图5-2、5-3 | [对齐表](../results/paired_60/alignment.csv)按同题 base_commit 查[差异块代码](../src/align.py)。[主检验](../results/statistics/tests.csv)取 file_jaccard、hunk_overlap。文件指标用 U，二值重叠用 Fisher | 两套成功组方向均较高。文件、代码块校正 p 分别为 SWE-agent 0.0106、0.0370，OpenHands 0.2734、0.4202。未检验交互效应。P01 成功侧文件对齐度为零，参考修复不唯一 |
-| C07 表5-6，图5-4仅全文件 | [逐题方向](../review/paired_changes.csv)取 sign_file_jaccard、sign_existing，按[配对代码](../review/paired_definitions.py)连接[校正表](../review/paired_definitions.csv)的 main/file_jaccard 与 existing/existing | 同一批 30 题的较高、较低、相同从 18/4/8 变为 8/7/15。两行校正 p 为 0.0261、1.0000，不能据此检验两种效应之差或推断减少新增文件能提高成功率 |
+| C07 表5-6、图5-5 | [逐题方向](../review/paired_changes.csv)取 sign_file_jaccard、sign_existing，按[配对代码](../review/paired_definitions.py)连接[校正表](../review/paired_definitions.csv)的 main/file_jaccard 与 existing/existing | 同一批 30 题的较高、较低、相同从 18/4/8 变为 8/7/15。两行校正 p 为 0.0261、1.0000，不能据此检验两种效应之差或推断减少新增文件能提高成功率 |
 | C08 表5-7、§5.5 | [仓库敏感性](../review/by_repository.csv)取 `scenario=omit:django__django`。[核查代码](../review/check.py)另列[合并校正](../review/joint_holm.csv) | 排除 Django 后剩 37 题，两套配置的两项位置指标均未达校正显著。样本量和构成都变了。12 项合并校正后仅 SWE-agent 文件指标显著 |
-| C09 表5-8、§5.6–5.7 | [补丁规模](../review/robust_sizes.csv)经[匹配](../review/robust.py)形成[逐题差](../review/robust_tasks.csv)，对照[汇总](../review/robust_match.csv)的 recall。[固定题集代码](../evidence/paired_review.py)与[配对变化](../evidence/paired_budget.csv)单列 | 差值衡量参考位置覆盖率，单位为百分点。匹配改变入组题和题内补丁对，无法分离修改规模的因果贡献。区间对应平均差，符号检验对应方向 |
+| C09 表5-8、§5.6、图 5-6 | [补丁规模](../review/robust_sizes.csv)经[匹配](../review/robust.py)形成[逐题差](../review/robust_tasks.csv)，对照[汇总](../review/robust_match.csv)的 recall。[固定题集代码](../evidence/paired_review.py)与[配对变化](../evidence/paired_budget.csv)单列 | 差值衡量参考位置覆盖率，单位为百分点。匹配改变入组题和题内补丁对，无法分离修改规模的因果贡献。区间对应平均差，符号检验对应方向 |
 
 ### C07 绘图底表
 
@@ -73,7 +73,7 @@ Django 15563 的成功方保持 1/2，失败方从 2/5 变成 2/2。只改变统
 | 编号与现稿 | 数据、代码和核对办法 | 结论与限制 |
 |---|---|---|
 | C10 表6-1、§6.2–6.3 | [运行检查](../review/run_checks.csv)取失败且 target_failure=False、regression_failure=True，核对[逐项回归](../review/regression_pairs.csv)与[对照代码](../review/regression_pairs.py)。[环境核查](../review/reliability.md)另列 | 9/60 条失败运行通过全部官方目标测试但有回归未通过，涉及 8 题，其中 7 题有成功对照。网络和跳过等情况限制归因。另从 53 条具体失败中选出[26 条位置重合](../review/trace26.csv)，仅 19 条去掉上下文后仍重合 |
-| C11 表5-9、5-10、§6.4 | [调用](../evidence/replicate_calls.csv)取 stable=1 且 summary=pass，按[判据](../evidence/validate_holdout.py)比较 simple、strict 与 same_both。核对[逐题](../evidence/replicate_tasks.csv)和[汇总](../evidence/replicate_metrics.csv) | 仅查源码、兼查测试的误收/漏收分别为 28/5、2/27。按题平均误判率 9.16% 和 8.78%，前者减后者为 0.38 个百分点，区间 [−2.88, 3.41]。不能认定总体改善，也不能解释成错误补丁或 Agent 成功声明 |
+| C11 表6-2、6-3、图6-1 | [调用](../evidence/replicate_calls.csv)取 stable=1 且 summary=pass，按[判据](../evidence/validate_holdout.py)比较 simple、strict 与 same_both。核对[逐题](../evidence/replicate_tasks.csv)和[汇总](../evidence/replicate_metrics.csv) | 仅查源码、兼查测试的误收/漏收分别为 28/5、2/27。按题平均误判率 9.16% 和 8.78%，前者减后者为 0.38 个百分点，区间 [−2.88, 3.41]。不能认定总体改善，也不能解释成错误补丁或 Agent 成功声明 |
 | C12 §6.5 | [单项恢复代码](../evidence/ast_runner.py)将零查询要求加回 B 得 C。[日志解析](../evidence/ast_results.py)生成[六行对照](../evidence/ast_probe.csv)。另查[历史范围](../evidence/loss.md) | 两版均接受基准与参考，提交从通过转为失败。15695 是 23 对历史记录中唯一满足该组严格条件的案例。不能推断普遍发生率、Agent 意图或测试整体强度 |
 
 ### 三条案例回查路径

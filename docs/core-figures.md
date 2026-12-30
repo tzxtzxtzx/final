@@ -2,7 +2,7 @@
 
 [八页合订 PDF](../results/core_figures/core-figures.pdf) · [单图目录](../results/core_figures) · [绘图代码](../src/core_figures.py) · [结论与口径](claim-register.md)
 
-图号沿用拟定目录。图 5-1 至 5-4 继续使用[原有统计图](../results/statistics/figures)。新增图片尚未插入论文。每张含图号和简题，排版时避免重复加题。PNG 为 300 dpi，PDF 使用矢量图形与嵌入字体。阅读时结合文字、点形、格内数字和区间判断，不依赖颜色。
+图号沿用拟定目录。图 5-1 至 5-4 继续使用[原有统计图](../results/statistics/figures)。图 5-5、5-6、6-1、6-2 已插入论文，前四张留待对应章节调整。每张含图号和简题，排版时避免重复加题。PNG 为 300 dpi，PDF 使用矢量图形与嵌入字体。阅读时结合文字、点形、格内数字和区间判断，不依赖颜色。
 
 ## 单图与核查依据
 
