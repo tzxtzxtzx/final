@@ -2,13 +2,13 @@
 
 ## 摘要
 
-成功的代码智能体会更早开始编辑吗？补丁与参考修复越接近，是否越能避免回归失败？本文从 SWE-bench Verified 按两套系统的成败组合分层抽取 60 道共同任务，将 SWE-agent 与 OpenHands 的 120 条轨迹统一为 8,318 步可回溯动作，比较执行行为与补丁落点，再结合失败日志追查局部测试遗漏的要求。
+仓库级代码 Agent 在成功与失败的修复中有哪些可观察的行为差异？为区分系统操作习惯与修复结果的关系，本文按 SWE-agent 和 OpenHands 的成败组合，从 SWE-bench Verified 分层抽取 60 道共同任务。将 120 条轨迹统一为 8,318 步动作，分别在系统内比较成败组、在同题内比较两套配置，并沿测试记录追查局部通过的依据。
 
-在各系统内对六项比较作 Holm 校正后，轨迹长度、首次编辑位置、测试频率和重复编辑率均未检出显著的成败差异。按同一道题比较两个系统，SWE-agent 的首次编辑相对位置在 56 题中更早。在一方成功、另一方失败的 30 题中，成功方与参考补丁的文件集合相似度在 18 题中更高。排除新增文件后，仅 8 题保留这一优势。
+各系统内六项比较经 Holm 校正后，轨迹长度、首次编辑相对位置、测试频率和重复编辑率均未检出显著成败差异。SWE-agent 在 56 题中相对更早开始编辑。两个系统的成功组与参考补丁的文件和代码块重合程度均较高，仅 SWE-agent 的两项差异达到校正后的显著水平。在成败不同的 30 题中，成功方文件对齐度较高的题数从计入全部文件时的 18 题降至排除新增文件后的 8 题。
 
 为进一步区分改动规模与具体落点，本文从 14 份公开提交中选取 184 道成败有分歧的非 Django 任务，按题比较实际修改位置。逐参考文件匹配修改位置数后，122 题中成功侧的平均参考位置覆盖率高出 16.72 个百分点，单项 95% 置信区间为 11.46～22.32。再匹配补丁总增删行数时仅余 24 题，区间跨零。
 
-主样本的 60 条失败运行中，9 条通过全部官方目标测试却未通过回归评测。为查明局部通过能支持哪些判断，本文另在 60 道留出任务中核对测试版本。49 题提供 278 次可比通过。兼查后续测试编辑使误收从 28 次降至 2 次，漏收从 5 次升至 27 次，按题平均误判率差的区间跨零。在 Django 15695 中，恢复零查询断言后，参考实现仍通过，提交因执行两次查询而失败。解释局部通过需要核实运行版本和用例实际检查的行为。
+主样本中，60 条失败运行有 9 条通过全部官方目标测试却未通过回归评测。在版本归属规则的第二次留出中，60 题中有 49 题提供 278 次可比的通过调用。相较于仅查后续源码编辑，兼查测试编辑使误收的版本不一致记录从 28 次降至 2 次，漏收的版本一致记录从 5 次增至 27 次，按题平均误判率差的区间跨零。Django 15695 的断言对照进一步表明，解释局部通过还需核实用例实际检查的行为。
 
 关键词　代码智能体；执行轨迹；测试版本；补丁定位；SWE-bench
 
@@ -16,13 +16,13 @@
 
 A Trajectory-Based Analysis of Successful and Failed Repository-Level Coding Agent Runs
 
-Do successful coding agents start editing earlier? Can patches close to the reference repair still fail regression tests? We sampled 60 SWE-bench Verified tasks stratified by the joint outcomes of SWE-agent and OpenHands. We aligned 8,318 actions across 120 traces, compared editing behavior and patch locations, and traced failures to requirements missed by local checks.
+How do successful and failed repository-level repairs differ in observable agent behavior? We sampled 60 SWE-bench Verified tasks stratified by the joint outcomes of SWE-agent and OpenHands. We mapped 120 trajectories to 8,318 actions, compared outcomes within each system and configurations on the same tasks, and traced the evidence behind local test passes.
 
-After Holm correction for six comparisons within each system, we found no significant differences by outcome in run length, relative first edit position, test frequency or repeated editing. Across systems, SWE-agent made its first edit earlier as a fraction of the run on 56 of 60 tasks. On the 30 tasks where only one system succeeded, the successful patch had higher file-set Jaccard similarity to the reference on 18 tasks. Only eight retained this advantage after newly added files were excluded.
+After Holm correction for six comparisons per system, we found no significant outcome differences in trajectory length, relative first-edit position, test frequency or repeated editing. SWE-agent edited relatively earlier on 56 tasks. Successful patches in both systems showed greater file and hunk overlap with the reference, but only SWE-agent showed significant differences on both measures. Among 30 tasks with discordant outcomes, excluding new files reduced the number favoring the successful patch in file-set similarity from 18 to eight.
 
 An exploratory analysis of 14 submissions covered 184 non-Django tasks with mixed outcomes. Matching the number of modified positions in each reference file left 122 tasks. Successful patches covered an additional 16.72 percentage points of reference positions on average (95% confidence interval, 11.46 to 22.32). Further matching total lines added and deleted left 24 tasks and an interval spanning zero.
 
-Nine of the 60 failed runs passed all official target tests but failed regression checks. To assess what local passes establish, we examined a separate 60-task holdout. Of these, 49 tasks yielded 278 comparable passing calls. Checking subsequent test edits reduced false acceptances from 28 to 2 and increased false rejections from 5 to 27. The confidence interval for the task-averaged error difference included zero. On Django 15695, restoring a zero-query assertion exposed two queries in the submitted code while the reference still passed. Interpreting a local pass requires checking both the version tested and the behavior examined.
+Nine of 60 failed runs passed all official target tests but failed regression checks. In a second holdout for version attribution, 49 of 60 tasks yielded 278 comparable passing calls. Checking subsequent test edits as well as source edits reduced retained version mismatches from 28 to two but increased discarded matches from five to 27. The confidence interval for the task-averaged difference in error rates included zero. An assertion comparison on Django 15695 illustrates why interpreting a local pass also requires identifying the behavior checked.
 
 Keywords　coding agents, execution trajectories, test versions, patch localization, SWE-bench
 
@@ -30,15 +30,15 @@ Keywords　coding agents, execution trajectories, test versions, patch localizat
 
 ### 1.1　研究背景与问题提出
 
-在软件仓库中，维护者收到的缺陷报告往往只描述一个可观察的异常。以 Django 的迁移问题为例，用户报告应用名中含有大写字母时，外键相关的迁移操作会崩溃。要完成修复，开发者需要沿着模型名称的解析过程寻找相关实现，并检查修改是否影响其他模型的行为。问题描述中出现的功能名称、异常堆栈中出现的文件和最终适合修改的位置可能各不相同。
+在 Django 13964 的一条修复轨迹中，代码智能体（以下简称代码 Agent）最后一次局部测试通过了 10 项检查，官方评测却记录了 5 项回归失败。两份结果看似矛盾，实际回答的问题不同。局部结果取决于当时运行的用例和文件版本，官方结果取决于最终提交是否满足指定的目标与回归要求。第六章将回到这个案例，逐项核对两次检查的范围。
 
-仓库级代码智能体（以下简称代码 Agent）可以在模型生成的文本与可执行工具之间反复交互。一次运行可能先查看目录，再搜索符号、编写复现脚本、修改源码，最后形成补丁。SWE-bench 将真实问题、仓库版本、开发者提交和测试联系起来，为上述任务提供了可比较的评测对象[1]。SWE-agent 与 OpenHands 则提供了两种不同的交互实现[2-3]。这些系统公开的运行材料使研究者可以追溯补丁形成的过程。
+仓库级代码 Agent可以在模型生成的文本与可执行工具之间反复交互。一次运行可能先查看目录，再搜索符号、编写复现脚本、修改源码，最后形成补丁。SWE-bench 将真实问题、仓库版本、开发者提交和测试联系起来，为上述任务提供了可比较的评测对象[1]。SWE-agent 与 OpenHands 则提供了两种不同的交互实现[2-3]。这些系统公开的运行材料使研究者可以追溯补丁形成的过程。
 
-一个具体问题是，成功的运行是否往往更早开始编辑，或更频繁地执行测试。操作次数的含义取决于操作内容。例如，第一次编辑可能创建了复现脚本，尚未触及待修复的源码。同一脚本反复运行也可能来自环境配置问题。将过程记录与最终补丁分开分析，有助于识别哪些指标反映了操作投入，哪些指标只能在运行结束后观察到。
+从大量运行中寻找成败差异时，同样需要明确比较对象。较早写入文件可能源于先创建复现脚本。修改更多文件可能扩大与参考修复相交的机会，也可能因增加无关文件而降低文件集合相似度。若把这些现象都解释为修复能力，便难以区分工具使用习惯、修改范围和任务结果各自的影响。
 
 ### 1.2　研究目标与研究问题
 
-本文以一次完整的修复运行为观察单位。前四个研究问题围绕同一批任务展开，考察成功与失败的运行在操作过程和最终修改位置上有何差异，以及这些差异在两个系统中是否一致。对于修改位置接近、局部测试也通过却仍然失败的运行，补充问题 RQ5 进一步追查测试时的版本和检查内容。
+本文研究公开轨迹中可观察的动作、最终补丁与官方成败标签的关系。主样本覆盖两套配置在同一批任务上的运行。先核对动作能否追溯，再分别比较过程指标和最终修改位置，最后检查比较结果对系统与统计口径的敏感性。对于局部测试与官方结果不一致的情况，补充问题追查单次调用能够支持的判断。
 
 表 1-1　研究问题及证据来源
 
@@ -47,16 +47,24 @@ Keywords　coding agents, execution trajectories, test versions, patch localizat
 | RQ1 | 两种日志能否统一为可逐步回溯的事件？ | 原始索引、解析记录、抽样复核 |
 | RQ2 | 成功与失败轨迹的四项过程指标有何差异？ | 分组分布、效应量、秩检验 |
 | RQ3 | 最终补丁与参考修复位置的重合程度有何差异？ | 文件集合、代码块区间、官方标签 |
-| RQ4 | 两种 Agent 的差异方向是否一致？ | 分系统估计与同题配对结果 |
+| RQ4 | 两套配置的差异方向是否一致？改变比较条件后是否稳定？ | 同题配对、文件范围与规模匹配 |
 | RQ5 | 局部通过对应哪个版本？测试变化怎样改变修复判断？ | 调用快照、提交差异、固定源码对照 |
 
-RQ1 关注动作能否追溯到原始记录，包括未分类动作和工具反馈。这里的可追溯性不等于从公开摘要还原完整上下文。RQ2 与 RQ3 分开考察过程与结果，避免在讨论执行时可用的信息时引入参考补丁。RQ4 比较各指标的方向和不确定性，未将某一系统达到显著水平作为两系统之间存在显著差异的证据。
+表 1-1 中的五个问题使用不同层次的证据。RQ1 以动作为单位，RQ2 和 RQ3 按完整运行分组，RQ4 将同一任务上的运行或补丁配对，RQ5 则回到一次具体的测试调用。参考补丁和官方报告用于事后分析，不能假定 Agent 在修复时已经掌握这些信息。
 
-### 1.3　研究贡献与论文结构
+### 1.3　研究思路与主要贡献
 
-本文以任务编号连接轨迹、补丁和官方评测，以原始步号回查工具调用和反馈。研究首先区分同一系统内的成败差异和同一任务上的系统差异，考察首次编辑时点能在多大程度上反映修复进展。
+图 1-1 展示各研究问题所需的材料及核对方法。主样本用于比较两套配置，扩展样本用于检查位置指标与版本归属规则。各样本的筛选条件和任务重合情况见第四章。
 
-随后，本文检查新增文件如何改变补丁的相似度，再匹配每个参考文件内的修改位置数，比较相同改动机会下的实际落点。对于位置重合却仍然失败的运行，本文从失败日志回查测试调用当时的源码与测试版本，并通过恢复关键断言检验局部通过遗漏了什么。
+![图 1-1 从修复行为到验证证据](../results/core_figures/1-1_route.png)
+
+图 1-1　五个研究问题的证据来源、分析方法与核对内容。
+
+**区分系统习惯与成败差异。** 将两种日志转换为可回查的动作序列，用人工复核检查分类，再将系统内成败比较与同题系统比较并列，检验较早编辑等现象在两种比较中是否具有相同含义。
+
+**检查修改范围与规模对位置指标的影响。** 分别改变新增文件的纳入条件和各参考文件内的修改位置数匹配条件，考察成功侧的位置优势在何种条件下仍可观察。
+
+**追溯局部验证的依据。** 连接测试反馈、调用时的文件差异与最终提交，核查通过记录的版本归属，并用固定源码下的断言对照说明某项行为要求如何影响测试结果。
 
 第二章梳理相关研究，第三章定义事件与指标，第四章说明抽样和比较方法。第五章比较执行过程和补丁位置，并分析文件范围与规模的影响。第六章通过同题案例、版本追溯与断言对照，讨论局部验证的适用范围。第七章总结结论及适用范围。附录 A 至 C 提供复现路径、分组统计和案例索引，附录 D 收录测试判据的构造实验。
 
@@ -637,29 +645,31 @@ Django 15695 是唯一同时满足两版均接受参考实现、提交失败信�
 
 ### 7.1　研究结论
 
-本文以 60 个共同任务为观察基础，将两个 Agent 的 120 条公开执行轨迹转换为统一动作记录，并把操作过程、最终改动范围和官方评测结果连接到同一条运行。研究得到以下结论。
+本文从修复过程、最终补丁和局部验证三个层面比较 SWE-agent 与 OpenHands 的公开运行。主样本按成败组合分层，以下结论描述所选运行之间的差异，不用于估计两套配置在完整基准上的成功率。
 
-对于 RQ1，按动作调用计步和按调用标识连接反馈，可以在同一模式下保存两个系统的操作顺序。8,318 步中有 27 步为空命令。抽样复核也发现，命令被规则正确识别与指标准确反映行为意图仍有差别。排除明确的版本与帮助查询后，OpenHands 的测试频率中位数在两组均下降，说明查询行为会影响指标的绝对水平。
+**动作可追溯，分类仍需核查（RQ1）。** 120 条轨迹共提取 8,318 步动作。抽查 10 条轨迹时，程序逐项比对的 648 步均能对应到原始记录。排除 2 步存疑动作后，人工与程序的类别判断在 646 步中有 612 步一致。阅读与检索、测试与辅助命令之间的分歧表明，保留原始调用与反馈有助于复查指标含义。
 
-对于 RQ2，两个系统内的四项过程指标均未检出校正后的显著成败差异。按同题比较，60 题中有 56 题是 SWE-agent 的首次编辑相对位置更早。即使只看 OpenHands 成功而 SWE-agent 失败的 15 题，这一方向仍见于 13 题。较早开始写文件并不保证修复成功。
+**较早编辑主要表现为配置间差异（RQ2、RQ4）。** 在各系统内，四项过程指标经校正后均未检出显著成败差异。按同题比较，SWE-agent 在 60 题中有 56 题首次编辑相对位置更早。即使只看 OpenHands 成功而 SWE-agent 失败的 15 题，这一方向仍见于 13 题。由此不能推断要求 Agent 提前编辑会改善修复结果。
 
-对于 RQ3，SWE-agent 成功组的文件对齐度和代码块重叠率在主分析中较高。剔除已知费用截断后两项差异仍显著。仅计实际改动位置时，重叠率差异仍显著。排除新增文件后，文件对齐度差异未达到显著水平。修复位置适合描述最终补丁，无法单独判定修复是否成功。
+**最终位置的成败差异对文件范围敏感（RQ3、RQ4）。** 两套配置中，成功组的文件对齐度和代码块重叠比例均较高，仅 SWE-agent 的两项差异达到校正后的显著水平。30 道成败分歧题中，排除新增文件后，成功方文件对齐度较高的题数从 18 降至 8。两系统的显著性结果不同，也不足以证明系统间存在效应差异。
 
-对于 RQ4，两个系统内成功组的文件对齐度和代码块重叠率均较高，排除 Django 后两系统的差异均未达到校正显著水平。固定 30 道成败分歧题，成功方文件对齐度较高的题数从计入全部文件时的 18 题降至排除新增文件后的 8 题。补丁包含的额外文件会影响这一比较。本文未检验系统与成败状态的交互效应，不能据此对框架排序。
+**相同修改机会下仍可观察到位置差异，但更严格的匹配证据有限（RQ4）。** 在 14 份公开提交覆盖的 184 道非 Django 分歧题中，逐参考文件匹配修改位置数后有 122 题可比，成功侧平均多覆盖 16.72 个百分点的参考位置。再要求总增删行数相同，仅余 24 题，差值的单项 95% 置信区间为 −6.46 至 22.29 个百分点。样本随条件改变，无法分离规模本身的影响。
 
-对于补充问题 RQ5，主样本中有 9 条失败运行通过全部目标测试，仍有回归测试未通过。局部通过还受版本变化影响。第二次留出中，兼查测试编辑减少了误收，也增加了漏收，未显示稳定的总体改善。核实通过时的版本后，仍需检查用例是否覆盖了失败涉及的行为。
+**局部通过的解释取决于版本和断言（RQ5）。** 主样本中，9 条失败运行通过全部目标测试却未通过回归评测。第二次留出的 49 题提供 278 次可比通过。兼查后续测试编辑减少了 26 次版本误收，同时增加了 22 次漏收。按题看，5 题改善、4 题恶化、40 题持平，未显示稳定的总体改善。这里计数的是通过调用的版本归属错误，不能据此判断错误补丁被接受的次数。
 
-### 7.2　创新点与适用范围
+### 7.2　研究启示与适用范围
 
-第一，区分系统间的行为差异与系统内的成败差异。两系统内均未检出首次编辑位置的显著成败差异。在仅 OpenHands 成功的 15 题中，SWE-agent 仍有 13 题相对位置更早。把这两种比较放在一起，有助于识别操作习惯对过程指标的影响。
+评价修复过程时，应同时报告比较对象与计步规则。以首次编辑为例，创建复现文件与修改目标源码都会触发计数。若要判断定位是否完成，还需检查写入对象及此前获得的证据。本文的分组比较只能描述关联，无法确定哪一步操作导致失败。
 
-第二，分别考察文件范围与修改规模对位置指标的影响。排除新增文件后，成功方文件对齐度更高的题数从 18 降至 8。多提交样本中逐参考文件匹配修改位置数后，122 题中成功侧平均多覆盖 16.72 个百分点的参考位置。再匹配总增删行数仅余 24 题，区间跨零。
+评价最终补丁时，应说明参考文件的范围和位置匹配条件。参考位置可用于比较改动分布，但仓库问题可能存在多种实现。即使补丁覆盖全部参考位置，也仍需依据具体行为检查其正确性。
 
-第三，沿执行轨迹追溯局部通过的依据。从 Django 13964 的五项回归失败回查遗漏的行为要求，在留出任务的 278 次可比通过中核对版本归属，再在 Django 15695 中固定源码、恢复零查询断言。这些证据分别说明哪些要求未满足、通过对应哪个版本，以及哪项检查能暴露特定错误。
+审查局部通过时，可先核对执行的用例，再核对文件版本和断言。绪论中的 Django 13964 即使有 10 项局部检查通过，也无法由此确认被删除的用例或未覆盖的回归要求。Django 15695 则展示了更细的区别。保留索引检查时，提交可以通过该项检查。恢复零查询断言后，同一提交因执行两次查询而失败，参考实现仍通过。这一对照解释了特定用例的判断变化，不能推算同类问题的发生率。
 
-### 7.3　待完成的验证
+### 7.3　研究局限与展望
 
-已完成 10 条轨迹的页面逐步判断和 20 条案例审计。原始文件与页面的程序核对结果见第 5.1 节，尚需由复核者逐项确认原始记录是否完整，并保留第 6.1 节四条存疑案例的原判及补查依据。后续可在未参与规则调整的样本上独立标注，检查分类口径能否跨配置适用。
+人工复核已覆盖 10 条轨迹的页面判断和 20 条案例审计。原始文件是否逐项无遗漏仍待复核者本人确认，四条存疑案例的原判与补查结果分别保留。后续可由独立复核者在未参与规则修订的轨迹上标注动作，检查阅读、检索与测试等类别的分歧是否重复出现。
+
+两套配置的快照完整性不同，版本归属规则的留出结果仅适用于所考察的 SWE-agent 存档。后续若能同步保存每次调用的源码、测试差异和实际执行的用例清单，可在其他配置上分别核对版本一致性与行为覆盖，检验本研究观察到的误收和漏收是否仍然存在。
 
 ## 参考文献
 
