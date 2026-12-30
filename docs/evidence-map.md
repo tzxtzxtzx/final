@@ -1,5 +1,7 @@
 # 论文结论与证据索引
 
+[按 C01–C12 查结论、分母、反例和解释限制](claim-register.md) · [只读核对脚本](../src/check_evidence.py)
+
 [论文正文](../thesis/draft.md) · [开题报告](../thesis/proposal.md) · [讲稿](opening.md) · [离线演示](../thesis/defense.html) · [分步复现](reproduction.md) · [历史研究](history.md)
 
 下表使用论文编号。开题表 1-1、1-2、1-3 分别对应论文表 5-3、5-6、5-8。演示页码指“八页演示”中的页序。动作按系统、任务编号和步号回查，轨迹与补丁按系统和任务编号连接。多提交比较和版本留出检验另有各自的题单。
@@ -36,6 +38,8 @@
 | §6.6、附录 D | pytest 6197 用历史标签逐项移除检查。双开关实验只说明有限变异的漏检边界 | [逐题移除](../evidence/coverage_tasks.csv) · [逻辑对照](../evidence/control_results.csv) · [穷举结果](../evidence/blind_summary.csv) | [移除分析](../evidence/coverage_analysis.py) · [对照](../evidence/control_eval.py) · [穷举](../evidence/blind_spots.py) |
 
 ## 四、复现与复核边界
+
+仅核对归档表时，在仓库根目录执行 `python -B src/check_evidence.py`。它不生成或覆盖文件。第 5-6 表的列序是成功方较高、较低、相同，图 5-4 的图例顺序是较高、相同、较低。图 5-4 仅展示全文件口径。扩展案例 Scikit-learn 13124 的第 46、56 步见[原始配对输入](../evidence/matrix_inputs.csv)和[过程说明](../evidence/README.md)。
 
 在仓库根目录按 [ENV](../ENV.md) 安装依赖。用下列命令复算已有表格或校验其内部一致性。第二条会重新生成两份配对 CSV。其他命令不执行 Agent 历史命令。
 
