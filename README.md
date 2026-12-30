@@ -6,7 +6,7 @@
 
 [开题报告](thesis/proposal.md) · [开题 Word](thesis/proposal.docx) · [三分钟讲稿](docs/opening.md) · [离线演示与抽问](thesis/defense.html) · [贡献与案例](docs/innovation.md) · [模拟答辩](docs/mock-defense.md)
 
-主实验和论文初稿已完成。**真人独立复核尚未完成**，学院模板和引文仍待终校。HTML 演示请在本地打开，保留相邻目录以便回查证据。
+主实验和论文初稿已完成。[复核结果与待确认项](docs/review-results.md)已整理，原始记录的本人核对仍待确认，学院模板和引文仍待终校。HTML 演示请在本地打开，保留相邻目录以便回查证据。
 
 **核对研究数字**　[十二项结论、样本关系与绘图口径](docs/claim-register.md)按 C01–C12 组织。运行 `python -B src/check_evidence.py` 可离线核对已归档的关键表格，无需原始缓存或真人复核文件。
 

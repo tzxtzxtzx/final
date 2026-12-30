@@ -52,4 +52,4 @@
 ~~~
 
 - [主实验缓存复现](reproduction.md)核对 60 题的输入与输出。表 5-3、5-6、5-8 和留出核查另用上面的命令。多提交原始补丁、留出轨迹和历史局部运行需要各自的缓存或运行环境，见[规模分析](../review/robust.md)、[留出方案](../evidence/replicate_plan.md)、[局部运行范围](../evidence/ast_reproduce.md)。
-- §6.1 与附录 C 可查[逐步记录](../audit/steps.csv)、[案例摘录](../audit/evidence.csv)、[评测计数](../audit/outcomes.csv)和[来源哈希](../audit/sources.csv)。[审计程序](../src/audit.py)重建材料。[真人复核](human-review.md)仍待完成，现有 AI 记录不能作为真人一致率。
+- §6.1 与附录 C 可查[逐步记录](../audit/steps.csv)、[案例摘录](../audit/evidence.csv)、[评测计数](../audit/outcomes.csv)和[来源哈希](../audit/sources.csv)。[审计程序](../src/audit.py)重建材料。[本次复核结果与待确认项](review-results.md)单列，现有 AI 记录不能作为真人一致率。
