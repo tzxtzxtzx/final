@@ -1,5 +1,7 @@
 # 复核结果与待确认项
 
+[本人补充核对清单与保存方法](final-review.md) · 本机入口为 `data/audit/最终核对.html`。
+
 依据 2026-12-30 保存的初判、案例复核和最终导出，页面数据版本 `5962aca16cac0246`。原件和逐步明细仅在本机保存。见[操作指南](human-review.md)、[校验程序](../src/check_review.py)与[原始材料索引](../audit/sources.csv)。
 
 ## 填写与材料核查

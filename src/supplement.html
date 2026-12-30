@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>原始证据补充核对</title>
+<style>
+body{margin:auto;max-width:1350px;padding:0 3%;font:16px/1.6 system-ui;color:#142f44;background:#f3f6f8}
+header,section,details{background:white;padding:12px;border:1px solid #d8e1e4;border-radius:8px;margin:8px 0}
+header{position:sticky;top:0}button,select,textarea,input{font:inherit;padding:7px;border:1px solid #9fb8bf;border-radius:5px;background:white;color:#143851;max-width:100%}
+button,summary{cursor:pointer}button{background:#076960;color:white}textarea{display:block;width:97%}
+pre{font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:44vh;overflow:auto}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}summary{font-weight:bold}a{color:#02685b;margin-right:16px}
+small{color:#864213}h2{margin:0;font-size:20px} @media(max-width:760px){.pair{display:block}header{position:static}}
+</style>
+<header><strong id="count"></strong>　<select id="nav"></select> <button id="next">下一条未填</button>
+<button id="save">导出补充 JSON</button> <button id="load">恢复补充</button><input hidden type="file" id="file" accept=".json">
+<br><small id="status"></small>　仅本机使用。离开前导出，按 Ctrl+J 定位文件。原复核 JSON 保持不变。</header>
+<main id="main"></main>
+<script type="application/json" id="bundle">__BUNDLE__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), b=JSON.parse($('bundle').textContent), cards=b.cards, key='supplement-v1-'+b.source
+const options=c=>c.rows?['逐项核对完整','发现遗漏、重复或错配','仍存疑']:['原叙述有依据','需要更正','仍存疑']
+let answers={}, idx=0
+function el(parent,tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n}
+function pretty(v){return typeof v==='string'?v:JSON.stringify(v,null,2)}
+function finished(c){const x=answers[c.id];return x&&options(c).includes(x.result)&&x.note.trim()&&x.time}
+function update(){
+ $('count').textContent='补充核对 '+cards.filter(finished).length+' / '+cards.length
+ cards.forEach((c,i)=>$('nav').options[i].text=(finished(c)?'✓ ':'○ ')+c.id+' '+(c.rows?c.rows.length+' 步':'案例'))
+}
+function persist(){try{localStorage.setItem(key,JSON.stringify(answers));$('status').textContent='浏览器已暂存，请另导出备份。'}catch{$('status').textContent='无法暂存，请立即导出。'}update()}
+function show(i){
+ idx=i; $('nav').selectedIndex=i
+ const c=cards[i], m=$('main');m.replaceChildren()
+ const intro=el(m,'section');el(intro,'h2',c.id+'　'+c.title)
+ function link(path,label){const a=el(intro,'a',label+' ↗');a.href='../../'+path;a.target='_blank';a.rel='noopener'}
+ link(c.path,'原始轨迹')
+ if(c.directory){link(c.directory+'/patch.diff','补丁');link(c.ref,'参考原件');link(c.directory+'/report.json','官方报告')}
+ el(intro,'p',c.rows?(c.rows[0][0]===0&&c.title.startsWith('sweagent')?'逐项对照 trajectory 数组的 action 和 observation，空动作也保留。':'逐项对照 assistant 的每个 tool_calls 与 tool_call_id 对应的回复。消息索引跳号不直接代表漏步。')+' 从原件向页面检查有无漏步，再反向排查重复和错配。原始索引从 0 起，页面从第 1 步起。展开看全文，标星为上次存疑。无需重新分类。':c.id==='P09-S'?'对照第 117 步、退出状态和官方目标测试计数，分别记录提交方式和结果。':'核对两份补丁的文件路径，记录交集、并集及额外文件。重命名或路径不明时保留疑问。')
+ if(c.comment)el(intro,'p',c.comment)
+ el(intro,'p','上次记录（只读）　'+c.note)
+ if(c.rows){
+ const box=el(m,'div')
+ c.rows.forEach(([a,r,raw,s,q],j)=>{
+ const d=el(box,'details'), h=el(d,'summary',(q?'★ ':'')+'第 '+(j+1)+' 步　原索引 '+a+' → '+r+'　'+(s.cmd||'（空动作）').slice(0,90))
+ d.ontoggle=()=>{if(!d.open||d.children.length>1)return
+ const p=el(d,'div');p.className='pair'
+ for(const [title,val] of [['原件字段',raw],['复核页记录',s]]){const side=el(p,'div');el(side,'b',title);el(side,'pre',pretty(val))}}
+ })
+ }else for(const [name,value] of Object.entries(c.sections)){const d=el(m,'details');el(d,'summary',name);el(d,'pre',pretty(value));d.open=!name.includes('完整')&&name!=='官方报告'}
+ const form=el(m,'section');el(form,'h2',c.id+'　本人补充判断')
+ const sel=el(form,'select');sel.add(new Option('请选择',''));for(const o of options(c))sel.add(new Option(o,o))
+ const note=el(form,'textarea');note.rows=3;note.placeholder='填写检查范围和依据。有异常时注明步骤、索引或文件。未核完请留空或写明存疑范围。'
+ sel.value=answers[c.id]?.result||'';note.value=answers[c.id]?.note||''
+ sel.onchange=note.oninput=()=>{answers[c.id]={result:sel.value,note:note.value,time:new Date().toISOString()};persist()}
+ const go=el(form,'button','下一条未填');go.onclick=next;window.scrollTo(0,0);update()
+}
+function next(){for(let n=1;n<=cards.length;n++){let i=(idx+n)%cards.length;if(!finished(cards[i])){show(i);return}}alert('已填写完毕。请导出补充 JSON，存疑项仍按存疑保留。')}
+cards.forEach(()=> $('nav').add(new Option()))
+$('next').onclick=next;$('nav').onchange=()=>show($('nav').selectedIndex)
+$('save').onclick=()=>{
+ const a=document.createElement('a'),time=new Date().toISOString()
+ const data={type:'supplement-v1',version:b.version,source:b.source,time,answers}
+ a.href=URL.createObjectURL(new Blob([pretty(data)],{type:'application/json'}))
+ a.download='补充核对-'+time.replace(/:/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ try{const x=JSON.parse(await e.target.files[0].text())
+ if(x.type!=='supplement-v1'||x.source!==b.source||x.version!==b.version||!x.answers||Array.isArray(x.answers)||typeof x.answers!=='object')throw Error()
+ for(const [id,v] of Object.entries(x.answers)){const c=cards.find(c=>c.id===id);if(!c||!['',...options(c)].includes(v.result)||typeof v.note!=='string'||typeof v.time!=='string')throw Error()}
+ if(confirm('用这份补充备份替换当前暂存？未导出的补充内容会丢失。')){answers=x.answers;persist();show(0)}
+ }catch{alert('请选取本页导出的同版本补充 JSON。')}finally{e.target.value=''}}
+try{answers=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+show(0)
+</script></html>
