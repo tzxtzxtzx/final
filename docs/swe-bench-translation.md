@@ -1,6 +1,6 @@
 # SWE-bench 译校说明
 
-选文为 Jimenez 等的 [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770v3)，ICLR 2024 会议论文，按 2024 年 11 月 11 日的 arXiv v3 校核。原文与 AI 辅助研读译稿保留本机，学院提交模板和使用要求待核实。
+选文为 Jimenez 等的 [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770v3)，ICLR 2024 会议论文，按 2024 年 11 月 11 日的 arXiv v3 校核。英文原件留在本机，AI 辅助研读译稿见[翻译目录](../translations/)，学院提交模板和使用要求待核实。
 
 | 原文页 | 译稿页 | 内容 |
 |---|---|---|
